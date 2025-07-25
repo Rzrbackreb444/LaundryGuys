@@ -139,7 +139,7 @@ export default function FinancingPrograms() {
     <section id="services" className="py-20 bg-gray-50">
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
         <div className="text-center mb-16">
-          <h2 className="text-4xl font-bold text-gray-900 mb-4">Professional Financing Solutions</h2>
+          <h2 className="text-4xl font-bold text-gray-900 mb-4">Fintech Platform for Commercial Laundry</h2>
           <p className="text-xl text-gray-600 max-w-3xl mx-auto">
             Fintech platform specializing in commercial laundry financing through direct API connections with Eastern Funding, Laundrylux, and specialized equipment lenders. Real-time underwriting, 24-hour automated approvals, and seamless digital loan processing for laundromats, hotels, apartments, and industrial facilities nationwide - powered by Arkansas-based fintech innovation
           </p>
