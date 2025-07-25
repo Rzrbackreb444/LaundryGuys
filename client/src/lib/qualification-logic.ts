@@ -58,10 +58,10 @@ export function qualifyLead(input: QualificationInput): QualificationResults {
     });
   }
 
-  // TLFG Member Funding Network
+  // TLFG Commercial Laundry Funding Network
   if (input.annualRevenue >= 75000 && input.timeInBusiness >= 6 && input.creditScore >= 500) {
     programs.push({
-      name: 'TLFG Member Funding Network',
+      name: 'TLFG Commercial Laundry Network',
       amount: '$25,000 - $50,000,000',
       approval: 'SBA Lender Match + Private Network, 800+ Lenders',
       status: 'QUALIFIED',
@@ -69,9 +69,9 @@ export function qualifyLead(input: QualificationInput): QualificationResults {
         '$75,000 annual revenue minimum',
         '6 months minimum in business',
         '500+ credit score required',
-        'Free platform access - nationwide funding network'
+        'All commercial laundry operations qualified - hotels, apartments, industrial, laundromats'
       ],
-      applicationUrl: `https://tlfg.com/apply?program=member_network&nationwide=true`
+      applicationUrl: `https://tlfg.com/apply?program=commercial_laundry&all_types=true`
     });
   }
 

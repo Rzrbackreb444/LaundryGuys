@@ -141,7 +141,7 @@ export default function FinancingPrograms() {
         <div className="text-center mb-16">
           <h2 className="text-4xl font-bold text-gray-900 mb-4">Professional Financing Solutions</h2>
           <p className="text-xl text-gray-600 max-w-3xl mx-auto">
-            The Laundromat Financial Group operates from Arkansas as a specialized referral network connecting laundromat operators nationwide with vetted marketplace lenders. Our automated platform streamlines applications across multiple funding sources including Lendio, National Business Capital, and Visio Lending partnership programs - no licensing required
+            The Laundromat Financial Group operates from Arkansas as the premier funding network for all commercial laundry operations nationwide - laundromats, commercial laundries, hotels, car washes, apartment complexes, and industrial facilities. Our automated platform connects members with 800+ lenders through SBA Lender Match plus private networks, covering equipment financing, working capital, acquisitions, and real estate
           </p>
           <div className="flex justify-center items-center space-x-3 mt-6 flex-wrap gap-y-2">
             <div className="flex items-center space-x-2 bg-teal-50 px-3 py-2 rounded-full">
@@ -154,7 +154,7 @@ export default function FinancingPrograms() {
             </div>
             <div className="flex items-center space-x-2 bg-blue-50 px-3 py-2 rounded-full">
               <div className="w-3 h-3 bg-blue-600 rounded-full"></div>
-              <span className="text-sm font-medium text-blue-800">Marketplace Partners - 75+ Lenders</span>
+              <span className="text-sm font-medium text-blue-800">All Commercial Laundry - Hotels to Industrial</span>
             </div>
           </div>
         </div>
