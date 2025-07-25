@@ -58,37 +58,37 @@ export function qualifyLead(input: QualificationInput): QualificationResults {
     });
   }
 
-  // Free SBA Lender Match API Integration
+  // Eastern Funding Direct Lender
   if (input.annualRevenue >= 75000 && input.timeInBusiness >= 6 && input.creditScore >= 500) {
     programs.push({
-      name: 'SBA Lender Match - Free Government Marketplace',
-      amount: '$25,000 - $5,000,000',
-      approval: '800+ SBA Lenders - Free API Automation',
+      name: 'Eastern Funding XPRESS-APP Direct',
+      amount: '$25,000 - $500,000',
+      approval: '24-Hour Automated Response - Direct Lender',
       status: 'QUALIFIED',
       requirements: [
         '$75,000 annual revenue minimum',
         '6 months minimum in business',
         '500+ credit score required',
-        'Free government platform - automated lender matching via API integration'
+        'Direct lender specializing in commercial laundry - 24-hour automated approvals'
       ],
-      applicationUrl: `https://lending.sba.gov/lender-match/?referral=tlfg_automation`
+      applicationUrl: `https://www.easternfunding.com/xpress-app/?referral=tlfg`
     });
   }
 
-  // LendingClub Free API Access
-  if (input.annualRevenue >= 50000 && input.timeInBusiness >= 3 && input.creditScore >= 600) {
+  // Laundrylux Direct Financing
+  if (input.annualRevenue >= 50000 && input.timeInBusiness >= 3 && input.creditScore >= 500) {
     programs.push({
-      name: 'LendingClub Free API Platform',
-      amount: '$25,000 - $500,000',
-      approval: 'Direct API Access - Free Developer Program',
+      name: 'Laundrylux In-House Financing Direct',
+      amount: '$25,000 - $1,000,000',
+      approval: '24-Hour Private Lender - In-House Financing',
       status: 'QUALIFIED',
       requirements: [
         '$50,000 annual revenue minimum',
         '3 months minimum in business',
-        '600+ credit score required',
-        'Free API access for automated loan processing and lender connections'
+        '500+ credit score required',
+        'Private in-house financing - laundry specialist since 1955, up to 10-year terms'
       ],
-      applicationUrl: `https://www.lendingclub.com/developers/api-overview?partner=tlfg`
+      applicationUrl: `https://laundrylux.com/services/laundry-equipment-financing/?partner=tlfg`
     });
   }
 
