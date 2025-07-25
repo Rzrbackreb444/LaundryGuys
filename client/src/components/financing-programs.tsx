@@ -141,16 +141,16 @@ export default function FinancingPrograms() {
         <div className="text-center mb-16">
           <h2 className="text-4xl font-bold text-gray-900 mb-4">Professional Financing Solutions</h2>
           <p className="text-xl text-gray-600 max-w-3xl mx-auto">
-            The Laundromat Financial Group operates from Arkansas as the premier funding network for all commercial laundry operations nationwide - laundromats, commercial laundries, hotels, car washes, apartment complexes, and industrial facilities. Our automated platform connects members with 800+ lenders through SBA Lender Match plus private networks, covering equipment financing, working capital, acquisitions, and real estate
+            Nicholas Kremers operates from Arkansas connecting all commercial laundry operations nationwide with direct funding sources - no business formation required. Direct access to 800+ SBA lenders, private equipment financiers, and institutional partners covering laundromats, hotels, car washes, apartments, and industrial facilities through automated referral networks
           </p>
           <div className="flex justify-center items-center space-x-3 mt-6 flex-wrap gap-y-2">
             <div className="flex items-center space-x-2 bg-teal-50 px-3 py-2 rounded-full">
               <div className="w-3 h-3 bg-teal-600 rounded-full"></div>
-              <span className="text-sm font-medium text-teal-800">Arkansas-Based - No License Required</span>
+              <span className="text-sm font-medium text-teal-800">Individual Operator - Zero Setup Required</span>
             </div>
             <div className="flex items-center space-x-2 bg-purple-50 px-3 py-2 rounded-full">
               <div className="w-3 h-3 bg-purple-600 rounded-full"></div>
-              <span className="text-sm font-medium text-purple-800">Frappe Platform - Automated Referrals</span>
+              <span className="text-sm font-medium text-purple-800">Direct Lender Access - 800+ Sources</span>
             </div>
             <div className="flex items-center space-x-2 bg-blue-50 px-3 py-2 rounded-full">
               <div className="w-3 h-3 bg-blue-600 rounded-full"></div>

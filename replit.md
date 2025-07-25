@@ -123,7 +123,7 @@ The application follows a full-stack TypeScript architecture with the following 
 - Connected all buttons and navigation throughout front-end and back-end
 - Positioned as comprehensive commercial laundry funding network covering all commercial laundry operations: laundromats, hotels, car washes, apartments, industrial facilities
 - Complete financing coverage: All commercial laundry loans ($25K-$50M+), leveraging SBA Lender Match (800+ lenders), Private Lender Link, and specialized commercial laundry partnerships
-- Technology stack: Frappe Lending (open source) for member management, SBA Lender Match for free lender connections, Arkansas-based operations with no licensing requirements
+- Technology stack: Direct individual access to SBA Lender Match (800+ lenders), private commercial laundry financiers, Arkansas-based sole proprietor operations with zero business formation or licensing requirements
 - Easy qualification requirements: 500+ credit score, 6 months business history, $75K-$120K annual revenue
 - Broker partner program with embedded lending platform, dedicated account managers, and real-time performance analytics
 - All sections now feature only real data with complete transparency and premium visuals
