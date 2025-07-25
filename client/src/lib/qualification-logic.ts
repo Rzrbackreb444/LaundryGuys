@@ -24,37 +24,37 @@ export interface QualificationResults {
 export function qualifyLead(input: QualificationInput): QualificationResults {
   const programs: QualificationProgram[] = [];
   
-  // Revenue-Based Business Loans (Lendio marketplace)
-  if (input.annualRevenue >= 200000 && input.timeInBusiness >= 6) {
+  // Live Oak Express Business Loans
+  if (input.annualRevenue >= 150000 && input.timeInBusiness >= 12) {
     programs.push({
-      name: 'Revenue-Based Business Loan',
-      amount: '$10,000 - $5,000,000',
-      approval: '24-48 Hours (75+ Lender Network)',
+      name: 'Live Oak Express Business Loan',
+      amount: '$10,000 - $350,000',
+      approval: 'Real-time Dashboard Tracking',
       status: 'QUALIFIED',
       requirements: [
-        '$200,000 annual revenue minimum',
-        '6 months minimum in business',
-        'Single application, multiple offers',
-        'No credit impact to compare options'
+        '$150,000 annual revenue minimum',
+        '12 months minimum in business',
+        'Streamlined API-powered application',
+        'Real-time loan status dashboard'
       ],
-      applicationUrl: `https://www.lendio.com/apply?broker=nicholas_kremers&program=revenue_based`
+      applicationUrl: `https://www.liveoak.bank/apply?broker=nicholas_kremers&program=express`
     });
   }
 
-  // Equipment Financing (Creditfy specialist)
-  if (input.annualRevenue >= 100000 && input.timeInBusiness >= 6 && input.creditScore >= 550) {
+  // SBA Equipment Financing (Live Oak Bank)
+  if (input.annualRevenue >= 150000 && input.timeInBusiness >= 12 && input.creditScore >= 640) {
     programs.push({
-      name: 'Equipment Financing',
-      amount: '$10,000 - $5,000,000',
-      approval: '1-3 days approval',
+      name: 'SBA Equipment Financing',
+      amount: '$25,000 - $5,000,000',
+      approval: 'Real-time API Integration',
       status: 'QUALIFIED',
       requirements: [
-        '$100,000 annual revenue minimum',
-        '6 months minimum in business',
-        '550+ FICO score required',
-        'Equipment serves as collateral'
+        '$150,000 annual revenue minimum',
+        '12 months minimum in business',
+        '640+ FICO score required',
+        'API-powered real-time tracking'
       ],
-      applicationUrl: `https://www.creditfy.com/apply?broker=nicholas_kremers&program=equipment`
+      applicationUrl: `https://www.liveoak.bank/apply?broker=nicholas_kremers&program=sba_equipment`
     });
   }
 
