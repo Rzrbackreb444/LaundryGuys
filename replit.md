@@ -14,7 +14,7 @@ Preferred communication style: Simple, everyday language.
 
 **Subdomain Architecture**:
 - **Main Platform**: laundryguys.net - Core location analysis, consulting, documents
-- **Funding Hub**: funding.laundryguys.net - Commercial financing, GoKapital integration, multi-tier lending
+- **Funding Hub**: funding.laundryguys.net - Commercial financing, multi-tier lending network (Levr, LendingClub, Lendflow)
 - **Equipment Marketplace**: equipment.laundryguys.net - AAdvantage Laundry Systems, equipment financing
 - **AI Services**: ai.laundryguys.net - Advanced AI consulting, automated analysis tools
 

@@ -112,41 +112,7 @@ export default function LaundryGuysHomePremium() {
   ];
 
   return (
-    <div className="min-h-screen bg-gradient-to-br from-slate-900 via-slate-800 to-slate-900">
-      {/* Premium Header */}
-      <header className="relative border-b border-slate-700/50 bg-slate-900/95 backdrop-blur supports-[backdrop-filter]:bg-slate-900/75">
-        <div className="absolute inset-0 bg-gradient-to-r from-blue-500/5 to-purple-500/5"></div>
-        <div className="relative container mx-auto px-4 py-6">
-          <div className="flex items-center justify-between">
-            <div className="flex items-center space-x-4">
-              <img src={transparentLogoPath} alt="TLFG Logo" className="h-12 w-auto" />
-              <div>
-                <h1 className="text-2xl font-bold text-white">LaundryGuys</h1>
-                <p className="text-sm text-blue-400">Your Professional Laundromat Success Partner</p>
-              </div>
-            </div>
-            
-            <nav className="hidden lg:flex items-center space-x-8">
-              <Link href="/location-analysis" className="text-slate-300 hover:text-blue-400 transition-colors font-medium">
-                Location Analysis
-              </Link>
-              <Link href="/ai-consulting" className="text-slate-300 hover:text-purple-400 transition-colors font-medium">
-                Expert Consulting
-              </Link>
-              <Link href="/professional-documents" className="text-slate-300 hover:text-green-400 transition-colors font-medium">
-                Templates & Guides
-              </Link>
-              <Link href="/usa-market" className="text-slate-300 hover:text-amber-400 transition-colors font-medium">
-                🇺🇸 USA Marketplace
-              </Link>
-            </nav>
-
-            <Badge className="bg-blue-500/10 text-blue-400 border-blue-500/20 hidden md:flex">
-              🇺🇸 USA Priority Platform
-            </Badge>
-          </div>
-        </div>
-      </header>
+    <div className="min-h-screen bg-gradient-to-br from-slate-900 via-slate-800 to-slate-900 pt-16">
 
       {/* Hero Section - Premium Financial Services Style */}
       <section className="relative py-24 px-4 overflow-hidden">
@@ -195,7 +161,7 @@ export default function LaundryGuysHomePremium() {
                   onClick={() => window.open('https://funding.laundryguys.net', '_blank')}
                 >
                   <DollarSign className="mr-2 h-5 w-5" />
-                  Get Funding (GoKapital)
+                  Get Funding (Multi-Tier)
                 </Button>
               </div>
 

@@ -10,6 +10,7 @@ import ProfessionalDocuments from "@/pages/ProfessionalDocuments";
 import ConsultingMarketplace from "@/pages/ConsultingMarketplace";
 import EquipmentMarketplace from "@/pages/EquipmentMarketplace";
 import Contact from "@/pages/Contact";
+import SubdomainHub from "@/pages/SubdomainHub";
 import LaundryGuysNavigation from "@/components/LaundryGuysNavigation";
 
 function Router() {
@@ -20,7 +21,7 @@ function Router() {
       <Route path="/professional-documents" component={ProfessionalDocuments} />
       <Route path="/consulting" component={ConsultingMarketplace} />
       <Route path="/equipment" component={EquipmentMarketplace} />
-      <Route path="/subdomains" component={SubdomainLanding} />
+      <Route path="/subdomains" component={SubdomainHub} />
       <Route path="/contact" component={Contact} />
       <Route component={NotFound} />
     </Switch>

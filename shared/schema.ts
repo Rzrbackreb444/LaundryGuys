@@ -59,6 +59,38 @@ export const contactRequests = pgTable("contact_requests", {
   createdAt: timestamp("created_at").defaultNow(),
 });
 
+// Funding applications (for GoKapital integration)
+export const fundingApplications = pgTable("funding_applications", {
+  id: varchar("id").primaryKey().default(sql`gen_random_uuid()`),
+  userId: varchar("user_id").references(() => users.id),
+  businessName: text("business_name").notNull(),
+  requestedAmount: integer("requested_amount").notNull(),
+  businessRevenue: integer("business_revenue"),
+  creditScore: integer("credit_score"),
+  businessType: varchar("business_type").default("laundromat"),
+  timeInBusiness: integer("time_in_business"),
+  status: varchar("status").default("pending"), // pending, approved, rejected, funded
+  partnerRecommended: varchar("partner_recommended"), // Levr, LendingClub, Lendflow, etc
+  applicationData: jsonb("application_data"),
+  createdAt: timestamp("created_at").defaultNow(),
+});
+
+// Marketplace inquiries (equipment, businesses for sale)
+export const marketplaceInquiries = pgTable("marketplace_inquiries", {
+  id: varchar("id").primaryKey().default(sql`gen_random_uuid()`),
+  userId: varchar("user_id").references(() => users.id),
+  inquiryType: varchar("inquiry_type").notNull(), // equipment, business-for-sale, consulting
+  contactName: text("contact_name").notNull(),
+  contactEmail: text("contact_email").notNull(),
+  contactPhone: text("contact_phone"),
+  message: text("message"),
+  budget: integer("budget"),
+  timeline: varchar("timeline"),
+  location: text("location"),
+  status: varchar("status").default("new"),
+  createdAt: timestamp("created_at").defaultNow(),
+});
+
 // Session storage for authentication
 export const sessions = pgTable(
   "sessions",
@@ -110,3 +142,17 @@ export type Payment = typeof payments.$inferSelect;
 export type InsertPayment = z.infer<typeof insertPaymentSchema>;
 export type ContactRequest = typeof contactRequests.$inferSelect;
 export type InsertContactRequest = z.infer<typeof insertContactRequestSchema>;
+
+export const insertFundingApplicationSchema = createInsertSchema(fundingApplications).omit({
+  id: true,
+  createdAt: true,
+});
+export type FundingApplication = typeof fundingApplications.$inferSelect;
+export type InsertFundingApplication = z.infer<typeof insertFundingApplicationSchema>;
+
+export const insertMarketplaceInquirySchema = createInsertSchema(marketplaceInquiries).omit({
+  id: true,
+  createdAt: true,
+});
+export type MarketplaceInquiry = typeof marketplaceInquiries.$inferSelect;
+export type InsertMarketplaceInquiry = z.infer<typeof insertMarketplaceInquirySchema>;
