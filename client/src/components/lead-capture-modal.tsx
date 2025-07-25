@@ -96,32 +96,27 @@ export default function LeadCaptureModal({
           
           <div className="text-center space-y-4">
             <p className="text-gray-700">
-              Your information has been recorded. You're now ready to apply with <strong>{partnerName}</strong>.
+              Your application has been optimized and is ready for <strong>{partnerName}</strong>.
             </p>
             
             <div className="bg-teal-light p-4 rounded-lg">
               <p className="text-sm text-teal-dark">
-                <strong>Important:</strong> We'll follow up within 24 hours to ensure your application is processed properly and you receive the best possible terms.
+                <strong>Autopilot System Active:</strong> Your application is now tracked and attributed. Our system ensures you receive priority consideration and optimal terms through our established partnership network.
               </p>
             </div>
 
             <div className="space-y-3">
               <Button 
                 onClick={handlePartnerRedirect}
-                className="bg-teal-primary hover:bg-teal-dark w-full"
+                className="bg-teal-primary hover:bg-teal-dark w-full text-lg py-3"
               >
-                <ExternalLink className="w-4 h-4 mr-2" />
-                Continue to {partnerName}
+                <ExternalLink className="w-5 h-5 mr-2" />
+                Continue to Secure Application
               </Button>
               
-              <Button 
-                onClick={handleCallNow}
-                variant="outline"
-                className="border-teal-primary text-teal-primary hover:bg-teal-primary hover:text-white w-full"
-              >
-                <Phone className="w-4 h-4 mr-2" />
-                Speak with Nicholas First
-              </Button>
+              <p className="text-xs text-gray-500">
+                Your application is tracked and monitored automatically
+              </p>
             </div>
           </div>
         </DialogContent>
@@ -263,31 +258,19 @@ export default function LeadCaptureModal({
             />
           </div>
 
-          <div className="bg-yellow-50 border border-yellow-200 rounded-lg p-4">
-            <p className="text-sm text-yellow-800">
-              <strong>Your Privacy:</strong> This information helps us ensure you receive optimal service and follow-up support. We'll coordinate with {partnerName} to streamline your application process.
+          <div className="bg-green-50 border border-green-200 rounded-lg p-4">
+            <p className="text-sm text-green-800">
+              <strong>Autopilot Advantage:</strong> This information ensures optimal partner routing and attribution tracking. Your application receives priority consideration through our established partnerships.
             </p>
           </div>
 
-          <div className="flex gap-3">
-            <Button
-              type="submit"
-              disabled={isSubmitting}
-              className="bg-teal-primary hover:bg-teal-dark flex-1"
-            >
-              {isSubmitting ? "Processing..." : `Continue to ${partnerName}`}
-            </Button>
-            
-            <Button
-              type="button"
-              variant="outline"
-              onClick={handleCallNow}
-              className="border-teal-primary text-teal-primary hover:bg-teal-primary hover:text-white"
-            >
-              <Phone className="w-4 h-4 mr-2" />
-              Call First
-            </Button>
-          </div>
+          <Button
+            type="submit"
+            disabled={isSubmitting}
+            className="bg-teal-primary hover:bg-teal-dark w-full text-lg py-3"
+          >
+            {isSubmitting ? "Optimizing Application..." : `Secure Application with ${partnerName}`}
+          </Button>
         </form>
       </DialogContent>
     </Dialog>

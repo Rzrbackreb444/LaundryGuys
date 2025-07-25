@@ -6,7 +6,7 @@ import { Label } from "@/components/ui/label";
 import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from "@/components/ui/select";
 import { Calculator, DollarSign, TrendingUp, Clock, ExternalLink, Shield } from "lucide-react";
 import LeadCaptureModal from "./lead-capture-modal";
-import { PlatformHoppingWarning, useAttributionTracking } from "./attribution-system";
+import { AutopilotSystemBenefits, useAttributionTracking } from "./attribution-system";
 
 interface LoanCalculation {
   monthlyPayment: number;
@@ -312,7 +312,7 @@ export default function LoanCalculator() {
                   </p>
                 </div>
 
-                <PlatformHoppingWarning />
+                <AutopilotSystemBenefits />
 
                 <div className="text-center space-y-4">
                   <Button 

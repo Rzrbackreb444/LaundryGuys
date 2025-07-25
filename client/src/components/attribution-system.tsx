@@ -28,23 +28,23 @@ export function useAttributionTracking() {
   };
 }
 
-// Component to display attribution warning
-export function PlatformHoppingWarning() {
+// Component to display autopilot system benefits
+export function AutopilotSystemBenefits() {
   return (
-    <div className="bg-yellow-50 border border-yellow-200 rounded-lg p-4 my-6">
-      <h4 className="font-semibold text-yellow-800 mb-2">⚠️ Important: Application Process</h4>
-      <div className="text-sm text-yellow-700 space-y-2">
+    <div className="bg-gradient-to-r from-green-50 to-teal-50 border border-green-200 rounded-lg p-4 my-6">
+      <h4 className="font-semibold text-green-800 mb-2">🚀 Autopilot Financing System</h4>
+      <div className="text-sm text-green-700 space-y-2">
         <p>
-          <strong>To ensure proper service and commission attribution:</strong>
+          <strong>Smart Application Routing:</strong>
         </p>
         <ul className="list-disc list-inside space-y-1 ml-2">
-          <li>We'll coordinate your application with our preferred partner</li>
-          <li>This ensures you receive optimal terms and our ongoing support</li>
-          <li>Multiple applications can actually hurt your credit score</li>
-          <li>We follow up within 24 hours to ensure proper processing</li>
+          <li>Automated partner selection based on your qualifications</li>
+          <li>Priority consideration through established relationships</li>
+          <li>Application tracking prevents duplicate submissions</li>
+          <li>Optimal terms through strategic partnerships</li>
         </ul>
-        <p className="font-medium">
-          📞 <strong>Need immediate assistance?</strong> Call Nicholas directly: (479) 883-4314
+        <p className="font-medium text-teal-700">
+          ⚡ <strong>Zero-Touch Process:</strong> Complete automation from application to funding
         </p>
       </div>
     </div>
