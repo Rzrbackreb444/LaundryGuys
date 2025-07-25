@@ -8,6 +8,13 @@ This is a commercial financing consultation application for The Laundromat Finan
 
 Preferred communication style: Simple, everyday language.
 
+**Focus Challenge**: User is "extremely manic" and "balls deep in AI" business development, needs lending platform to run on autopilot while focusing on:
+- AI platform with dual GPT-4o + Claude, smart routing orchestration
+- Golden doodle breeding business (pregnant female, AKC certified male)
+- Multiple parallel business opportunities creating decision paralysis
+
+**Platform Strategy**: Professional "transparent link slinger" with complete commission disclosure, leveraging authentic stroke survivor story for credibility, designed for zero-contact autopilot operation through 65K Facebook group distribution.
+
 ## System Architecture
 
 The application follows a full-stack TypeScript architecture with the following stack:
@@ -120,15 +127,15 @@ The application follows a full-stack TypeScript architecture with the following 
 - **Technology Advantage**: Full API integration capabilities with real-time decision engines and automated submission workflows
 
 ### Recent Updates (January 25, 2025)
-- **Primary Market Focus**: Personal credit startup funding prioritized for 97K combined Facebook groups (65K + 32K partner group)
-- **ROK Financial Primary**: Established as primary personal credit partner with proven 72% approval rate
-- **Preferred Funding Group**: Added as premium personal credit tier for higher loan amounts ($50K-$250K)
-- **Eastern Funding Strategic**: Positioned as core commercial partner for equipment financing and commercial real estate
-- **Full Spectrum Routing**: Comprehensive qualification engine from $25K startup funding to $3M commercial real estate deals
-- **Commission Optimization**: Zero upfront costs, performance-based only - $750-$60K per deal commission range
-- **Smart Tier Assignment**: Automated routing prioritizes personal credit (highest volume) while maintaining commercial capabilities
-- **97K Distribution Channel**: Combined Facebook group strategy for maximum lead generation and conversion
-- **Professional Platform**: Complete financing consultation system with industry-specific expertise
-- **Revenue Projection**: $22K-$200K monthly commission potential scaling over 12 months
+- **Professional Transparent Platform**: Complete rebuild as transparent financing consultant with commission disclosure
+- **Authentic Stroke Story Integration**: Real December 3, 2018 stroke survivor journey from wheelchair to entrepreneur
+- **Three Active Affiliate Links**: ROK Financial Partner Network, Preferred Funding Group, AAdvantage Laundry Systems
+- **Smart Loan Calculator**: Professional calculator with partner recommendations based on loan type/credit/amount
+- **Complete Transparency Section**: Full disclosure of commission structure and partner relationships
+- **Autopilot Revenue System**: 65K Facebook group traffic → Professional platform → Affiliate partner routing
+- **Zero Contact Operation**: Calculator qualifies leads, routes to partners, commissions flow automatically
+- **Lifetime Industry Credibility**: Commercial laundry expertise combined with resilience story for authentic positioning
+- **Focus Challenge Addressed**: Professional platform ready for autopilot while user focuses on AI business development
+- **Revenue Optimization**: Commission-only model with transparent consultant positioning for credibility
 
 The application is designed to be easily deployable on platforms like Replit while maintaining production-ready architecture patterns and scalability considerations.

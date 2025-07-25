@@ -146,10 +146,10 @@ export default function LoanCalculator() {
       <CardHeader className="bg-gradient-to-r from-teal-50 to-blue-50">
         <CardTitle className="text-2xl font-bold text-gray-900 flex items-center">
           <Calculator className="w-7 h-7 mr-3 text-teal-primary" />
-          GoKapital Loan Calculator
+          Professional Financing Calculator
         </CardTitle>
         <p className="text-sm text-gray-600 mt-2">
-          Real payment estimates using GoKapital's actual 2025 rate structures
+          Real payment estimates from a lifetime in commercial laundry financing
         </p>
       </CardHeader>
       <CardContent className="p-8">
@@ -303,7 +303,7 @@ export default function LoanCalculator() {
 
                 <div className="bg-yellow-50 border border-yellow-200 rounded-lg p-4">
                   <p className="text-sm text-yellow-800">
-                    <strong>Professional Calculator:</strong> Payment estimates based on current market rates and your profile. 
+                    <strong>Lifetime Industry Expertise:</strong> Payment estimates from decades in commercial laundry financing. 
                     As your consultant, I earn commissions only when deals fund successfully. No upfront fees ever.
                   </p>
                 </div>

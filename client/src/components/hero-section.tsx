@@ -77,15 +77,15 @@ export default function HeroSection() {
           <div className="mb-8">
             <span className="inline-flex items-center bg-white/20 backdrop-blur-sm text-white text-sm font-medium px-4 py-2 rounded-full border border-white/30">
               <Star className="w-4 h-4 text-yellow-300 mr-2" />
-              Established GoKapital Broker Partner
+              Stroke Survivor • Lifetime Commercial Laundry Expertise
             </span>
           </div>
           <h1 className="text-4xl md:text-6xl font-bold mb-6 leading-tight">
-            Commercial Financing for<br />
-            <span className="text-teal-pale">Laundromat Industries</span>
+            From Wheelchair to<br />
+            <span className="text-yellow-300">Your Success Partner</span>
           </h1>
           <p className="text-xl md:text-2xl mb-8 max-w-3xl mx-auto leading-relaxed">
-            Serving 65,000+ industry professionals with specialized financing solutions for commercial laundry equipment, laundromat acquisitions, and parallel industries.
+            After surviving a massive stroke and fighting back from a wheelchair, I help laundromat owners access the capital that transforms dreams into profitable businesses. Complete transparency, lifetime industry expertise.
           </p>
           
           {/* Hero Stats Cards */}
@@ -110,7 +110,7 @@ export default function HeroSection() {
               className="bg-white text-teal-primary hover:bg-gray-100 px-8 py-4 text-lg font-semibold shadow-lg"
             >
               <Calculator className="w-5 h-5 mr-2" />
-              Check Qualification
+              Calculate Your Financing
             </Button>
             <Button 
               onClick={callPhone}
@@ -137,12 +137,12 @@ export default function HeroSection() {
               <div className="text-sm text-gray-600">Industry Professionals</div>
             </div>
             <div className="trust-indicator">
-              <div className="text-2xl font-bold text-teal-primary">$12B+</div>
-              <div className="text-sm text-gray-600">Loans Funded</div>
+              <div className="text-2xl font-bold text-teal-primary">6 Years</div>
+              <div className="text-sm text-gray-600">Stroke Recovery</div>
             </div>
             <div className="trust-indicator">
-              <div className="text-2xl font-bold text-teal-primary">75+</div>
-              <div className="text-sm text-gray-600">Lender Network</div>
+              <div className="text-2xl font-bold text-teal-primary">Lifetime</div>
+              <div className="text-sm text-gray-600">Industry Experience</div>
             </div>
           </div>
         </div>
