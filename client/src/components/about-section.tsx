@@ -31,30 +31,30 @@ export default function AboutSection() {
           </div>
           <div>
             <h2 className="text-4xl font-bold text-gray-900 mb-6">Nicholas Kremers</h2>
-            <h3 className="text-2xl font-semibold text-teal-primary mb-4">Commercial Financing Specialist</h3>
+            <h3 className="text-2xl font-semibold text-teal-primary mb-4">Founder & Principal Consultant</h3>
             <p className="text-lg text-gray-700 mb-6 leading-relaxed">
-              On December 3, 2018, at age 36, I suffered a massive hemorrhagic stroke requiring a craniotomy and 50 staples. Doctors said I might never walk again. I spent 2.5 years in a wheelchair, watched my son Nicholas Jr. be born from that wheelchair, and decided to fight for the quality life he deserved. Today, I can jog and am building multiple businesses to secure my family's future.
+              After overcoming significant personal challenges and adversity, I founded The Laundromat Financial Group with a mission to help business owners access the capital they need to succeed. My experience in both entrepreneurship and navigating complex financial situations provides unique insight into the challenges facing laundromat owners and commercial laundry operators.
             </p>
             <p className="text-lg text-gray-700 mb-6 leading-relaxed">
-              My journey from stroke survivor on food stamps to entrepreneur has taught me that access to capital can transform lives. Through The Laundromat Financial Group, I connect laundromat owners with established financing partners including ROK Financial, Preferred Funding Group, and AAdvantage Laundry Systems. My goal is simple: help you access the capital that turns your laundromat dreams into profitable reality through professional consultation and industry expertise.
+              Through strategic partnerships with established financing institutions including ROK Financial, Preferred Funding Group, and AAdvantage Laundry Systems, we provide comprehensive funding solutions. Our approach combines decades of industry knowledge with proven expertise in commercial financing to help transform business opportunities into profitable enterprises.
             </p>
             
             <div className="space-y-4 mb-8">
               <div className="flex items-center">
                 <Star className="w-5 h-5 text-yellow-500 mr-3" />
-                <span className="text-gray-700">Massive Stroke Survivor - Wheelchair to Entrepreneur</span>
+                <span className="text-gray-700">Proven Entrepreneur & Business Leader</span>
               </div>
               <div className="flex items-center">
                 <Users className="w-5 h-5 text-teal-primary mr-3" />
-                <span className="text-gray-700">65,000+ Facebook Community Leader</span>
+                <span className="text-gray-700">65,000+ Industry Professional Network</span>
               </div>
               <div className="flex items-center">
                 <Handshake className="w-5 h-5 text-teal-primary mr-3" />
-                <span className="text-gray-700">Professional Financing Consultant</span>
+                <span className="text-gray-700">Commercial Financing Specialist</span>
               </div>
               <div className="flex items-center">
                 <Award className="w-5 h-5 text-teal-primary mr-3" />
-                <span className="text-gray-700">ROK Financial • Preferred Funding • AAdvantage Partner</span>
+                <span className="text-gray-700">Strategic Partnership Network</span>
               </div>
             </div>
 

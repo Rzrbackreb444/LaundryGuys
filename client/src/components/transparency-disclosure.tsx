@@ -96,10 +96,10 @@ export default function TransparencyDisclosure() {
 
         <div className="text-center mt-12">
           <p className="text-lg text-gray-700 max-w-4xl mx-auto">
-            <strong>Our Mission:</strong> Having overcome significant personal challenges including stroke recovery, 
-            we understand the importance of accessing capital to build and grow successful businesses. Our expertise 
-            in commercial laundry financing comes from decades of industry experience and a commitment to helping 
-            entrepreneurs achieve their goals through strategic financial partnerships.
+            <strong>Our Mission:</strong> We understand the challenges entrepreneurs face when building and scaling 
+            successful businesses. Our expertise in commercial laundry financing comes from decades of industry 
+            experience and a commitment to helping business owners achieve their goals through strategic financial 
+            partnerships and professional consultation services.
           </p>
         </div>
       </div>

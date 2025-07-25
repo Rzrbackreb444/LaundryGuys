@@ -77,15 +77,15 @@ export default function HeroSection() {
           <div className="mb-8">
             <span className="inline-flex items-center bg-white/20 backdrop-blur-sm text-white text-sm font-medium px-4 py-2 rounded-full border border-white/30">
               <Star className="w-4 h-4 text-yellow-300 mr-2" />
-              Stroke Survivor • Lifetime Commercial Laundry Expertise
+              Industry Leaders • Proven Track Record • Professional Excellence
             </span>
           </div>
           <h1 className="text-4xl md:text-6xl font-bold mb-6 leading-tight">
-            From Wheelchair to<br />
-            <span className="text-yellow-300">Your Success Partner</span>
+            Commercial Laundry<br />
+            <span className="text-yellow-300">Financing Experts</span>
           </h1>
           <p className="text-xl md:text-2xl mb-8 max-w-3xl mx-auto leading-relaxed">
-            After surviving a massive stroke and fighting back from a wheelchair, I help laundromat owners access the capital that transforms dreams into profitable businesses. Complete transparency, lifetime industry expertise.
+            Leveraging decades of industry experience and proven resilience to help laundromat owners access the capital that transforms business opportunities into profitable enterprises.
           </p>
           
           {/* Hero Stats Cards */}
@@ -137,11 +137,11 @@ export default function HeroSection() {
               <div className="text-sm text-gray-600">Industry Professionals</div>
             </div>
             <div className="trust-indicator">
-              <div className="text-2xl font-bold text-teal-primary">6 Years</div>
-              <div className="text-sm text-gray-600">Stroke Recovery</div>
+              <div className="text-2xl font-bold text-teal-primary">$25K - $5M</div>
+              <div className="text-sm text-gray-600">Funding Solutions</div>
             </div>
             <div className="trust-indicator">
-              <div className="text-2xl font-bold text-teal-primary">Lifetime</div>
+              <div className="text-2xl font-bold text-teal-primary">Decades</div>
               <div className="text-sm text-gray-600">Industry Experience</div>
             </div>
           </div>
