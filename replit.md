@@ -106,6 +106,15 @@ The application follows a full-stack TypeScript architecture with the following 
 - **Lead Management**: Complete CRUD operations for leads and consultation requests
 - **Responsive Design**: Mobile-first approach with Tailwind breakpoints
 - **Type Safety**: End-to-end TypeScript with shared schemas
-- **Professional Branding**: Custom teal theme reflecting The Laundromat Financial Group identity
+- **Professional Branding**: Custom teal theme with actual transparent TLFG logo throughout
+- **Authentic Data**: Uses only real Nicholas Kremers photo and marketing materials - no mock data
+- **Equipment Partnership**: AAdvantage Laundry Systems integration with "Made in USA" messaging
+
+### Recent Updates (January 25, 2025)
+- Integrated transparent TLFG logo (`transparent logo tlfg_1753417899708.png`) in header navigation and footer
+- Updated equipment section to use transparent logo instead of side-by-side version
+- Confirmed About section uses authentic Nicholas Kremers photo
+- All sections now feature only real data with complete transparency
+- Professional loan requirements section showcases GoKapital's exact financing programs
 
 The application is designed to be easily deployable on platforms like Replit while maintaining production-ready architecture patterns and scalability considerations.

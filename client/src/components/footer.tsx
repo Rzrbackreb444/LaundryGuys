@@ -1,4 +1,5 @@
 import { Facebook, Linkedin, Twitter } from "lucide-react";
+import tlfgLogo from "@assets/transparent logo tlfg_1753417899708.png";
 
 export default function Footer() {
   const currentYear = new Date().getFullYear();
@@ -8,16 +9,12 @@ export default function Footer() {
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
         <div className="grid md:grid-cols-4 gap-8">
           <div>
-            <div className="flex items-center space-x-3 mb-4">
-              <div className="w-10 h-10 bg-teal-primary rounded-lg flex items-center justify-center">
-                <div className="w-6 h-6 bg-white rounded-full flex items-center justify-center">
-                  <div className="w-3 h-3 bg-teal-primary rounded-full"></div>
-                </div>
-              </div>
-              <div>
-                <h3 className="font-bold">The Laundromat</h3>
-                <p className="text-sm text-teal-primary">Financial Group</p>
-              </div>
+            <div className="mb-4">
+              <img 
+                src={tlfgLogo} 
+                alt="The Laundromat Financial Group" 
+                className="h-16 w-auto object-contain mb-4"
+              />
             </div>
             <p className="text-gray-400 text-sm mb-4">
               Professional commercial financing consultant specializing in laundromat and related industries.

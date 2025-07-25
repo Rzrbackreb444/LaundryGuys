@@ -1,6 +1,7 @@
 import { Button } from "@/components/ui/button";
 import { Phone, Calculator, Star } from "lucide-react";
 import modernLaundromatImg from "@assets/the laundromat modern design_1753409385390.png";
+import tlfgLogo from "@assets/transparent logo tlfg_1753417899708.png";
 
 export default function HeroSection() {
   const scrollToQualification = () => {
@@ -18,15 +19,11 @@ export default function HeroSection() {
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
           <div className="flex justify-between items-center py-4">
             <div className="flex items-center space-x-3">
-              <div className="w-12 h-12 bg-teal-primary rounded-lg flex items-center justify-center">
-                <div className="w-8 h-8 bg-white rounded-full flex items-center justify-center">
-                  <div className="w-4 h-4 bg-teal-primary rounded-full"></div>
-                </div>
-              </div>
-              <div>
-                <h1 className="text-xl font-bold text-gray-900">The Laundromat</h1>
-                <p className="text-sm text-teal-primary font-medium">Financial Group</p>
-              </div>
+              <img 
+                src={tlfgLogo} 
+                alt="The Laundromat Financial Group" 
+                className="h-12 w-auto object-contain"
+              />
             </div>
             <div className="hidden md:flex items-center space-x-8">
               <a href="#services" className="text-gray-700 hover:text-teal-primary transition-colors">Services</a>

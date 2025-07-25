@@ -3,7 +3,7 @@ import { Button } from "@/components/ui/button";
 import { Badge } from "@/components/ui/badge";
 import { CheckCircle, Star, Flag, Wrench, Clock, DollarSign } from "lucide-react";
 import aadvantageImg from "@assets/Aadvantage Marketing Material_1753409816674.jpg";
-import tlfgLogo from "@assets/tlfg  logo light side by side_1753409899427.jpg";
+import tlfgLogo from "@assets/transparent logo tlfg_1753417899708.png";
 
 export default function EquipmentSection() {
   const openAAdvantageContact = () => {
@@ -66,7 +66,7 @@ export default function EquipmentSection() {
                 <img 
                   src={tlfgLogo} 
                   alt="The Laundromat Financial Group Logo" 
-                  className="h-16 object-contain"
+                  className="h-12 object-contain"
                 />
                 <div className="mx-6">
                   <Star className="w-8 h-8 text-yellow-500" />
