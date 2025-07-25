@@ -24,7 +24,7 @@ export interface QualificationResults {
 export function qualifyLead(input: QualificationInput): QualificationResults {
   const programs: QualificationProgram[] = [];
   
-  // Revenue-Based Business Loans (GoKapital's exact requirements)
+  // Revenue-Based Business Loans (GoKapital primary, LendFoundry alternative)
   if (input.annualRevenue >= 360000 && input.timeInBusiness >= 12) {
     programs.push({
       name: 'Revenue-Based Business Loan',
@@ -38,6 +38,21 @@ export function qualifyLead(input: QualificationInput): QualificationResults {
         '3-18 months, daily/weekly payments'
       ],
       applicationUrl: `https://www.gokapital.com/apply?affiliate=nicholas_kremers&program=revenue_based`
+    });
+  } else if (input.annualRevenue >= 200000 && input.timeInBusiness >= 6) {
+    // LendFoundry alternative for lower revenue businesses
+    programs.push({
+      name: 'LendFoundry Alternative Lending',
+      amount: '$10,000 - $2,000,000',
+      approval: '24-48 Hours with Real-time Dashboard',
+      status: 'QUALIFIED',
+      requirements: [
+        '$200,000 annual revenue minimum',
+        '6 months minimum in business',
+        'AI-powered credit assessment',
+        'Real-time loan tracking dashboard'
+      ],
+      applicationUrl: `https://lendfoundry.com/apply?broker=nicholas_kremers&industry=commercial_laundry`
     });
   }
 
@@ -55,6 +70,21 @@ export function qualifyLead(input: QualificationInput): QualificationResults {
         '1-5 years, monthly payments, 60-95% financing'
       ],
       applicationUrl: `https://www.gokapital.com/apply?affiliate=nicholas_kremers&program=equipment`
+    });
+  } else if (input.annualRevenue >= 200000 && input.timeInBusiness >= 6 && input.creditScore >= 550) {
+    // LendFoundry equipment financing alternative
+    programs.push({
+      name: 'LendFoundry Equipment Financing',
+      amount: '$15,000 - $3,000,000',
+      approval: '1-3 days with Real-time Tracking',
+      status: 'QUALIFIED',
+      requirements: [
+        '$200,000 annual revenue minimum',
+        '6 months minimum in business',
+        '550+ FICO score required',
+        'Real-time equipment monitoring dashboard'
+      ],
+      applicationUrl: `https://lendfoundry.com/apply?broker=nicholas_kremers&program=equipment&industry=commercial_laundry`
     });
   }
 

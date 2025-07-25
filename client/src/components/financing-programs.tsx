@@ -141,8 +141,18 @@ export default function FinancingPrograms() {
         <div className="text-center mb-16">
           <h2 className="text-4xl font-bold text-gray-900 mb-4">Professional Financing Solutions</h2>
           <p className="text-xl text-gray-600 max-w-3xl mx-auto">
-            Comprehensive funding options using GoKapital's exact requirements and proven approval processes
+            Comprehensive funding options using GoKapital's exact requirements and LendFoundry's advanced alternative lending platform with real-time dashboards
           </p>
+          <div className="flex justify-center items-center space-x-8 mt-6">
+            <div className="flex items-center space-x-2">
+              <div className="w-3 h-3 bg-teal-primary rounded-full"></div>
+              <span className="text-sm font-medium text-gray-700">GoKapital Certified Partner</span>
+            </div>
+            <div className="flex items-center space-x-2">
+              <div className="w-3 h-3 bg-blue-600 rounded-full"></div>
+              <span className="text-sm font-medium text-gray-700">LendFoundry Alternative Platform</span>
+            </div>
+          </div>
         </div>
 
         {/* Main Programs Grid */}
