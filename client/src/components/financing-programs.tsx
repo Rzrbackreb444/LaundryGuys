@@ -141,7 +141,7 @@ export default function FinancingPrograms() {
         <div className="text-center mb-16">
           <h2 className="text-4xl font-bold text-gray-900 mb-4">Professional Financing Solutions</h2>
           <p className="text-xl text-gray-600 max-w-3xl mx-auto">
-            Complete commercial financing through Lendio's 75+ lender marketplace with integrated dashboard covering all loan types: personal, startup, business, equipment, SBA, commercial real estate with high-commission broker program
+            Specialized financing for NY/NJ laundromat operators through Lendio's 75+ lender marketplace: equipment financing for washers/dryers, working capital for operations, and business expansion loans - perfect for lease-based laundromats
           </p>
           <div className="flex justify-center items-center mt-6">
             <div className="flex items-center space-x-2 bg-blue-50 px-4 py-2 rounded-full">
