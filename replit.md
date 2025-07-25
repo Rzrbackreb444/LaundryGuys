@@ -2,7 +2,7 @@
 
 ## Overview
 
-This is a commercial financing consultation application for The Laundromat Financial Group, specializing in providing financing solutions for laundromat owners and related industries. The application serves as a lead qualification system that connects potential clients with Nicholas Kremers, a GoKapital certified broker partner.
+This is a commercial financing consultation application for The Laundromat Financial Group, specializing in providing financing solutions for laundromat owners and related industries. The application serves as a lead qualification system that connects potential clients with Nicholas Kremers, an independent commercial financing consultant with multi-tier lending network partnerships.
 
 ## User Preferences
 
@@ -115,7 +115,7 @@ The application follows a full-stack TypeScript architecture with the following 
 - Replit-specific plugins for development environment integration
 
 ### Key Features
-- **Qualification Engine**: Implements GoKapital's exact lending requirements
+- **Qualification Engine**: Implements multi-tier lending network requirements (Levr, LendingClub, Lendflow)
 - **Lead Management**: Complete CRUD operations for leads and consultation requests
 - **Responsive Design**: Mobile-first approach with Tailwind breakpoints
 - **Type Safety**: End-to-end TypeScript with shared schemas
@@ -131,6 +131,8 @@ The application follows a full-stack TypeScript architecture with the following 
 - **Automated Routing Logic**: Smart qualification engine automatically routes leads to highest-commission, best-fit partners based on credit score, revenue, and business characteristics
 - **Revenue Diversification**: Equipment financing (1.5%), business acquisitions (1-2%), factoring (25% of factor fee), asset-based lending (0.5-1% of facility)
 - **Technology Advantage**: Full API integration capabilities with real-time decision engines and automated submission workflows
+
+**CRITICAL CORRECTION**: Nicholas Kremers is NOT a GoKapital broker. He is an independent consultant with multi-tier lending network partnerships including Levr, LendingClub, and Lendflow.
 
 ### Recent Updates (January 25, 2025)
 - **Complete A-Z Business Journey Implementation**: Built comprehensive step-by-step journey from market research to profitable operations with progress tracking

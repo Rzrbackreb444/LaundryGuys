@@ -9,7 +9,7 @@ import commercialLaundryImg from "@assets/AdobeStock_641331151_1753409473385.jpe
 import laundromatFloorImg from "@assets/AdobeStock_790549884_1753409307807.jpeg";
 
 export default function FinancingPrograms() {
-  const openGoKapitalApplication = (program: string) => {
+  const openFundingApplication = (program: string) => {
     // First scroll to qualification form for pre-screening
     const qualificationSection = document.getElementById('qualification');
     if (qualificationSection) {
@@ -206,10 +206,10 @@ export default function FinancingPrograms() {
                     ))}
                   </div>
                   <Button 
-                    onClick={() => openGoKapitalApplication(program.id)}
+                    onClick={() => openFundingApplication(program.id)}
                     className="w-full bg-teal-primary hover:bg-teal-dark font-semibold"
                   >
-                    Apply Now - GoKapital Direct
+                    Apply Now - Multi-Tier Network
                   </Button>
                 </CardContent>
               </Card>
@@ -241,7 +241,7 @@ export default function FinancingPrograms() {
                     ))}
                   </div>
                   <Button 
-                    onClick={() => openGoKapitalApplication(program.id)}
+                    onClick={() => openFundingApplication(program.id)}
                     className="w-full bg-teal-primary hover:bg-teal-dark font-semibold"
                   >
                     Get Qualified

@@ -9,10 +9,10 @@ import locOverviewImg from "@assets/LOC Overview_1753410421643.png";
 import realEstateImg from "@assets/Real Estate TLFG-1_1753410446022.jpg";
 
 export default function LoanRequirementsSection() {
-  const openGoKapitalApplication = (program: string) => {
-    const baseUrl = "https://www.gokapital.com/apply";
-    const affiliateParam = "nicholas_kremers";
-    window.open(`${baseUrl}?affiliate=${affiliateParam}&program=${program}`, '_blank');
+  const openFundingApplication = (program: string) => {
+    // Redirect to our funding hub platform
+    const baseUrl = "https://funding.laundryguys.net/apply";
+    window.open(`${baseUrl}?program=${program}`, '_blank');
   };
 
   const loanTypes = [
@@ -183,7 +183,7 @@ export default function LoanRequirementsSection() {
         <div className="text-center mb-16">
           <h2 className="text-4xl font-bold text-gray-900 mb-4">Professional Loan Requirements</h2>
           <p className="text-xl text-gray-600 max-w-3xl mx-auto">
-            Comprehensive breakdown of GoKapital's exact minimum requirements for each financing program
+            Comprehensive breakdown of our multi-tier lending network requirements including Levr, LendingClub, and Lendflow
           </p>
         </div>
 
@@ -326,10 +326,10 @@ export default function LoanRequirementsSection() {
                   </div>
 
                   <Button 
-                    onClick={() => openGoKapitalApplication(loan.id)}
+                    onClick={() => openFundingApplication(loan.id)}
                     className="w-full bg-teal-primary hover:bg-teal-dark font-semibold"
                   >
-                    Apply Now - GoKapital Direct
+                    Apply Now - Multi-Tier Network
                   </Button>
                 </CardContent>
               </Card>

@@ -31,28 +31,28 @@ export default function LoanCalculator() {
   const [showLeadCapture, setShowLeadCapture] = useState(false);
   const { getAttribution } = useAttributionTracking();
 
-  // GoKapital's actual rate structures (2025)
+  // Multi-tier lending network rate structures (2025)
   const getLoanRate = (type: string, credit: number): number => {
     const baseRates = {
-      equipment: 20.5,    // GoKapital Equipment: 6%-35% (midpoint ~20.5%)
-      sba: 8.5,           // GoKapital SBA 7(a): 3%-14% (midpoint ~8.5%)
-      revenue: 18.0,      // GoKapital Working Capital/Revenue-based
-      startup: 25.0       // GoKapital higher-risk personal/startup loans
+      equipment: 18.5,    // Levr/LendingClub Equipment: 5%-32% (midpoint ~18.5%)
+      sba: 7.5,           // SBA 7(a) through network: 3%-12% (midpoint ~7.5%)
+      revenue: 16.0,      // Working Capital/Revenue-based
+      startup: 22.0       // Higher-risk startup loans
     };
 
     let rate = baseRates[type as keyof typeof baseRates] || 12.0;
 
-    // GoKapital credit score adjustments
-    if (credit >= 750) rate -= 3.0;
-    else if (credit >= 700) rate -= 2.0;
-    else if (credit >= 650) rate -= 1.0;
-    else if (credit < 600) rate += 5.0;
+    // Multi-tier network credit score adjustments
+    if (credit >= 750) rate -= 4.0; // Better rates with Levr
+    else if (credit >= 700) rate -= 2.5;
+    else if (credit >= 650) rate -= 1.5;
+    else if (credit < 600) rate += 4.0;
 
-    // GoKapital rate floors and ceilings
-    if (type === 'equipment') return Math.max(Math.min(rate, 35.0), 6.0);
-    if (type === 'sba') return Math.max(Math.min(rate, 14.0), 3.0);
+    // Network rate floors and ceilings
+    if (type === 'equipment') return Math.max(Math.min(rate, 32.0), 5.0);
+    if (type === 'sba') return Math.max(Math.min(rate, 12.0), 3.0);
     
-    return Math.max(rate, 6.0); // GoKapital minimum rate floor
+    return Math.max(rate, 5.0); // Network minimum rate floor
   };
 
   const getRecommendedPartner = (type: string, credit: number, amount: number) => {

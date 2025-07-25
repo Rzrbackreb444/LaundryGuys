@@ -59,7 +59,7 @@ export const contactRequests = pgTable("contact_requests", {
   createdAt: timestamp("created_at").defaultNow(),
 });
 
-// Funding applications (for GoKapital integration)
+// Funding applications (for multi-tier lending network integration)
 export const fundingApplications = pgTable("funding_applications", {
   id: varchar("id").primaryKey().default(sql`gen_random_uuid()`),
   userId: varchar("user_id").references(() => users.id),
