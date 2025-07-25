@@ -121,8 +121,8 @@ The application follows a full-stack TypeScript architecture with the following 
 - Added accurate loan calculator using real commercial lending formulas and July 2025 market rates
 - Calculator includes credit score adjustments and authentic rate structures for all loan types
 - Connected all buttons and navigation throughout front-end and back-end
-- Integrated triple-platform financing ecosystem: GoKapital (established broker partnership), Clean Laundry Funding (laundromat specialists), and Lev (CRE agency platform)
-- Complete financing coverage: GoKapital working capital ($30K-$50M), Clean Laundry equipment/acquisitions ($25K-$2M), Lev CRE ($1M-$100M) with 4,000+ lender network
+- Integrated automated agency platform: Levr.ai (50+ lenders, 100% commission, autopilot workflows), GoKapital (established partnership), Clean Laundry Funding (laundromat specialists)
+- Complete financing coverage: Levr.ai automated ($100K-$50M), GoKapital working capital ($30K-$50M), Clean Laundry equipment/acquisitions ($25K-$2M)
 - Easy qualification requirements: 500+ credit score, 6 months business history, $75K-$120K annual revenue
 - Broker partner program with embedded lending platform, dedicated account managers, and real-time performance analytics
 - All sections now feature only real data with complete transparency and premium visuals

@@ -58,20 +58,20 @@ export function qualifyLead(input: QualificationInput): QualificationResults {
     });
   }
 
-  // Lev Commercial Real Estate (Agency Platform)
-  if (input.annualRevenue >= 200000 && input.timeInBusiness >= 12 && input.creditScore >= 650) {
+  // Levr.ai Automated Platform (Business Loans)
+  if (input.annualRevenue >= 100000 && input.timeInBusiness >= 6 && input.creditScore >= 500) {
     programs.push({
-      name: 'Lev CRE Agency Platform',
-      amount: '$1,000,000 - $100,000,000',
-      approval: '4,000+ Lender Network, AI Matching',
+      name: 'Levr.ai Automated Lending',
+      amount: '$100,000 - $50,000,000',
+      approval: '50+ Lenders, AI Matching, Autopilot',
       status: 'QUALIFIED',
       requirements: [
-        '$200,000 annual revenue minimum',
-        '12 months minimum in business',
-        '650+ FICO score required',
-        'Commercial real estate focus'
+        '$100,000 annual revenue minimum',
+        '6 months minimum in business',
+        '500+ credit score required',
+        '100% commission retention, automated workflows'
       ],
-      applicationUrl: `https://www.lev.co/apply?broker=nicholas_kremers&program=commercial_real_estate`
+      applicationUrl: `https://levr.ai/apply?broker=nicholas_kremers&automated=true`
     });
   }
 
