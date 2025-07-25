@@ -58,7 +58,7 @@ export default function CompleteBusinessStructure() {
         "Installation coordination",
         "Warranty management"
       ],
-      platform: "marketplace.laundryguys.net",
+      platform: "Equipment Hub",
       pricing: "1.5% commission",
       outcome: "Complete equipment package ready for installation"
     },
@@ -72,7 +72,7 @@ export default function CompleteBusinessStructure() {
         "Initial marketing campaigns",
         "Operational fine-tuning"
       ],
-      platform: "laundryguys.net/consulting",
+      platform: "Consulting Services",
       pricing: "$2,500-25,000",
       outcome: "Successful launch with immediate profitability path"
     },
@@ -86,7 +86,7 @@ export default function CompleteBusinessStructure() {
         "Predictive maintenance",
         "Revenue optimization"
       ],
-      platform: "servicetech.laundryguys.net + analytics.laundryguys.net", 
+      platform: "ServiceTech AI + Analytics Dashboard", 
       pricing: "$99-399/month",
       outcome: "Sustained profitability with minimal management overhead"
     }

@@ -44,7 +44,7 @@ export default function SubdomainServices() {
     {
       id: "funding",
       title: "Funding Hub",
-      subtitle: "funding.laundryguys.net",
+      subtitle: "Integrated Funding Hub",
       icon: DollarSign,
       description: "Multi-tier lending network with Levr, LendingClub, Lendflow",
       price: "Up to 3% commission",
@@ -57,12 +57,12 @@ export default function SubdomainServices() {
         "Equipment financing focus"
       ],
       color: "bg-teal-500",
-      url: "https://funding.laundryguys.net"
+      url: "/funding-hub"
     },
     {
       id: "marketplace",
       title: "Equipment Marketplace",
-      subtitle: "marketplace.laundryguys.net",
+      subtitle: "Equipment Marketplace",
       icon: ShoppingCart,
       description: "USA-made equipment sourcing with AAdvantage partnership",
       price: "1.5% commission",
@@ -75,12 +75,12 @@ export default function SubdomainServices() {
         "Warranty management"
       ],
       color: "bg-purple-500",
-      url: "https://marketplace.laundryguys.net"
+      url: "/equipment-marketplace"
     },
     {
       id: "analytics",
       title: "Business Analytics",
-      subtitle: "analytics.laundryguys.net",
+      subtitle: "Business Analytics Dashboard",
       icon: BarChart3,
       description: "Performance tracking and optimization dashboard",
       price: "Revenue share model",
@@ -93,7 +93,7 @@ export default function SubdomainServices() {
         "Benchmark comparisons"
       ],
       color: "bg-orange-500",
-      url: "https://analytics.laundryguys.net"
+      url: "/analytics-dashboard"
     }
   ];
 

@@ -12,12 +12,18 @@ Preferred communication style: Simple, everyday language.
 
 **Strategic Focus**: Create immersive, depth-driven experiences that actually help people succeed in the laundromat business, not basic tools like everyone else. Position as the authoritative industry platform with "Laundry Guys" brand recognition.
 
-**Optimal 5-Subdomain Architecture**:
+**DEPLOYMENT STRATEGY**:
+
+**Current Development**: This comprehensive platform is being built on Replit for rapid development and testing. The application runs on Replit's infrastructure with a `.replit.app` domain during development.
+
+**Future Production**: Once complete, this integrated platform will be deployed to:
 - **Main Platform**: laundryguys.net - Core consulting, documents, featured success stories
 - **AI Location Analysis**: location.laundryguys.net - Instant demographic analysis ($299 each, 100+ reports/month potential)
 - **ServiceTech AI**: servicetech.laundryguys.net - 24/7 equipment diagnostics and maintenance ($99-399/month SaaS)
 - **Funding Hub**: funding.laundryguys.net - Multi-tier lending network (up to 3% commission)
 - **Equipment Marketplace**: marketplace.laundryguys.net - USA equipment sourcing (1.5% commission)
+
+**Current Architecture**: Single integrated application with all features accessible through navigation, built for easy deployment to production domains.
 
 **Integrated Ecosystem**: Each subdomain maintains the Laundry Guys brand but focuses on specific business functions while cross-linking for complete business guidance.
 
