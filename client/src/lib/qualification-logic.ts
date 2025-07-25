@@ -24,71 +24,54 @@ export interface QualificationResults {
 export function qualifyLead(input: QualificationInput): QualificationResults {
   const programs: QualificationProgram[] = [];
   
-  // Credibly Business Loans (All Industries)
-  if (input.annualRevenue >= 180000 && input.timeInBusiness >= 6 && input.creditScore >= 500) {
-    programs.push({
-      name: 'Credibly Business Loan',
-      amount: '$10,000 - $400,000',
-      approval: 'Same-Day Funding Available',
-      status: 'QUALIFIED',
-      requirements: [
-        '$15,000 monthly revenue minimum',
-        '6 months minimum in business',
-        '500+ credit score required',
-        'Data science evaluation beyond credit'
-      ],
-      applicationUrl: `https://www.credibly.com/apply?broker=nicholas_kremers`
-    });
-  }
-
-  // Lead Stack Media Business Financing (All Industries)
-  if (input.annualRevenue >= 120000 && input.timeInBusiness >= 3 && input.creditScore >= 550) {
-    programs.push({
-      name: 'Lead Stack Business Financing',
-      amount: '$5,000 - $2,000,000',
-      approval: 'High-Commission Lead Generation',
-      status: 'QUALIFIED',
-      requirements: [
-        '$10,000 monthly revenue minimum',
-        '3 months minimum in business',
-        '550+ credit score required',
-        '90% commission to broker'
-      ],
-      applicationUrl: `https://www.leadstackmedia.com/apply?broker=nicholas_kremers`
-    });
-  }
-
-  // General Business Working Capital
+  // Lendio Business Loans (All Loan Types)
   if (input.annualRevenue >= 100000 && input.timeInBusiness >= 6 && input.creditScore >= 500) {
     programs.push({
-      name: 'Working Capital Loan',
-      amount: '$10,000 - $500,000',
-      approval: '24-48 Hour Decisions',
+      name: 'Lendio Business Loan Marketplace',
+      amount: '$5,000 - $5,000,000',
+      approval: '75+ Lenders, 24-Hour Decisions',
       status: 'QUALIFIED',
       requirements: [
         '$100,000 annual revenue minimum',
         '6 months minimum in business',
         '500+ credit score required',
-        'Flexible repayment terms'
+        'Single application, multiple offers'
       ],
-      applicationUrl: `https://www.lendio.com/apply?broker=nicholas_kremers&program=working_capital`
+      applicationUrl: `https://www.lendio.com/apply?broker=nicholas_kremers&industry=laundromat`
     });
   }
 
-  // Equipment Financing (All Industries)
-  if (input.annualRevenue >= 120000 && input.timeInBusiness >= 6 && input.creditScore >= 550) {
+  // Lendio Equipment Financing
+  if (input.annualRevenue >= 75000 && input.timeInBusiness >= 6 && input.creditScore >= 550) {
     programs.push({
-      name: 'Equipment Financing',
-      amount: '$15,000 - $5,000,000',
-      approval: '1-3 Days with High Commission',
+      name: 'Lendio Equipment Financing',
+      amount: '$10,000 - $5,000,000',
+      approval: '1-3 Days via Dashboard',
+      status: 'QUALIFIED',
+      requirements: [
+        '$75,000 annual revenue minimum',
+        '6 months minimum in business',
+        '550+ FICO score required',
+        'Equipment as collateral'
+      ],
+      applicationUrl: `https://www.lendio.com/apply?broker=nicholas_kremers&program=equipment`
+    });
+  }
+
+  // Lendio SBA Loans
+  if (input.annualRevenue >= 120000 && input.timeInBusiness >= 12 && input.creditScore >= 640) {
+    programs.push({
+      name: 'Lendio SBA Loans',
+      amount: '$25,000 - $5,000,000',
+      approval: 'SBA Network via Dashboard',
       status: 'QUALIFIED',
       requirements: [
         '$120,000 annual revenue minimum',
-        '6 months minimum in business',
-        '550+ FICO score required',
-        'Equipment serves as collateral'
+        '12 months minimum in business',
+        '640+ FICO score required',
+        'SBA qualification requirements'
       ],
-      applicationUrl: `https://www.credibly.com/apply?broker=nicholas_kremers&program=equipment`
+      applicationUrl: `https://www.lendio.com/apply?broker=nicholas_kremers&program=sba`
     });
   }
 

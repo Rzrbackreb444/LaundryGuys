@@ -121,10 +121,10 @@ The application follows a full-stack TypeScript architecture with the following 
 - Added accurate loan calculator using real commercial lending formulas and July 2025 market rates
 - Calculator includes credit score adjustments and authentic rate structures for all loan types
 - Connected all buttons and navigation throughout front-end and back-end
-- Integrated high-commission business and laundromat financing platforms: Lead Stack Media (90% commission), Credibly (all industries), Lendio marketplace
-- Comprehensive loan coverage: working capital, equipment financing, business expansion, commercial real estate, startup funding
-- Easy qualification requirements: 500+ credit score, 3-6 months business history, $10K-$15K monthly revenue
-- Multi-industry expertise with same-day funding capabilities and high-commission affiliate structure
+- Integrated Lendio as primary lending platform - 75+ lender marketplace with comprehensive API integration and partner dashboard
+- Complete loan coverage: business loans, equipment financing, SBA loans, commercial real estate, personal loans, startup funding
+- Easy qualification requirements: 500+ credit score, 6 months business history, $75K-$120K annual revenue
+- Broker partner program with embedded lending platform, dedicated account managers, and real-time performance analytics
 - All sections now feature only real data with complete transparency and premium visuals
 
 The application is designed to be easily deployable on platforms like Replit while maintaining production-ready architecture patterns and scalability considerations.
