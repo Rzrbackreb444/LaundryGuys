@@ -141,20 +141,20 @@ export default function FinancingPrograms() {
         <div className="text-center mb-16">
           <h2 className="text-4xl font-bold text-gray-900 mb-4">Professional Financing Solutions</h2>
           <p className="text-xl text-gray-600 max-w-3xl mx-auto">
-            The Laundromat Financial Group operates as a specialized marketplace connecting NY/NJ laundromat operators with vetted direct lenders. Our Frappe-powered platform automates the entire process from application to funding, providing access to private lenders, institutional investors, and capital sources through one streamlined system
+            The Laundromat Financial Group operates from Arkansas as a specialized referral network connecting laundromat operators nationwide with vetted marketplace lenders. Our automated platform streamlines applications across multiple funding sources including Lendio, National Business Capital, and Visio Lending partnership programs - no licensing required
           </p>
           <div className="flex justify-center items-center space-x-3 mt-6 flex-wrap gap-y-2">
             <div className="flex items-center space-x-2 bg-teal-50 px-3 py-2 rounded-full">
               <div className="w-3 h-3 bg-teal-600 rounded-full"></div>
-              <span className="text-sm font-medium text-teal-800">TLFG Marketplace - Direct Lender Network</span>
+              <span className="text-sm font-medium text-teal-800">Arkansas-Based - No License Required</span>
             </div>
             <div className="flex items-center space-x-2 bg-purple-50 px-3 py-2 rounded-full">
               <div className="w-3 h-3 bg-purple-600 rounded-full"></div>
-              <span className="text-sm font-medium text-purple-800">Frappe Platform - Automated Management</span>
+              <span className="text-sm font-medium text-purple-800">Frappe Platform - Automated Referrals</span>
             </div>
             <div className="flex items-center space-x-2 bg-blue-50 px-3 py-2 rounded-full">
               <div className="w-3 h-3 bg-blue-600 rounded-full"></div>
-              <span className="text-sm font-medium text-blue-800">Private Capital - Institutional Access</span>
+              <span className="text-sm font-medium text-blue-800">Marketplace Partners - 75+ Lenders</span>
             </div>
           </div>
         </div>
