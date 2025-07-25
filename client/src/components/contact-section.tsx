@@ -11,7 +11,7 @@ import { Textarea } from "@/components/ui/textarea";
 import { Phone, Mail, Globe } from "lucide-react";
 import { apiRequest } from "@/lib/queryClient";
 import { useToast } from "@/hooks/use-toast";
-import bigDexterImg from "@assets/big dexter laundromat_1753409319243.jpg";
+import bigDexterImg from "@assets/Dexter Laundromat Stock photo_1753409350432.jpg";
 
 const consultationSchema = z.object({
   firstName: z.string().min(1, "First name is required"),

@@ -1,4 +1,4 @@
-import laundromatCornerImg from "@assets/dexter laundromat corner shot_1753409335579.jpg";
+import laundromatCornerImg from "@assets/laundromat image_1753409499457.png";
 
 export default function ProcessSection() {
   const steps = [

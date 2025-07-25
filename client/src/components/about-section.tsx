@@ -1,7 +1,7 @@
 import { Button } from "@/components/ui/button";
 import { Star, Users, Handshake, Award, Phone, Mail } from "lucide-react";
 import nickImage from "@assets/Nick_1753417952693.jpg";
-import modernLaundryBg from "@assets/AdobeStock_507641449_1753409325547.jpeg";
+import modernLaundryBg from "@assets/big dexter laundromat_1753409319243.jpg";
 
 export default function AboutSection() {
   const callPhone = () => {

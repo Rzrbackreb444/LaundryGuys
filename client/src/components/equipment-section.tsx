@@ -4,6 +4,7 @@ import { Badge } from "@/components/ui/badge";
 import { CheckCircle, Star, Flag, Wrench, Clock, DollarSign } from "lucide-react";
 import aadvantageImg from "@assets/Aadvantage Marketing Material_1753409816674.jpg";
 import tlfgLogo from "@assets/transparent logo tlfg_1753417899708.png";
+import commercialLaundryBg from "@assets/AdobeStock_507641449_1753409325547.jpeg";
 
 export default function EquipmentSection() {
   const openAAdvantageContact = () => {
@@ -30,8 +31,14 @@ export default function EquipmentSection() {
   ];
 
   return (
-    <section className="py-20 bg-gradient-to-br from-blue-50 via-white to-red-50">
-      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+    <section className="py-20 relative">
+      <div 
+        className="absolute inset-0 bg-cover bg-center bg-no-repeat"
+        style={{
+          backgroundImage: `linear-gradient(rgba(255, 255, 255, 0.93), rgba(255, 255, 255, 0.93)), url(${commercialLaundryBg})`
+        }}
+      />
+      <div className="relative z-10 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
         <div className="text-center mb-16">
           <h2 className="text-4xl font-bold text-gray-900 mb-4">Equipment Partnership</h2>
           <p className="text-xl text-gray-600 max-w-3xl mx-auto">

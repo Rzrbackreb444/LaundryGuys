@@ -12,6 +12,7 @@ import { CheckCircle, Search, AlertCircle } from "lucide-react";
 import { apiRequest } from "@/lib/queryClient";
 import { useToast } from "@/hooks/use-toast";
 import type { QualificationResults } from "@/lib/qualification-logic";
+import qualificationBg from "@assets/AdobeStock_111864759_1753409402904.jpeg";
 
 const qualificationSchema = z.object({
   businessName: z.string().min(1, "Business name is required"),
@@ -108,8 +109,14 @@ export default function QualificationForm() {
   };
 
   return (
-    <section id="qualification" className="py-20 bg-gradient-to-br from-teal-light to-white">
-      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+    <section id="qualification" className="py-20 relative">
+      <div 
+        className="absolute inset-0 bg-cover bg-center bg-no-repeat"
+        style={{
+          backgroundImage: `linear-gradient(rgba(240, 253, 250, 0.95), rgba(255, 255, 255, 0.95)), url(${qualificationBg})`
+        }}
+      />
+      <div className="relative z-10 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
         <div className="text-center mb-16">
           <h2 className="text-4xl font-bold text-gray-900 mb-4">Qualify for Up to $5,000,000 Today</h2>
           <p className="text-xl text-gray-600 max-w-3xl mx-auto">
