@@ -20,6 +20,12 @@ import {
   type InsertFundingApplication,
   type InsertConsultationRequest,
   type InsertDocumentAccess,
+  crmLeads,
+  type CrmLead,
+  type InsertCrmLead,
+  crmActivities,
+  type CrmActivity,
+  type InsertCrmActivity,
 } from "@shared/schema";
 import { db } from "./db";
 import { eq, desc, and } from "drizzle-orm";
@@ -55,6 +61,17 @@ export interface IStorage {
   // Document access operations
   createDocumentAccess(access: InsertDocumentAccess): Promise<DocumentAccess>;
   getUserDocumentAccess(userId: string): Promise<DocumentAccess[]>;
+  
+  // CRM Lead operations
+  createCrmLead(lead: InsertCrmLead): Promise<CrmLead>;
+  getCrmLeads(): Promise<CrmLead[]>;
+  updateCrmLead(leadId: string, updates: Partial<InsertCrmLead>): Promise<CrmLead>;
+  getCrmLeadById(leadId: string): Promise<CrmLead | undefined>;
+  
+  // CRM Activity operations
+  createCrmActivity(activity: InsertCrmActivity): Promise<CrmActivity>;
+  getCrmActivitiesForLead(leadId: string): Promise<CrmActivity[]>;
+  getAllCrmActivities(): Promise<CrmActivity[]>;
 }
 
 export class DatabaseStorage implements IStorage {
@@ -208,6 +225,52 @@ export class DatabaseStorage implements IStorage {
       .from(documentAccess)
       .where(eq(documentAccess.userId, userId))
       .orderBy(desc(documentAccess.createdAt));
+  }
+
+  // CRM Lead operations
+  async createCrmLead(lead: InsertCrmLead): Promise<CrmLead> {
+    const [newLead] = await db.insert(crmLeads).values(lead).returning();
+    return newLead;
+  }
+
+  async getCrmLeads(): Promise<CrmLead[]> {
+    return await db.select().from(crmLeads).orderBy(desc(crmLeads.lastContact));
+  }
+
+  async updateCrmLead(leadId: string, updates: Partial<InsertCrmLead>): Promise<CrmLead> {
+    const [updatedLead] = await db
+      .update(crmLeads)
+      .set({ ...updates, updatedAt: new Date() })
+      .where(eq(crmLeads.id, leadId))
+      .returning();
+    return updatedLead;
+  }
+
+  async getCrmLeadById(leadId: string): Promise<CrmLead | undefined> {
+    const [lead] = await db.select().from(crmLeads).where(eq(crmLeads.id, leadId));
+    return lead;
+  }
+
+  // CRM Activity operations
+  async createCrmActivity(activity: InsertCrmActivity): Promise<CrmActivity> {
+    const [newActivity] = await db.insert(crmActivities).values(activity).returning();
+    return newActivity;
+  }
+
+  async getCrmActivitiesForLead(leadId: string): Promise<CrmActivity[]> {
+    return await db
+      .select()
+      .from(crmActivities)
+      .where(eq(crmActivities.leadId, leadId))
+      .orderBy(desc(crmActivities.createdAt));
+  }
+
+  async getAllCrmActivities(): Promise<CrmActivity[]> {
+    return await db
+      .select()
+      .from(crmActivities)
+      .orderBy(desc(crmActivities.createdAt))
+      .limit(50);
   }
 }
 

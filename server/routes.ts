@@ -1,7 +1,7 @@
 import type { Express } from "express";
 import { createServer, type Server } from "http";
 import { storage } from "./storage";
-import { insertConsultationRequest, insertLocationAnalysis } from "@shared/schema";
+import { insertConsultationRequest, insertLocationAnalysis, insertCrmLead, insertCrmActivity } from "@shared/schema";
 import { nanoid } from "nanoid";
 
 export async function registerRoutes(app: Express): Promise<Server> {
@@ -80,6 +80,86 @@ export async function registerRoutes(app: Express): Promise<Server> {
     } catch (error) {
       console.error("Error fetching contact requests:", error);
       res.status(500).json({ error: "Failed to fetch contact requests" });
+    }
+  });
+
+  // CRM Lead endpoints
+  app.post("/api/crm/leads", async (req, res) => {
+    try {
+      const validatedData = insertCrmLead.parse(req.body);
+      const lead = await storage.createCrmLead({
+        id: nanoid(),
+        ...validatedData,
+      });
+      
+      console.log(`🎯 CRM Lead Created: ${validatedData.name} - ${validatedData.email}`);
+      res.json(lead);
+    } catch (error) {
+      console.error("CRM lead creation error:", error);
+      res.status(400).json({ 
+        error: "Invalid lead data",
+        details: error instanceof Error ? error.message : "Unknown error"
+      });
+    }
+  });
+
+  app.get("/api/crm/leads", async (req, res) => {
+    try {
+      const leads = await storage.getCrmLeads();
+      res.json(leads);
+    } catch (error) {
+      console.error("Error fetching CRM leads:", error);
+      res.status(500).json({ error: "Failed to fetch leads" });
+    }
+  });
+
+  app.patch("/api/crm/leads/:id", async (req, res) => {
+    try {
+      const { id } = req.params;
+      const updates = req.body;
+      const updatedLead = await storage.updateCrmLead(id, updates);
+      
+      console.log(`🔄 CRM Lead Updated: ${id}`);
+      res.json(updatedLead);
+    } catch (error) {
+      console.error("CRM lead update error:", error);
+      res.status(400).json({ 
+        error: "Failed to update lead",
+        details: error instanceof Error ? error.message : "Unknown error"
+      });
+    }
+  });
+
+  // CRM Activity endpoints
+  app.post("/api/crm/activities", async (req, res) => {
+    try {
+      const validatedData = insertCrmActivity.parse(req.body);
+      const activity = await storage.createCrmActivity({
+        id: nanoid(),
+        ...validatedData,
+      });
+      
+      console.log(`📝 CRM Activity Created: ${validatedData.activityType} - ${validatedData.subject}`);
+      res.json(activity);
+    } catch (error) {
+      console.error("CRM activity creation error:", error);
+      res.status(400).json({ 
+        error: "Invalid activity data",
+        details: error instanceof Error ? error.message : "Unknown error"
+      });
+    }
+  });
+
+  app.get("/api/crm/activities", async (req, res) => {
+    try {
+      const { leadId } = req.query;
+      const activities = leadId 
+        ? await storage.getCrmActivitiesForLead(leadId as string)
+        : await storage.getAllCrmActivities();
+      res.json(activities);
+    } catch (error) {
+      console.error("Error fetching CRM activities:", error);
+      res.status(500).json({ error: "Failed to fetch activities" });
     }
   });
 

@@ -1,4 +1,6 @@
 import { useState } from "react";
+import { useQuery, useMutation, useQueryClient } from "@tanstack/react-query";
+import { apiRequest } from "@/lib/queryClient";
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from "@/components/ui/card";
 import { Button } from "@/components/ui/button";
 import { Badge } from "@/components/ui/badge";
@@ -29,18 +31,29 @@ import {
   BarChart3
 } from "lucide-react";
 import SEOHead from "@/components/SEOHead";
+import AddLeadForm from "@/components/AddLeadForm";
 
 export default function CRMDashboard() {
   const [activeTab, setActiveTab] = useState("overview");
   const [filterStatus, setFilterStatus] = useState("all");
+  const [showAddLeadForm, setShowAddLeadForm] = useState(false);
 
-  // Comprehensive CRM Data - Real business scenarios
+  // Fetch real CRM data from database
+  const { data: crmLeads = [], isLoading: leadsLoading } = useQuery({
+    queryKey: ["/api/crm/leads"],
+  });
+
+  const { data: crmActivities = [] } = useQuery({
+    queryKey: ["/api/crm/activities"],
+  });
+
+  // Calculate real metrics from database data
   const crmMetrics = {
-    totalLeads: 247,
-    qualifiedLeads: 89,
-    activePipeline: "$2.4M",
-    avgDealSize: "$185K",
-    conversionRate: 34,
+    totalLeads: crmLeads.length,
+    qualifiedLeads: crmLeads.filter((lead: any) => lead.stage !== 'initial_contact').length,
+    activePipeline: crmLeads.reduce((sum: number, lead: any) => sum + (parseFloat(lead.value?.replace(/[$,]/g, '') || '0')), 0),
+    avgDealSize: crmLeads.length > 0 ? Math.round(crmLeads.reduce((sum: number, lead: any) => sum + (parseFloat(lead.value?.replace(/[$,]/g, '') || '0')), 0) / crmLeads.length) : 0,
+    conversionRate: crmLeads.length > 0 ? Math.round((crmLeads.filter((lead: any) => lead.probability > 80).length / crmLeads.length) * 100) : 0,
     monthlyGrowth: 18,
     avgResponseTime: "2.4 hours",
     customerLifetimeValue: "$15.2K"
@@ -144,7 +157,7 @@ export default function CRMDashboard() {
     }
   };
 
-  const filteredLeads = filterStatus === "all" ? leadPipeline : leadPipeline.filter(lead => lead.status === filterStatus);
+  const filteredLeads = filterStatus === "all" ? crmLeads : crmLeads.filter((lead: any) => lead.status === filterStatus);
 
   return (
     <>
@@ -167,7 +180,10 @@ export default function CRMDashboard() {
               </p>
             </div>
             <div className="flex gap-3">
-              <Button className="bg-teal-600 hover:bg-teal-700">
+              <Button 
+                className="bg-teal-600 hover:bg-teal-700"
+                onClick={() => setShowAddLeadForm(true)}
+              >
                 <Plus className="h-4 w-4 mr-2" />
                 Add Lead
               </Button>
@@ -185,7 +201,7 @@ export default function CRMDashboard() {
                 <div className="flex items-center justify-between">
                   <div>
                     <p className="text-slate-400 text-sm">Total Leads</p>
-                    <p className="text-3xl font-bold text-white">{crmMetrics.totalLeads}</p>
+                    <p className="text-3xl font-bold text-white">{leadsLoading ? '...' : crmMetrics.totalLeads}</p>
                     <p className="text-green-400 text-sm flex items-center mt-1">
                       <TrendingUp className="h-3 w-3 mr-1" />
                       +{crmMetrics.monthlyGrowth}% this month
@@ -201,7 +217,7 @@ export default function CRMDashboard() {
                 <div className="flex items-center justify-between">
                   <div>
                     <p className="text-slate-400 text-sm">Pipeline Value</p>
-                    <p className="text-3xl font-bold text-white">{crmMetrics.activePipeline}</p>
+                    <p className="text-3xl font-bold text-white">${leadsLoading ? '...' : (crmMetrics.activePipeline / 1000).toFixed(0)}K</p>
                     <p className="text-slate-400 text-sm mt-1">
                       Avg: {crmMetrics.avgDealSize}
                     </p>
@@ -529,6 +545,11 @@ export default function CRMDashboard() {
             </TabsContent>
           </Tabs>
         </div>
+
+        {/* Add Lead Form Modal */}
+        {showAddLeadForm && (
+          <AddLeadForm onClose={() => setShowAddLeadForm(false)} />
+        )}
       </div>
     </>
   );
