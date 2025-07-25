@@ -13,7 +13,7 @@ export default function Footer() {
               <img 
                 src={tlfgLogo} 
                 alt="The Laundromat Financial Group" 
-                className="h-16 w-auto object-contain mb-4"
+                className="h-12 w-auto object-contain mb-4 max-w-[180px]"
               />
             </div>
             <p className="text-gray-400 text-sm mb-4">
