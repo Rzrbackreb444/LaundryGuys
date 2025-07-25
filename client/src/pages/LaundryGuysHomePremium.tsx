@@ -28,6 +28,7 @@ import transparentLogoPath from "@assets/transparent logo tlfg_1753417899708.png
 import nickPhotoPath from "@assets/Nick_1753417952693.jpg";
 import SEOHead from "@/components/SEOHead";
 import FeaturedLaundromat from "@/components/FeaturedLaundromat";
+import CompleteBusinessStructure from "@/components/CompleteBusinessStructure";
 
 export default function LaundryGuysHomePremium() {
   const [email, setEmail] = useState("");

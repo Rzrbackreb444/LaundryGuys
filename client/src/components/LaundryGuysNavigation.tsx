@@ -4,7 +4,7 @@ import { Button } from "@/components/ui/button";
 import { Badge } from "@/components/ui/badge";
 import { NavigationMenu, NavigationMenuItem, NavigationMenuList } from "@/components/ui/navigation-menu";
 import { Sheet, SheetContent, SheetTrigger } from "@/components/ui/sheet";
-import { Menu, MapPin, FileText, Users, Building2, Phone } from "lucide-react";
+import { Menu, Target, Grid3X3, Building2, Phone } from "lucide-react";
 import transparentLogoPath from "@assets/transparent logo tlfg_1753417899708.png";
 
 export default function LaundryGuysNavigation() {
@@ -13,10 +13,8 @@ export default function LaundryGuysNavigation() {
 
   const navigation = [
     { name: "Home", href: "/", icon: <Building2 className="h-4 w-4" /> },
-    { name: "A-Z Solution", href: "/complete-journey", icon: <MapPin className="h-4 w-4" /> },
-    { name: "Location Analysis", href: "/location-analysis", icon: <MapPin className="h-4 w-4" /> },
-    { name: "Professional Documents", href: "/professional-documents", icon: <FileText className="h-4 w-4" /> },
-    { name: "Expert Consulting", href: "/consulting", icon: <Users className="h-4 w-4" /> },
+    { name: "Complete Business System", href: "/complete-journey", icon: <Target className="h-4 w-4" /> },
+    { name: "Services", href: "/subdomains", icon: <Grid3X3 className="h-4 w-4" /> },
     { name: "Contact", href: "/contact", icon: <Phone className="h-4 w-4" /> }
   ];
 
