@@ -12,6 +12,8 @@ import ConsultingMarketplace from "@/pages/ConsultingMarketplace";
 import EquipmentMarketplace from "@/pages/EquipmentMarketplace";
 import Contact from "@/pages/Contact";
 import SubdomainHub from "@/pages/SubdomainHub";
+import AILocationAnalysis from "@/pages/AILocationAnalysis";
+import ServiceTechAI from "@/pages/ServiceTechAI";
 import LaundryGuysNavigation from "@/components/LaundryGuysNavigation";
 
 function Router() {
@@ -23,6 +25,8 @@ function Router() {
       <Route path="/consulting" component={ConsultingMarketplace} />
       <Route path="/equipment" component={EquipmentMarketplace} />
       <Route path="/subdomains" component={SubdomainHub} />
+      <Route path="/ai-location" component={AILocationAnalysis} />
+      <Route path="/servicetech-ai" component={ServiceTechAI} />
       <Route path="/contact" component={Contact} />
       <Route component={NotFound} />
     </Switch>

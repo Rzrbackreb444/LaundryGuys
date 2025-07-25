@@ -12,11 +12,12 @@ Preferred communication style: Simple, everyday language.
 
 **Strategic Focus**: Create immersive, depth-driven experiences that actually help people succeed in the laundromat business, not basic tools like everyone else. Position as the authoritative industry platform with "Laundry Guys" brand recognition.
 
-**Subdomain Architecture**:
-- **Main Platform**: laundryguys.net - Core location analysis, consulting, documents
-- **Funding Hub**: funding.laundryguys.net - Commercial financing, multi-tier lending network (Levr, LendingClub, Lendflow)
-- **Equipment Marketplace**: equipment.laundryguys.net - AAdvantage Laundry Systems, equipment financing
-- **AI Services**: ai.laundryguys.net - Advanced AI consulting, automated analysis tools
+**Optimal 5-Subdomain Architecture**:
+- **Main Platform**: laundryguys.net - Core consulting, documents, featured success stories
+- **AI Location Analysis**: location.laundryguys.net - Instant demographic analysis ($299 each, 100+ reports/month potential)
+- **ServiceTech AI**: servicetech.laundryguys.net - 24/7 equipment diagnostics and maintenance ($99-399/month SaaS)
+- **Funding Hub**: funding.laundryguys.net - Multi-tier lending network (up to 3% commission)
+- **Equipment Marketplace**: marketplace.laundryguys.net - USA equipment sourcing (1.5% commission)
 
 **Integrated Ecosystem**: Each subdomain maintains the Laundry Guys brand but focuses on specific business functions while cross-linking for complete business guidance.
 

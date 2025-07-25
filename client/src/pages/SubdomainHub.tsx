@@ -16,9 +16,29 @@ import {
 export default function SubdomainHub() {
   const subdomains = [
     {
+      name: "AI Location Analysis",
+      url: "location.laundryguys.net",
+      description: "Instant AI-powered demographic analysis using Larry Larsen's PEP methodology with 3-minute results",
+      icon: <Brain className="h-8 w-8" />,
+      color: "from-purple-500 to-violet-600",
+      features: ["3-Minute Analysis", "PEP Methodology", "99.2% Accuracy", "Revenue Projections"],
+      status: "Live",
+      commission: "$299 each"
+    },
+    {
+      name: "ServiceTech AI",
+      url: "servicetech.laundryguys.net", 
+      description: "24/7 AI equipment diagnostics, predictive maintenance, and automated troubleshooting platform",
+      icon: <Wrench className="h-8 w-8" />,
+      color: "from-blue-500 to-cyan-600",
+      features: ["24/7 AI Support", "Predictive Maintenance", "40% Cost Reduction", "Equipment Optimization"],
+      status: "Beta",
+      commission: "$99-399/month"
+    },
+    {
       name: "Funding Hub",
       url: "funding.laundryguys.net",
-      description: "Multi-tier commercial financing platform with Levr, LendingClub, and Lendflow integration",
+      description: "Multi-tier commercial financing with Levr, LendingClub, and Lendflow integration",
       icon: <DollarSign className="h-8 w-8" />,
       color: "from-green-500 to-emerald-600",
       features: ["$50K-$5M Funding", "48hr Decisions", "Zero Cost Entry", "75+ Lenders"],
@@ -26,32 +46,22 @@ export default function SubdomainHub() {
       commission: "Up to 3%"
     },
     {
-      name: "Equipment Marketplace", 
-      url: "equipment.laundryguys.net",
+      name: "Equipment Marketplace",
+      url: "marketplace.laundryguys.net",
       description: "USA-made equipment sourcing with AAdvantage Laundry Systems and financing options",
-      icon: <Wrench className="h-8 w-8" />,
-      color: "from-blue-500 to-cyan-600", 
+      icon: <Target className="h-8 w-8" />,
+      color: "from-amber-500 to-orange-600", 
       features: ["USA Made Equipment", "Direct Manufacturer", "Equipment Financing", "Installation Support"],
       status: "Live",
       commission: "1.5%"
-    },
-    {
-      name: "AI Consulting",
-      url: "ai.laundryguys.net", 
-      description: "Advanced AI-powered business analysis and automated consulting services",
-      icon: <Brain className="h-8 w-8" />,
-      color: "from-purple-500 to-violet-600",
-      features: ["AI Analysis", "Automated Reports", "24/7 Availability", "Predictive Insights"],
-      status: "Beta",
-      commission: "25%"
     },
     {
       name: "Analytics Dashboard",
       url: "analytics.laundryguys.net",
       description: "Real-time market analytics, demographic insights, and industry performance tracking",
       icon: <BarChart3 className="h-8 w-8" />,
-      color: "from-orange-500 to-red-600",
-      features: ["Live Market Data", "Demographic Analysis", "ROI Tracking", "Industry Benchmarks"],
+      color: "from-red-500 to-pink-600",
+      features: ["Live Market Data", "Performance Tracking", "ROI Analytics", "Industry Benchmarks"],
       status: "Coming Soon", 
       commission: "Revenue Share"
     }
