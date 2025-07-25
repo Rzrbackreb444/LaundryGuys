@@ -21,7 +21,8 @@ import {
   Clock,
   Phone,
   Star,
-  Zap
+  Zap,
+  LayoutDashboard
 } from "lucide-react";
 import { Link } from "wouter";
 import transparentLogoPath from "@assets/transparent logo tlfg_1753417899708.png";
