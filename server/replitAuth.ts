@@ -8,9 +8,10 @@ import memoize from "memoizee";
 import connectPg from "connect-pg-simple";
 import { storage } from "./storage";
 
-if (!process.env.REPLIT_DOMAINS) {
-  throw new Error("Environment variable REPLIT_DOMAINS not provided");
-}
+// Make authentication optional for development
+const REPLIT_DOMAINS = process.env.REPLIT_DOMAINS || 'localhost:5000,*.replit.app';
+const REPL_ID = process.env.REPL_ID || 'dev-mode';
+const ISSUER_URL = process.env.ISSUER_URL || "https://replit.com/oidc";
 
 const getOidcConfig = memoize(
   async () => {
