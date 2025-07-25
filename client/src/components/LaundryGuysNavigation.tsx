@@ -13,6 +13,7 @@ export default function LaundryGuysNavigation() {
 
   const navigation = [
     { name: "Home", href: "/", icon: <Building2 className="h-4 w-4" /> },
+    { name: "Dashboard", href: "/dashboard", icon: <Grid3X3 className="h-4 w-4" /> },
     { name: "Everything Laundry", href: "/everything", icon: <Target className="h-4 w-4" /> },
     { name: "Contact", href: "/contact", icon: <Phone className="h-4 w-4" /> }
   ];

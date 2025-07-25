@@ -14,6 +14,8 @@ import Contact from "@/pages/Contact";
 import SubdomainHub from "@/pages/SubdomainHub";
 import SubdomainServices from "@/pages/SubdomainServices";
 import LaundryEverything from "@/pages/LaundryEverything";
+import Dashboard from "@/pages/Dashboard";
+import EquipmentCalculator from "@/pages/EquipmentCalculator";
 import AILocationAnalysis from "@/pages/AILocationAnalysis";
 import ServiceTechAI from "@/pages/ServiceTechAI";
 import CompleteBusinessJourney from "@/pages/CompleteBusinessJourney";
@@ -23,6 +25,8 @@ function Router() {
   return (
     <Switch>
       <Route path="/" component={LaundryGuysHomePremium} />
+      <Route path="/dashboard" component={Dashboard} />
+      <Route path="/equipment-calculator" component={EquipmentCalculator} />
       <Route path="/location-analysis" component={PremiumLocationAnalysis} />
       <Route path="/professional-documents" component={ProfessionalDocuments} />
       <Route path="/consulting" component={ConsultingMarketplace} />

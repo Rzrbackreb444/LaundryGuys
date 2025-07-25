@@ -151,22 +151,42 @@ export default function LaundryGuysHomePremium() {
 
               {/* CTA Buttons */}
               <div className="flex flex-col sm:flex-row gap-4">
-                <Link href="/location-analysis">
-                  <Button size="lg" className="bg-blue-600 hover:bg-blue-700 text-white font-semibold text-lg px-8 py-4 shadow-lg shadow-blue-500/25">
-                    <Target className="mr-2 h-5 w-5" />
-                    Start Location Analysis
+                <Link href="/dashboard">
+                  <Button size="lg" className="bg-teal-600 hover:bg-teal-700 text-white font-semibold text-lg px-8 py-4 shadow-lg shadow-teal-500/25">
+                    <BarChart3 className="mr-2 h-5 w-5" />
+                    Business Dashboard
                     <ArrowRight className="ml-2 h-5 w-5" />
                   </Button>
                 </Link>
+                <Link href="/location-analysis">
+                  <Button size="lg" className="bg-blue-600 hover:bg-blue-700 text-white font-semibold text-lg px-8 py-4 shadow-lg shadow-blue-500/25">
+                    <Target className="mr-2 h-5 w-5" />
+                    Location Analysis
+                  </Button>
+                </Link>
+              </div>
+              
+              {/* Secondary Actions */}
+              <div className="flex flex-col sm:flex-row gap-3">
                 <Button 
-                  size="lg" 
+                  size="sm" 
                   variant="outline" 
-                  className="border-slate-600 text-slate-300 hover:bg-slate-800 hover:border-slate-500 font-semibold text-lg px-8 py-4"
+                  className="border-slate-600 text-slate-300 hover:bg-slate-800 hover:border-slate-500 font-medium px-6 py-3"
                   onClick={() => window.open('https://funding.laundryguys.net', '_blank')}
                 >
-                  <DollarSign className="mr-2 h-5 w-5" />
-                  Get Funding (Multi-Tier)
+                  <DollarSign className="mr-2 h-4 w-4" />
+                  Multi-Tier Funding
                 </Button>
+                <Link href="/everything">
+                  <Button 
+                    size="sm" 
+                    variant="outline" 
+                    className="border-slate-600 text-slate-300 hover:bg-slate-800 hover:border-slate-500 font-medium px-6 py-3"
+                  >
+                    <Building2 className="mr-2 h-4 w-4" />
+                    Everything Laundry
+                  </Button>
+                </Link>
               </div>
 
               {/* Trust Indicators */}
