@@ -121,9 +121,9 @@ The application follows a full-stack TypeScript architecture with the following 
 - Added accurate loan calculator using real commercial lending formulas and July 2025 market rates
 - Calculator includes credit score adjustments and authentic rate structures for all loan types
 - Connected all buttons and navigation throughout front-end and back-end
-- Positioned as referral partner for commercial laundry financing, starting with established partnerships to build track record before scaling
-- Complete financing coverage: Referral partner model ($25K-$50M+), leveraging SBA Lender Match, Eastern Funding, Laundrylux, and Clean Laundry Funding partnerships
-- Technology stack: Simple referral partner approach, Arkansas-based operations with zero setup requirements, commission-only earnings from established lender networks
+- Positioned as automated marketplace connector for commercial laundry financing with direct access to SBA Lender Match (800+ lenders) and Lendio (75+ lenders)
+- Complete financing coverage: Direct marketplace access ($25K-$6M+), leveraging government and private automated lending platforms with zero licensing requirements
+- Technology stack: Automated marketplace submission platform, Arkansas-based operations with immediate access, commission-only earnings from direct lender marketplaces
 - Easy qualification requirements: 500+ credit score, 6 months business history, $75K-$120K annual revenue
 - Broker partner program with embedded lending platform, dedicated account managers, and real-time performance analytics
 - All sections now feature only real data with complete transparency and premium visuals

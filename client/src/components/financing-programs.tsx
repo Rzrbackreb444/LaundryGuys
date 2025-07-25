@@ -141,20 +141,20 @@ export default function FinancingPrograms() {
         <div className="text-center mb-16">
           <h2 className="text-4xl font-bold text-gray-900 mb-4">Professional Financing Solutions</h2>
           <p className="text-xl text-gray-600 max-w-3xl mx-auto">
-            Nicholas Kremers operates as a referral partner connecting commercial laundry operations nationwide with established financing sources. Starting with proven partnerships through SBA Lender Match, Eastern Funding, Laundrylux, and Clean Laundry Funding - earning referral commissions on successful placements with zero upfront investment or business formation requirements
+            Direct access to 800+ SBA lenders plus private commercial laundry financing through automated marketplace connections. No broker licenses, no business formation, no upfront costs - just direct referral commissions from successful loan placements through SBA Lender Match, Lendio, and specialized commercial laundry lenders nationwide
           </p>
           <div className="flex justify-center items-center space-x-3 mt-6 flex-wrap gap-y-2">
             <div className="flex items-center space-x-2 bg-teal-50 px-3 py-2 rounded-full">
               <div className="w-3 h-3 bg-teal-600 rounded-full"></div>
-              <span className="text-sm font-medium text-teal-800">Referral Partner - Easy Start</span>
+              <span className="text-sm font-medium text-teal-800">SBA Lender Match - 800+ Direct Access</span>
             </div>
             <div className="flex items-center space-x-2 bg-purple-50 px-3 py-2 rounded-full">
               <div className="w-3 h-3 bg-purple-600 rounded-full"></div>
-              <span className="text-sm font-medium text-purple-800">Proven Partners - Established Networks</span>
+              <span className="text-sm font-medium text-purple-800">Automated Marketplace - No Human Contact</span>
             </div>
             <div className="flex items-center space-x-2 bg-blue-50 px-3 py-2 rounded-full">
               <div className="w-3 h-3 bg-blue-600 rounded-full"></div>
-              <span className="text-sm font-medium text-blue-800">Commission Only - Zero Risk</span>
+              <span className="text-sm font-medium text-blue-800">Zero Setup Required - Start Today</span>
             </div>
           </div>
         </div>

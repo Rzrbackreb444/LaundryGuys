@@ -58,20 +58,37 @@ export function qualifyLead(input: QualificationInput): QualificationResults {
     });
   }
 
-  // TLFG Commercial Laundry & Real Estate Network
+  // SBA Lender Match Direct Access
   if (input.annualRevenue >= 75000 && input.timeInBusiness >= 6 && input.creditScore >= 500) {
     programs.push({
-      name: 'TLFG Commercial Laundry & Real Estate Network',
-      amount: '$250,000 - $50,000,000',
-      approval: 'SBA 504 + Bridge Loans + Equipment + Acquisition Financing',
+      name: 'SBA Lender Match - Direct Marketplace Access',
+      amount: '$25,000 - $5,000,000',
+      approval: '800+ SBA Lenders - Automated Matching in 48 Hours',
       status: 'QUALIFIED',
       requirements: [
         '$75,000 annual revenue minimum',
-        '6 months minimum in business',
+        '6 months minimum in business', 
         '500+ credit score required',
-        'Commercial real estate, equipment, startup, acquisition - all commercial laundry operations'
+        'Free government marketplace - equipment, real estate, acquisition, working capital'
       ],
-      applicationUrl: `https://tlfg.com/apply?program=commercial_laundry_real_estate&all_financing=true`
+      applicationUrl: `https://www.sba.gov/lendermatch?referral=tlfg`
+    });
+  }
+
+  // Lendio Marketplace Access
+  if (input.annualRevenue >= 50000 && input.timeInBusiness >= 3 && input.creditScore >= 500) {
+    programs.push({
+      name: 'Lendio Commercial Marketplace',
+      amount: '$25,000 - $6,000,000',
+      approval: '75+ Lender Network - $16B+ Facilitated Since 2011',
+      status: 'QUALIFIED',
+      requirements: [
+        '$50,000 annual revenue minimum',
+        '3 months minimum in business',
+        '500+ credit score required',
+        'SBA loans, equipment financing, lines of credit, commercial real estate'
+      ],
+      applicationUrl: `https://www.lendio.com/apply?partner=tlfg&industry=laundry`
     });
   }
 
