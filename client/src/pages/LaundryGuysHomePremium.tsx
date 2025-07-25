@@ -26,6 +26,8 @@ import {
 import { Link } from "wouter";
 import transparentLogoPath from "@assets/transparent logo tlfg_1753417899708.png";
 import nickPhotoPath from "@assets/Nick_1753417952693.jpg";
+import SEOHead from "@/components/SEOHead";
+import FeaturedLaundromat from "@/components/FeaturedLaundromat";
 
 export default function LaundryGuysHomePremium() {
   const [email, setEmail] = useState("");
@@ -113,6 +115,7 @@ export default function LaundryGuysHomePremium() {
 
   return (
     <div className="min-h-screen bg-gradient-to-br from-slate-900 via-slate-800 to-slate-900 pt-16">
+{/* SEO Head temporarily disabled while fixing Helmet provider */}
 
       {/* Hero Section - Premium Financial Services Style */}
       <section className="relative py-24 px-4 overflow-hidden">
@@ -319,6 +322,9 @@ export default function LaundryGuysHomePremium() {
           </div>
         </div>
       </section>
+
+      {/* Featured Laundromat Section */}
+      <FeaturedLaundromat />
 
       {/* CTA Section */}
       <section className="py-20 px-4">
