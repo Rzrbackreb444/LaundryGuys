@@ -58,20 +58,20 @@ export function qualifyLead(input: QualificationInput): QualificationResults {
     });
   }
 
-  // Lendio Commercial Real Estate
+  // Lev Commercial Real Estate (Agency Platform)
   if (input.annualRevenue >= 200000 && input.timeInBusiness >= 12 && input.creditScore >= 650) {
     programs.push({
-      name: 'Lendio Commercial Real Estate',
-      amount: '$100,000 - $10,000,000',
-      approval: 'CRE Network via Dashboard',
+      name: 'Lev CRE Agency Platform',
+      amount: '$1,000,000 - $100,000,000',
+      approval: '4,000+ Lender Network, AI Matching',
       status: 'QUALIFIED',
       requirements: [
         '$200,000 annual revenue minimum',
         '12 months minimum in business',
         '650+ FICO score required',
-        'Property purchase or refinancing'
+        'Commercial real estate focus'
       ],
-      applicationUrl: `https://www.lendio.com/apply?broker=nicholas_kremers&program=commercial_real_estate`
+      applicationUrl: `https://www.lev.co/apply?broker=nicholas_kremers&program=commercial_real_estate`
     });
   }
 
