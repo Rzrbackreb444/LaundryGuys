@@ -10,9 +10,19 @@ import laundromatFloorImg from "@assets/AdobeStock_790549884_1753409307807.jpeg"
 
 export default function FinancingPrograms() {
   const openGoKapitalApplication = (program: string) => {
-    const baseUrl = "https://www.gokapital.com/apply";
-    const affiliateParam = "nicholas_kremers";
-    window.open(`${baseUrl}?affiliate=${affiliateParam}&program=${program}`, '_blank');
+    // First scroll to qualification form for pre-screening
+    const qualificationSection = document.getElementById('qualification');
+    if (qualificationSection) {
+      qualificationSection.scrollIntoView({ behavior: 'smooth' });
+      
+      // Add visual highlight to the section
+      setTimeout(() => {
+        qualificationSection.style.boxShadow = '0 0 20px rgba(20, 184, 166, 0.3)';
+        setTimeout(() => {
+          qualificationSection.style.boxShadow = '';
+        }, 2000);
+      }, 500);
+    }
   };
 
   const programs = [

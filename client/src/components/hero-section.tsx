@@ -26,17 +26,33 @@ export default function HeroSection() {
               />
             </div>
             <div className="hidden md:flex items-center space-x-8">
-              <a href="#services" className="text-gray-700 hover:text-teal-primary transition-colors">Services</a>
-              <a href="#qualification" className="text-gray-700 hover:text-teal-primary transition-colors">Qualify Now</a>
-              <a href="#about" className="text-gray-700 hover:text-teal-primary transition-colors">About</a>
+              <button 
+                onClick={() => document.getElementById('services')?.scrollIntoView({ behavior: 'smooth' })}
+                className="text-gray-700 hover:text-teal-primary transition-colors"
+              >
+                Services
+              </button>
+              <button 
+                onClick={scrollToQualification}
+                className="text-gray-700 hover:text-teal-primary transition-colors"
+              >
+                Qualify Now
+              </button>
+              <button 
+                onClick={() => document.getElementById('about')?.scrollIntoView({ behavior: 'smooth' })}
+                className="text-gray-700 hover:text-teal-primary transition-colors"
+              >
+                About
+              </button>
               <Button onClick={scrollToQualification} className="bg-teal-primary hover:bg-teal-dark">
                 Get Started
               </Button>
             </div>
-            <button className="md:hidden">
-              <svg className="w-6 h-6 text-gray-700" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M4 6h16M4 12h16M4 18h16" />
-              </svg>
+            <button 
+              onClick={scrollToQualification}
+              className="md:hidden bg-teal-primary text-white px-4 py-2 rounded"
+            >
+              Get Started
             </button>
           </div>
         </div>

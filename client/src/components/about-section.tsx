@@ -78,7 +78,14 @@ export default function AboutSection() {
                 (479) 883-4314
               </Button>
               <Button 
-                onClick={sendEmail}
+                onClick={() => {
+                  const qualificationSection = document.getElementById('qualification');
+                  if (qualificationSection) {
+                    qualificationSection.scrollIntoView({ behavior: 'smooth' });
+                  } else {
+                    sendEmail();
+                  }
+                }}
                 variant="outline"
                 className="border-2 border-teal-primary text-teal-primary hover:bg-teal-primary hover:text-white font-semibold"
               >

@@ -8,8 +8,22 @@ import commercialLaundryBg from "@assets/AdobeStock_507641449_1753409325547.jpeg
 
 export default function EquipmentSection() {
   const openAAdvantageContact = () => {
-    // Open contact form or direct to equipment consultation
-    window.location.href = 'tel:+14798834314';
+    // Scroll to contact section for equipment consultation
+    const contactSection = document.getElementById('contact');
+    if (contactSection) {
+      contactSection.scrollIntoView({ behavior: 'smooth' });
+      
+      // Add visual highlight to the section
+      setTimeout(() => {
+        contactSection.style.boxShadow = '0 0 20px rgba(59, 130, 246, 0.3)';
+        setTimeout(() => {
+          contactSection.style.boxShadow = '';
+        }, 2000);
+      }, 500);
+    } else {
+      // Fallback to phone contact
+      window.location.href = 'tel:+14798834314';
+    }
   };
 
   const benefits = [
@@ -31,7 +45,7 @@ export default function EquipmentSection() {
   ];
 
   return (
-    <section className="py-20 relative">
+    <section id="equipment" className="py-20 relative">
       <div 
         className="absolute inset-0 bg-cover bg-center bg-no-repeat"
         style={{

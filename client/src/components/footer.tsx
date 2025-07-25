@@ -46,11 +46,46 @@ export default function Footer() {
           <div>
             <h4 className="font-semibold mb-4">Financing Programs</h4>
             <ul className="space-y-2 text-sm text-gray-400">
-              <li><a href="#services" className="hover:text-teal-primary transition-colors">Revenue-Based Loans</a></li>
-              <li><a href="#services" className="hover:text-teal-primary transition-colors">Equipment Financing</a></li>
-              <li><a href="#services" className="hover:text-teal-primary transition-colors">SBA Loans</a></li>
-              <li><a href="#services" className="hover:text-teal-primary transition-colors">Startup Loans</a></li>
-              <li><a href="#services" className="hover:text-teal-primary transition-colors">Commercial Mortgages</a></li>
+              <li>
+                <button 
+                  onClick={() => document.getElementById('services')?.scrollIntoView({ behavior: 'smooth' })}
+                  className="hover:text-teal-primary transition-colors"
+                >
+                  Revenue-Based Loans
+                </button>
+              </li>
+              <li>
+                <button 
+                  onClick={() => document.getElementById('services')?.scrollIntoView({ behavior: 'smooth' })}
+                  className="hover:text-teal-primary transition-colors"
+                >
+                  Equipment Financing
+                </button>
+              </li>
+              <li>
+                <button 
+                  onClick={() => document.getElementById('services')?.scrollIntoView({ behavior: 'smooth' })}
+                  className="hover:text-teal-primary transition-colors"
+                >
+                  SBA Loans
+                </button>
+              </li>
+              <li>
+                <button 
+                  onClick={() => document.getElementById('services')?.scrollIntoView({ behavior: 'smooth' })}
+                  className="hover:text-teal-primary transition-colors"
+                >
+                  Startup Loans
+                </button>
+              </li>
+              <li>
+                <button 
+                  onClick={() => document.getElementById('services')?.scrollIntoView({ behavior: 'smooth' })}
+                  className="hover:text-teal-primary transition-colors"
+                >
+                  Commercial Mortgages
+                </button>
+              </li>
             </ul>
           </div>
 
