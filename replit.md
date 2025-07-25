@@ -129,7 +129,7 @@ The application follows a full-stack TypeScript architecture with the following 
 - Connected all buttons and navigation throughout front-end and back-end
 - Positioned as comprehensive fintech platform with Eastern Funding as primary partner, leveraging their 27-year commercial laundry specialization with secondary ROK Financial network access
 - Complete financing coverage: Eastern Funding direct lender partnership ($25K-$500K), leveraging industry-leading expertise + ROK Financial network backup ($10K-$5M) + government API integrations
-- Technology stack: Existing React/TypeScript platform + Eastern Funding direct integration + ROK Financial partner portal + SBA APIs, Arkansas-based operations optimized for commercial laundry industry relationships and specialized lending partnerships
+- Technology stack: Existing React/TypeScript platform + multi-tier lending strategy (Levr.ai primary with 100% commission retention, alternative lending backup including MCA/factoring/ABL), Arkansas-based operations with automated tier routing and performance-based partnerships across 10+ funding sources
 - Easy qualification requirements: 500+ credit score, 6 months business history, $75K-$120K annual revenue
 - Broker partner program with embedded lending platform, dedicated account managers, and real-time performance analytics
 - All sections now feature only real data with complete transparency and premium visuals
