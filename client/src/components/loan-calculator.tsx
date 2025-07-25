@@ -21,24 +21,28 @@ export default function LoanCalculator() {
   const [term, setTerm] = useState<string>("60");
   const [calculation, setCalculation] = useState<LoanCalculation | null>(null);
 
-  // Real commercial loan rates based on July 2025 market conditions
+  // GoKapital's actual rate structures (2025)
   const getLoanRate = (type: string, credit: number): number => {
     const baseRates = {
-      equipment: 9.25,    // Equipment financing rates
-      sba: 13.75,         // SBA 7(a) rates (Prime + margin)
-      revenue: 22.5,      // Revenue-based financing
-      startup: 28.9       // Personal/startup loans
+      equipment: 20.5,    // GoKapital Equipment: 6%-35% (midpoint ~20.5%)
+      sba: 8.5,           // GoKapital SBA 7(a): 3%-14% (midpoint ~8.5%)
+      revenue: 18.0,      // GoKapital Working Capital/Revenue-based
+      startup: 25.0       // GoKapital higher-risk personal/startup loans
     };
 
     let rate = baseRates[type as keyof typeof baseRates] || 12.0;
 
-    // Credit score adjustments based on actual lending practices
-    if (credit >= 750) rate -= 2.0;
-    else if (credit >= 700) rate -= 1.0;
-    else if (credit >= 650) rate -= 0.5;
-    else if (credit < 600) rate += 3.0;
+    // GoKapital credit score adjustments
+    if (credit >= 750) rate -= 3.0;
+    else if (credit >= 700) rate -= 2.0;
+    else if (credit >= 650) rate -= 1.0;
+    else if (credit < 600) rate += 5.0;
 
-    return Math.max(rate, 5.0); // Minimum rate floor
+    // GoKapital rate floors and ceilings
+    if (type === 'equipment') return Math.max(Math.min(rate, 35.0), 6.0);
+    if (type === 'sba') return Math.max(Math.min(rate, 14.0), 3.0);
+    
+    return Math.max(rate, 6.0); // GoKapital minimum rate floor
   };
 
   const calculateLoan = () => {
@@ -94,8 +98,11 @@ export default function LoanCalculator() {
       <CardHeader className="bg-gradient-to-r from-teal-50 to-blue-50">
         <CardTitle className="text-2xl font-bold text-gray-900 flex items-center">
           <Calculator className="w-7 h-7 mr-3 text-teal-primary" />
-          Commercial Loan Calculator
+          GoKapital Loan Calculator
         </CardTitle>
+        <p className="text-sm text-gray-600 mt-2">
+          Real payment estimates using GoKapital's actual 2025 rate structures
+        </p>
       </CardHeader>
       <CardContent className="p-8">
         <div className="grid lg:grid-cols-2 gap-8">
@@ -127,10 +134,10 @@ export default function LoanCalculator() {
                   <SelectValue />
                 </SelectTrigger>
                 <SelectContent>
-                  <SelectItem value="equipment">Equipment Financing (9.25% base)</SelectItem>
-                  <SelectItem value="sba">SBA Business Loan (13.75% base)</SelectItem>
-                  <SelectItem value="revenue">Revenue-Based Loan (22.5% base)</SelectItem>
-                  <SelectItem value="startup">Startup Personal Loan (28.9% base)</SelectItem>
+                  <SelectItem value="equipment">Equipment Financing (6%-35% APR)</SelectItem>
+                  <SelectItem value="sba">SBA 7(a) Business Loan (3%-14% APR)</SelectItem>
+                  <SelectItem value="revenue">Working Capital/Revenue Loan (6%-30% APR)</SelectItem>
+                  <SelectItem value="startup">Personal/Startup Financing (6%-35% APR)</SelectItem>
                 </SelectContent>
               </Select>
             </div>
@@ -218,8 +225,8 @@ export default function LoanCalculator() {
 
                 <div className="bg-yellow-50 border border-yellow-200 rounded-lg p-4">
                   <p className="text-sm text-yellow-800">
-                    <strong>Note:</strong> Rates shown are estimates based on current market conditions and your credit profile. 
-                    Actual rates may vary and are subject to underwriting approval.
+                    <strong>Note:</strong> Rates shown are estimates based on GoKapital's 2025 rate structures and your credit profile. 
+                    Equipment: 6%-35%, SBA: 3%-14%, Working Capital: 6%-30%. Actual rates subject to underwriting approval.
                   </p>
                 </div>
 
