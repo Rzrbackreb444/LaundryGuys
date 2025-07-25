@@ -14,6 +14,7 @@ import Contact from "@/pages/Contact";
 import SubdomainHub from "@/pages/SubdomainHub";
 import AILocationAnalysis from "@/pages/AILocationAnalysis";
 import ServiceTechAI from "@/pages/ServiceTechAI";
+import CompleteBusinessJourney from "@/pages/CompleteBusinessJourney";
 import LaundryGuysNavigation from "@/components/LaundryGuysNavigation";
 
 function Router() {
@@ -27,6 +28,7 @@ function Router() {
       <Route path="/subdomains" component={SubdomainHub} />
       <Route path="/ai-location" component={AILocationAnalysis} />
       <Route path="/servicetech-ai" component={ServiceTechAI} />
+      <Route path="/complete-journey" component={CompleteBusinessJourney} />
       <Route path="/contact" component={Contact} />
       <Route component={NotFound} />
     </Switch>
