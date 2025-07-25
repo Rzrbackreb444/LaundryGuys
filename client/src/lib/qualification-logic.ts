@@ -58,8 +58,25 @@ export function qualifyLead(input: QualificationInput): QualificationResults {
     });
   }
 
-  // ROK Financial Partner Network (Primary)
-  if (input.annualRevenue >= 60000 && input.timeInBusiness >= 6 && input.creditScore >= 500) {
+  // Eastern Funding Direct Lender (Primary Partner)
+  if (input.annualRevenue >= 75000 && input.timeInBusiness >= 6 && input.creditScore >= 500) {
+    programs.push({
+      name: 'Eastern Funding - Commercial Laundry Specialist',
+      amount: '$25,000 - $500,000',
+      approval: '27 Years Industry Experience - Direct Lender',
+      status: 'QUALIFIED',
+      requirements: [
+        '$75,000 annual revenue minimum',
+        '6 months minimum in business',
+        '500+ credit score required',
+        'Industry-leading commercial laundry lender - 24-hour XPRESS-APP approvals'
+      ],
+      applicationUrl: `https://www.easternfunding.com/xpress-app/?referral=tlfg`
+    });
+  }
+
+  // ROK Financial Network (Secondary Option)
+  if (input.annualRevenue >= 60000 && input.timeInBusiness >= 6 && input.creditScore >= 450) {
     programs.push({
       name: 'ROK Financial Partner Network',
       amount: '$10,000 - $5,000,000',
@@ -68,27 +85,10 @@ export function qualifyLead(input: QualificationInput): QualificationResults {
       requirements: [
         '$60,000 annual revenue minimum',
         '6 months minimum in business',
-        'Bad credit accepted - no minimum FICO',
+        'Bad credit accepted (450+ FICO)',
         'Equipment financing specialist - 2-5 day funding, up to 7-year terms'
       ],
       applicationUrl: `https://www.rok.biz/?partner=tlfg_commercial_laundry`
-    });
-  }
-
-  // Eastern Funding Direct Lender (Secondary)
-  if (input.annualRevenue >= 75000 && input.timeInBusiness >= 6 && input.creditScore >= 500) {
-    programs.push({
-      name: 'Eastern Funding XPRESS-APP Direct',
-      amount: '$25,000 - $500,000',
-      approval: '24-Hour Automated Response - Direct Lender',
-      status: 'QUALIFIED',
-      requirements: [
-        '$75,000 annual revenue minimum',
-        '6 months minimum in business',
-        '500+ credit score required',
-        'Direct lender specializing in commercial laundry - 24-hour automated approvals'
-      ],
-      applicationUrl: `https://www.easternfunding.com/xpress-app/?referral=tlfg`
     });
   }
 

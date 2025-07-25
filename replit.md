@@ -127,9 +127,9 @@ The application follows a full-stack TypeScript architecture with the following 
 - Added accurate loan calculator using real commercial lending formulas and July 2025 market rates
 - Calculator includes credit score adjustments and authentic rate structures for all loan types
 - Connected all buttons and navigation throughout front-end and back-end
-- Positioned as comprehensive fintech platform with ROK Financial as primary partner, combining their 75+ lender network with direct lender relationships and government APIs
-- Complete financing coverage: ROK Financial partnership ($10K-$5M), leveraging their 72% approval rate + equipment financing specialization + Eastern Funding direct relationship + SBA network access
-- Technology stack: Existing React/TypeScript platform + ROK Financial partner portal integration + direct lender APIs, Arkansas-based operations optimized for commercial laundry equipment financing with high-conversion commission model
+- Positioned as comprehensive fintech platform with Eastern Funding as primary partner, leveraging their 27-year commercial laundry specialization with secondary ROK Financial network access
+- Complete financing coverage: Eastern Funding direct lender partnership ($25K-$500K), leveraging industry-leading expertise + ROK Financial network backup ($10K-$5M) + government API integrations
+- Technology stack: Existing React/TypeScript platform + Eastern Funding direct integration + ROK Financial partner portal + SBA APIs, Arkansas-based operations optimized for commercial laundry industry relationships and specialized lending partnerships
 - Easy qualification requirements: 500+ credit score, 6 months business history, $75K-$120K annual revenue
 - Broker partner program with embedded lending platform, dedicated account managers, and real-time performance analytics
 - All sections now feature only real data with complete transparency and premium visuals
