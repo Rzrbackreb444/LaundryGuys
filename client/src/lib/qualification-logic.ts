@@ -44,26 +44,7 @@ export function qualifyLead(input: QualificationInput): QualificationResults {
   
   // TIER 1: Primary Bank Partners (Best Terms)
   
-  // Levr.ai - 100% Commission Retention (Highest Priority)
-  if (input.annualRevenue >= 100000 && input.timeInBusiness >= 6 && input.creditScore >= 650) {
-    programs.push({
-      name: 'Levr.ai Premium Banking Network',
-      amount: '$100,000 - $5,000,000',
-      approval: '50+ Lenders, 100% Commission Retention',
-      status: 'QUALIFIED',
-      tier: 1,
-      partnerType: 'bank',
-      routingPriority: 1,
-      commissionRate: '100% retention (0.5-2%)',
-      requirements: [
-        '$100,000+ annual revenue',
-        '6+ months in business',
-        '650+ credit score preferred',
-        'Automated API integration, 24-48 hour decisions'
-      ],
-      applicationUrl: `https://levr.ai/apply?partner=tlfg&industry=commercial_laundry`
-    });
-  }
+
 
   // LendingClub API Integration (Developer Program)
   if (input.annualRevenue >= 75000 && input.timeInBusiness >= 12 && input.creditScore >= 600) {

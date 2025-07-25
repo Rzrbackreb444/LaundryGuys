@@ -3,21 +3,14 @@
 
 ### 🎯 TIER 1: Premium Banking Partners (Highest Priority)
 
-#### **1. Levr.ai - 100% Commission Retention** ⭐ HIGHEST PRIORITY
-- **Website**: https://levr.ai/
-- **Commission**: 100% retention (0.5-2% of funded amount)
-- **Min Requirements**: 650+ credit, $100K revenue, 6 months business
-- **Setup**: Apply for partnership → "Become a Partner"
-- **Timeline**: 2-3 business days approval
-
-#### **2. LendingClub Developer API**
+#### **1. LendingClub Developer API** ⭐ HIGHEST PRIORITY
 - **Website**: https://www.lendingclub.com/developers/api-overview  
 - **Commission**: Performance-based (TBD during onboarding)
 - **Min Requirements**: 600+ credit, $75K revenue, 12 months business
 - **Setup**: Apply for developer API access
 - **Timeline**: 5-7 business days
 
-#### **3. Lendflow Embedded Credit**
+#### **2. Lendflow Embedded Credit**
 - **Website**: https://www.lendflow.com/
 - **Commission**: Revenue share model
 - **Min Requirements**: 580+ credit, $60K revenue, 6 months business  
@@ -26,13 +19,13 @@
 
 ### 🎯 TIER 2: Alternative Lending Partners
 
-#### **4. Fora Financial - MCA Specialist**
+#### **3. Fora Financial - MCA Specialist**
 - **Commission**: Revenue share on funded advances
 - **Min Requirements**: 500+ credit, $120K revenue, 6 months, daily credit card sales
 - **Setup**: Apply for broker partnership
 - **Focus**: Businesses with daily credit card processing
 
-#### **5. Business Factors Corporation - ABL**
+#### **4. Business Factors Corporation - ABL**
 - **Commission**: 0.5-1% of credit facility amount  
 - **Min Requirements**: 600+ credit, $500K revenue, 12 months, substantial assets
 - **Setup**: Contact for asset-based lending partnership
@@ -40,13 +33,13 @@
 
 ### 🎯 TIER 3: Specialized Partners
 
-#### **6. Advance Credit Funding - Invoice Factoring** 💰 25% COMMISSION
+#### **5. Advance Credit Funding - Invoice Factoring** 💰 25% COMMISSION
 - **Commission**: 25% of factor fee (industry highest)
 - **Min Requirements**: 550+ credit, $100K revenue, 6 months, B2B invoices
 - **Setup**: Contact business development team
 - **Focus**: Commercial laundry businesses with B2B customer invoices
 
-#### **7. Eastern Funding - Direct Lender** (Legacy - maintain existing relationship)
+#### **6. Eastern Funding - Direct Lender** (Legacy - maintain existing relationship)
 - **Commission**: 1-3% of funded amount
 - **Min Requirements**: 500+ credit, $75K revenue, 6 months business
 - **Focus**: 27-year commercial laundry specialization
@@ -62,8 +55,8 @@
 
 ### **Highest Potential Commission**:
 1. **Advance Credit Funding**: 25% of factor fee (ongoing revenue per invoice)
-2. **Levr.ai**: 100% retention (1.5% average = $4,500 on $300K deal)
-3. **Business Factors**: 1% of facility ($5,000 on $500K credit line)
+2. **Business Factors**: 1% of facility ($5,000 on $500K credit line)
+3. **Eastern Funding**: 2% direct lender commission ($6,000 on $300K deal)
 
 ### **Best Volume Opportunity**:
 - **Lendflow**: Lowest requirements (580 credit, $60K revenue)
@@ -75,15 +68,15 @@
 ## 🚀 IMMEDIATE ACTION PLAN:
 
 ### **Week 1 - Core Setup (Zero Cost)**:
-1. Submit Levr.ai partnership application
-2. Apply for LendingClub developer API  
-3. Request Lendflow partnership demo
+1. Apply for LendingClub developer API  
+2. Request Lendflow partnership demo
+3. Contact Advance Credit Funding (25% commission opportunity)
 4. Update platform database for partner tracking
 
 ### **Week 2 - Alternative Partners**:
-1. Contact Advance Credit Funding (25% commission opportunity)
-2. Apply to Fora Financial broker program
-3. Reach out to Business Factors Corporation
+1. Apply to Fora Financial broker program
+2. Reach out to Business Factors Corporation
+3. Maintain Eastern Funding relationship
 4. Begin API integration development
 
 ### **Revenue Projection**:
