@@ -1,38 +1,80 @@
 import type { Express } from "express";
 import { createServer, type Server } from "http";
 import { storage } from "./storage";
-import { insertLeadSchema, insertConsultationRequestSchema } from "@shared/schema";
-import { qualifyLead } from "../client/src/lib/qualification-logic";
+import { insertContactRequestSchema, insertLocationAnalysisSchema } from "@shared/schema";
 import { nanoid } from "nanoid";
 
 export async function registerRoutes(app: Express): Promise<Server> {
-  // Create lead with attribution tracking
-  app.post("/api/leads", async (req, res) => {
+  // Location analysis endpoint
+  app.post("/api/location-analysis", async (req, res) => {
     try {
-      // Generate unique tracking ID for attribution
-      const trackingId = nanoid(12);
+      const validatedData = insertLocationAnalysisSchema.parse(req.body);
       
-      const leadData = {
-        ...req.body,
+      // Simulate analysis process - in production, this would call real demographic APIs
+      const analysisResult = {
         id: nanoid(),
-        trackingId: trackingId,
-        source: req.body.source || 'website',
-        timestamp: new Date().toISOString(),
-        followUpScheduled: false,
-        partnerNotified: false
+        ...validatedData,
+        userId: req.user?.id || null, // Add user ID if authenticated
+        status: "completed",
+        populationDensity: Math.floor(Math.random() * 10000) + 2000,
+        medianIncome: Math.floor(Math.random() * 50000) + 30000,
+        rentalPercentage: Math.floor(Math.random() * 40) + 50,
+        competitorCount: Math.floor(Math.random() * 5) + 1,
+        overallScore: Math.floor(Math.random() * 40) + 60,
+        recommendation: "This location shows strong potential based on demographic analysis. Consider the competition level when negotiating lease terms.",
+        analysisData: {
+          demographics: {
+            totalPopulation: Math.floor(Math.random() * 50000) + 20000,
+            households: Math.floor(Math.random() * 20000) + 8000,
+            averageHouseholdSize: (Math.random() * 1.5 + 2.0).toFixed(2)
+          }
+        },
+        creditsUsed: 25,
+        createdAt: new Date()
       };
 
-      // Store lead in our system first
-      const lead = await storage.createLead(leadData);
+      // Store analysis result
+      const analysis = await storage.createLocationAnalysis(analysisResult);
       
-      // Log lead capture
-      console.log(`New Application: ${leadData.fullName || leadData.contactName}`);
-      console.log(`Amount: ${leadData.loanAmount || leadData.requestedAmount}`);
-      console.log(`Partner: ${leadData.recommendedPartner || 'TBD'}`);
+      console.log(`Location Analysis: ${validatedData.address}, ${validatedData.city}, ${validatedData.state}`);
       
-      res.json({
-        success: true,
-        trackingId: trackingId,
+      res.json(analysis);
+    } catch (error) {
+      console.error("Location analysis error:", error);
+      res.status(400).json({ 
+        error: "Invalid request data",
+        details: error.message 
+      });
+    }
+  });
+
+  // Contact form endpoint
+  app.post("/api/contact", async (req, res) => {
+    try {
+      const validatedData = insertContactRequestSchema.parse(req.body);
+      
+      const contactRequest = {
+        id: nanoid(),
+        ...validatedData,
+        createdAt: new Date()
+      };
+
+      const contact = await storage.createContactRequest(contactRequest);
+      
+      console.log(`Contact Request: ${validatedData.name} - ${validatedData.subject}`);
+      
+      res.json({ success: true, id: contact.id });
+    } catch (error) {
+      console.error("Contact form error:", error);
+      res.status(400).json({ 
+        error: "Invalid request data",
+        details: error.message 
+      });
+    }
+  });
+
+  // Get user's analysis history (for authenticated users)
+  app.get("/api/my-analyses", async (req, res) => {
         message: "Application prepared successfully"
       });
     } catch (error) {

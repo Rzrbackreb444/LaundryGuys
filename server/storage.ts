@@ -1,75 +1,154 @@
-import { type Lead, type InsertLead, type ConsultationRequest, type InsertConsultationRequest } from "@shared/schema";
+import { 
+  users,
+  locationAnalyses,
+  payments,
+  contactRequests,
+  type User, 
+  type InsertUser,
+  type LocationAnalysis, 
+  type InsertLocationAnalysis,
+  type Payment,
+  type InsertPayment,
+  type ContactRequest,
+  type InsertContactRequest
+} from "@shared/schema";
 import { randomUUID } from "crypto";
 
 export interface IStorage {
-  // Lead management
-  createLead(lead: any): Promise<any>;
-  getLeadById(id: string): Promise<any | undefined>;
-  getLeads(): Promise<any[]>;
-  updateLead(id: string, updates: Partial<any>): Promise<any | undefined>;
-  getRecentLeads(limit: number): Promise<any[]>;
+  // User management
+  createUser(user: InsertUser): Promise<User>;
+  getUserById(id: string): Promise<User | undefined>;
+  getUserByEmail(email: string): Promise<User | undefined>;
+  updateUserCredits(id: string, credits: number): Promise<User>;
   
-  // Consultation requests
-  createConsultationRequest(request: InsertConsultationRequest): Promise<ConsultationRequest>;
-  getConsultationRequests(): Promise<ConsultationRequest[]>;
+  // Location analysis
+  createLocationAnalysis(analysis: any): Promise<LocationAnalysis>;
+  getLocationAnalysesByUser(userId: string): Promise<LocationAnalysis[]>;
+  getLocationAnalysisById(id: string): Promise<LocationAnalysis | undefined>;
+  
+  // Payment tracking
+  createPayment(payment: InsertPayment): Promise<Payment>;
+  getPaymentsByUser(userId: string): Promise<Payment[]>;
+  
+  // Contact requests
+  createContactRequest(request: any): Promise<ContactRequest>;
+  getContactRequests(): Promise<ContactRequest[]>;
 }
 
 export class MemStorage implements IStorage {
-  private leads: Map<string, any>;
-  private consultationRequests: Map<string, ConsultationRequest>;
+  private users: Map<string, User>;
+  private locationAnalyses: Map<string, LocationAnalysis>;
+  private payments: Map<string, Payment>;
+  private contactRequests: Map<string, ContactRequest>;
 
   constructor() {
-    this.leads = new Map();
-    this.consultationRequests = new Map();
+    this.users = new Map();
+    this.locationAnalyses = new Map();
+    this.payments = new Map();
+    this.contactRequests = new Map();
   }
 
-  async createLead(leadData: any): Promise<any> {
-    const lead = {
-      ...leadData,
+  // User management
+  async createUser(userData: InsertUser): Promise<User> {
+    const user: User = {
+      id: randomUUID(),
+      ...userData,
+      stripeCustomerId: null,
+      subscriptionStatus: "inactive",
+      subscriptionTier: null,
+      creditsRemaining: 0,
       createdAt: new Date(),
+      updatedAt: new Date(),
     };
-    this.leads.set(lead.id, lead);
-    return lead;
+    this.users.set(user.id, user);
+    return user;
   }
 
-  async getLeadById(id: string): Promise<any | undefined> {
-    return this.leads.get(id);
+  async getUserById(id: string): Promise<User | undefined> {
+    return this.users.get(id);
   }
 
-  async getLeads(): Promise<any[]> {
-    return Array.from(this.leads.values());
+  async getUserByEmail(email: string): Promise<User | undefined> {
+    return Array.from(this.users.values()).find(user => user.email === email);
   }
 
-  async getRecentLeads(limit: number): Promise<any[]> {
-    const allLeads = Array.from(this.leads.values());
-    return allLeads
-      .sort((a, b) => new Date(b.createdAt).getTime() - new Date(a.createdAt).getTime())
-      .slice(0, limit);
-  }
-
-  async updateLead(id: string, updates: Partial<any>): Promise<any | undefined> {
-    const existingLead = this.leads.get(id);
-    if (!existingLead) return undefined;
+  async updateUserCredits(id: string, credits: number): Promise<User> {
+    const user = this.users.get(id);
+    if (!user) throw new Error("User not found");
     
-    const updatedLead = { ...existingLead, ...updates };
-    this.leads.set(id, updatedLead);
-    return updatedLead;
+    const updatedUser = { ...user, creditsRemaining: credits, updatedAt: new Date() };
+    this.users.set(id, updatedUser);
+    return updatedUser;
   }
 
-  async createConsultationRequest(insertRequest: InsertConsultationRequest): Promise<ConsultationRequest> {
-    const id = randomUUID();
-    const request: ConsultationRequest = {
-      ...insertRequest,
-      id,
-      message: insertRequest.message ?? null,
+  // Location analysis
+  async createLocationAnalysis(analysisData: any): Promise<LocationAnalysis> {
+    const analysis: LocationAnalysis = {
+      id: analysisData.id || randomUUID(),
+      userId: analysisData.userId,
+      address: analysisData.address,
+      city: analysisData.city,
+      state: analysisData.state,
+      zipCode: analysisData.zipCode,
+      status: analysisData.status || "pending",
+      populationDensity: analysisData.populationDensity,
+      medianIncome: analysisData.medianIncome,
+      rentalPercentage: analysisData.rentalPercentage?.toString(),
+      competitorCount: analysisData.competitorCount,
+      overallScore: analysisData.overallScore,
+      recommendation: analysisData.recommendation,
+      analysisData: analysisData.analysisData,
+      creditsUsed: analysisData.creditsUsed || 25,
+      createdAt: analysisData.createdAt || new Date(),
+    };
+    this.locationAnalyses.set(analysis.id, analysis);
+    return analysis;
+  }
+
+  async getLocationAnalysesByUser(userId: string): Promise<LocationAnalysis[]> {
+    return Array.from(this.locationAnalyses.values())
+      .filter(analysis => analysis.userId === userId)
+      .sort((a, b) => new Date(b.createdAt).getTime() - new Date(a.createdAt).getTime());
+  }
+
+  async getLocationAnalysisById(id: string): Promise<LocationAnalysis | undefined> {
+    return this.locationAnalyses.get(id);
+  }
+
+  // Payment tracking
+  async createPayment(paymentData: InsertPayment): Promise<Payment> {
+    const payment: Payment = {
+      id: randomUUID(),
+      ...paymentData,
       createdAt: new Date(),
     };
-    this.consultationRequests.set(id, request);
+    this.payments.set(payment.id, payment);
+    return payment;
+  }
+
+  async getPaymentsByUser(userId: string): Promise<Payment[]> {
+    return Array.from(this.payments.values())
+      .filter(payment => payment.userId === userId)
+      .sort((a, b) => new Date(b.createdAt).getTime() - new Date(a.createdAt).getTime());
+  }
+
+  // Contact requests
+  async createContactRequest(requestData: any): Promise<ContactRequest> {
+    const request: ContactRequest = {
+      id: requestData.id || randomUUID(),
+      name: requestData.name,
+      email: requestData.email,
+      subject: requestData.subject,
+      message: requestData.message,
+      createdAt: requestData.createdAt || new Date(),
+    };
+    this.contactRequests.set(request.id, request);
     return request;
   }
 
-  async getConsultationRequests(): Promise<ConsultationRequest[]> {
-    return Array.from(this.consultationRequests.values());
+  async getContactRequests(): Promise<ContactRequest[]> {
+    return Array.from(this.contactRequests.values())
+      .sort((a, b) => new Date(b.createdAt).getTime() - new Date(a.createdAt).getTime());
   }
 }
 
