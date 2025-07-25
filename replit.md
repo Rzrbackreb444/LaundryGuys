@@ -8,7 +8,7 @@ This is a commercial financing consultation application for The Laundromat Finan
 
 Preferred communication style: Simple, everyday language.
 
-**Platform Vision**: Comprehensive business guidance ecosystem that combines professional location analysis, expert consulting, industry templates, and equipment marketplace - the first truly complete platform for laundromat entrepreneurs.
+**Platform Vision**: Everything Laundry Business - the complete one-stop resource for absolutely everything laundromat-related. Every link, every service, every supplier, every resource needed for success in one integrated ecosystem.
 
 **Strategic Focus**: Create immersive, depth-driven experiences that actually help people succeed in the laundromat business, not basic tools like everyone else. Position as the authoritative industry platform with "Laundry Guys" brand recognition.
 

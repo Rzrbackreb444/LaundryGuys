@@ -410,8 +410,8 @@ export default function LaundryGuysHomePremium() {
               <div className="space-y-2 text-sm text-slate-400">
                 <p>Professional Support</p>
                 <p>🇺🇸 USA Priority Service</p>
-                <Badge className="bg-blue-500/10 text-blue-400 border-blue-500/20 text-xs">
-                  GoKapital Certified
+                <Badge className="bg-teal-500/10 text-teal-400 border-teal-500/20 text-xs">
+                  Multi-Tier Network
                 </Badge>
               </div>
             </div>
