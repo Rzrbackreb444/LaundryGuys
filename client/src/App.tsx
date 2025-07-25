@@ -7,6 +7,7 @@ import NotFound from "@/pages/not-found";
 import Home from "@/pages/home";
 import Admin from "@/pages/admin";
 import LaundryGuysHome from "@/pages/LaundryGuysHome";
+import LaundryGuysHomePremium from "@/pages/LaundryGuysHomePremium";
 import EquipmentMarketplace from "@/pages/EquipmentMarketplace";
 import LaundryGuysMarketplace from "@/pages/LaundryGuysMarketplace";
 import ConsultingMarketplace from "@/pages/ConsultingMarketplace";
@@ -17,12 +18,14 @@ import USAMarketplace from "@/pages/USAMarketplace";
 import GlobalMarketplace from "@/pages/GlobalMarketplace";
 import AIConsultingPro from "@/pages/AIConsultingPro";
 import LaundryGuysOnboarding from "@/pages/LaundryGuysOnboarding";
+import PremiumLocationAnalysis from "@/pages/PremiumLocationAnalysis";
+import ProfessionalDocuments from "@/pages/ProfessionalDocuments";
 import LaundryGuysNavigation from "@/components/LaundryGuysNavigation";
 
 function Router() {
   return (
     <Switch>
-      <Route path="/" component={LaundryGuysHome} />
+      <Route path="/" component={LaundryGuysHomePremium} />
       <Route path="/finance" component={Home} />
       <Route path="/equipment" component={EquipmentMarketplace} />
       <Route path="/marketplace" component={LaundryGuysMarketplace} />
@@ -34,6 +37,8 @@ function Router() {
       <Route path="/global-market" component={GlobalMarketplace} />
       <Route path="/ai-consulting" component={AIConsultingPro} />
       <Route path="/onboarding" component={LaundryGuysOnboarding} />
+      <Route path="/location-analysis" component={PremiumLocationAnalysis} />
+      <Route path="/professional-documents" component={ProfessionalDocuments} />
       <Route path="/admin" component={Admin} />
       <Route component={NotFound} />
     </Switch>

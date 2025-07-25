@@ -22,9 +22,17 @@ import {
   MapPin,
   Calculator,
   FileText,
-  Briefcase
+  Briefcase,
+  Target,
+  Award,
+  Lightbulb,
+  Shield,
+  Clock,
+  Phone
 } from "lucide-react";
 import { Link } from "wouter";
+import transparentLogoPath from "@assets/transparent logo tlfg_1753417899708.png";
+import nickPhotoPath from "@assets/Nick_1753417952693.jpg";
 
 export default function LaundryGuysHome() {
   const [email, setEmail] = useState("");
