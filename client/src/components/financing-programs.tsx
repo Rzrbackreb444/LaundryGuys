@@ -141,20 +141,20 @@ export default function FinancingPrograms() {
         <div className="text-center mb-16">
           <h2 className="text-4xl font-bold text-gray-900 mb-4">Professional Financing Solutions</h2>
           <p className="text-xl text-gray-600 max-w-3xl mx-auto">
-            Free government marketplace automation connecting commercial laundry businesses with 800+ SBA lenders through direct API integration. Zero cost platform utilizing SBA Lender Match API and LendingClub's free developer access for automated loan submissions and lender matching - Arkansas-based operations with immediate implementation and commission-only revenue model
+            Fintech platform specializing in commercial laundry financing through direct API connections with Eastern Funding, Laundrylux, and specialized equipment lenders. Real-time underwriting, 24-hour automated approvals, and seamless digital loan processing for laundromats, hotels, apartments, and industrial facilities nationwide - powered by Arkansas-based fintech innovation
           </p>
           <div className="flex justify-center items-center space-x-3 mt-6 flex-wrap gap-y-2">
             <div className="flex items-center space-x-2 bg-teal-50 px-3 py-2 rounded-full">
               <div className="w-3 h-3 bg-teal-600 rounded-full"></div>
-              <span className="text-sm font-medium text-teal-800">100% Free Government APIs</span>
+              <span className="text-sm font-medium text-teal-800">Fintech Platform</span>
             </div>
             <div className="flex items-center space-x-2 bg-purple-50 px-3 py-2 rounded-full">
               <div className="w-3 h-3 bg-purple-600 rounded-full"></div>
-              <span className="text-sm font-medium text-purple-800">SBA Lender Match Integration</span>
+              <span className="text-sm font-medium text-purple-800">Direct Lender APIs</span>
             </div>
             <div className="flex items-center space-x-2 bg-blue-50 px-3 py-2 rounded-full">
               <div className="w-3 h-3 bg-blue-600 rounded-full"></div>
-              <span className="text-sm font-medium text-blue-800">Zero Setup Costs</span>
+              <span className="text-sm font-medium text-blue-800">24-Hour Automated Processing</span>
             </div>
           </div>
         </div>
