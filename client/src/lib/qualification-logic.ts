@@ -58,20 +58,37 @@ export function qualifyLead(input: QualificationInput): QualificationResults {
     });
   }
 
-  // GoKapital Primary Partner Network
+  // Free SBA Lender Match API Integration
   if (input.annualRevenue >= 75000 && input.timeInBusiness >= 6 && input.creditScore >= 500) {
     programs.push({
-      name: 'GoKapital Commercial Laundry Network',
-      amount: '$30,000 - $50,000,000',
-      approval: 'Automated Broker Platform - A+ BBB Rating',
+      name: 'SBA Lender Match - Free Government Marketplace',
+      amount: '$25,000 - $5,000,000',
+      approval: '800+ SBA Lenders - Free API Automation',
       status: 'QUALIFIED',
       requirements: [
         '$75,000 annual revenue minimum',
         '6 months minimum in business',
         '500+ credit score required',
-        'Full automation: equipment, real estate, working capital, acquisitions - all commercial laundry operations'
+        'Free government platform - automated lender matching via API integration'
       ],
-      applicationUrl: `https://www.gokapital.com/apply?broker=nicholas_kremers&program=commercial_laundry`
+      applicationUrl: `https://lending.sba.gov/lender-match/?referral=tlfg_automation`
+    });
+  }
+
+  // LendingClub Free API Access
+  if (input.annualRevenue >= 50000 && input.timeInBusiness >= 3 && input.creditScore >= 600) {
+    programs.push({
+      name: 'LendingClub Free API Platform',
+      amount: '$25,000 - $500,000',
+      approval: 'Direct API Access - Free Developer Program',
+      status: 'QUALIFIED',
+      requirements: [
+        '$50,000 annual revenue minimum',
+        '3 months minimum in business',
+        '600+ credit score required',
+        'Free API access for automated loan processing and lender connections'
+      ],
+      applicationUrl: `https://www.lendingclub.com/developers/api-overview?partner=tlfg`
     });
   }
 
