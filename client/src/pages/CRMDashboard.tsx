@@ -2,6 +2,7 @@ import { useState } from "react";
 import { useQuery, useMutation, useQueryClient } from "@tanstack/react-query";
 import { apiRequest } from "@/lib/queryClient";
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from "@/components/ui/card";
+import { type CrmLead } from "@shared/schema";
 import { Button } from "@/components/ui/button";
 import { Badge } from "@/components/ui/badge";
 import { Tabs, TabsContent, TabsList, TabsTrigger } from "@/components/ui/tabs";
@@ -39,7 +40,7 @@ export default function CRMDashboard() {
   const [showAddLeadForm, setShowAddLeadForm] = useState(false);
 
   // Fetch real CRM data from database
-  const { data: crmLeads = [], isLoading: leadsLoading } = useQuery({
+  const { data: crmLeads = [], isLoading: leadsLoading } = useQuery<CrmLead[]>({
     queryKey: ["/api/crm/leads"],
   });
 
@@ -50,10 +51,10 @@ export default function CRMDashboard() {
   // Calculate real metrics from database data
   const crmMetrics = {
     totalLeads: crmLeads.length,
-    qualifiedLeads: crmLeads.filter((lead: any) => lead.stage !== 'initial_contact').length,
-    activePipeline: crmLeads.reduce((sum: number, lead: any) => sum + (parseFloat(lead.value?.replace(/[$,]/g, '') || '0')), 0),
-    avgDealSize: crmLeads.length > 0 ? Math.round(crmLeads.reduce((sum: number, lead: any) => sum + (parseFloat(lead.value?.replace(/[$,]/g, '') || '0')), 0) / crmLeads.length) : 0,
-    conversionRate: crmLeads.length > 0 ? Math.round((crmLeads.filter((lead: any) => lead.probability > 80).length / crmLeads.length) * 100) : 0,
+    qualifiedLeads: crmLeads.filter((lead) => lead.stage !== 'initial_contact').length,
+    activePipeline: crmLeads.reduce((sum: number, lead) => sum + (parseFloat(lead.value?.replace(/[$,]/g, '') || '0')), 0),
+    avgDealSize: crmLeads.length > 0 ? Math.round(crmLeads.reduce((sum: number, lead) => sum + (parseFloat(lead.value?.replace(/[$,]/g, '') || '0')), 0) / crmLeads.length) : 0,
+    conversionRate: crmLeads.length > 0 ? Math.round((crmLeads.filter((lead) => (lead.probability || 0) > 80).length / crmLeads.length) * 100) : 0,
     monthlyGrowth: 18,
     avgResponseTime: "2.4 hours",
     customerLifetimeValue: "$15.2K"
@@ -157,7 +158,7 @@ export default function CRMDashboard() {
     }
   };
 
-  const filteredLeads = filterStatus === "all" ? crmLeads : crmLeads.filter((lead: any) => lead.status === filterStatus);
+  const filteredLeads = filterStatus === "all" ? crmLeads : crmLeads.filter((lead) => lead.status === filterStatus);
 
   return (
     <>
@@ -382,7 +383,7 @@ export default function CRMDashboard() {
                     </TableRow>
                   </TableHeader>
                   <TableBody>
-                    {filteredLeads.map((lead) => (
+                    {filteredLeads.map((lead: CrmLead) => (
                       <TableRow key={lead.id} className="border-slate-700 hover:bg-slate-700/30">
                         <TableCell>
                           <div className="flex items-center gap-3">
@@ -411,12 +412,14 @@ export default function CRMDashboard() {
                         </TableCell>
                         <TableCell>
                           <div className="flex items-center gap-2">
-                            <Progress value={lead.probability} className="h-2 flex-1" />
-                            <span className="text-sm text-slate-300 min-w-[40px]">{lead.probability}%</span>
+                            <Progress value={lead.probability || 0} className="h-2 flex-1" />
+                            <span className="text-sm text-slate-300 min-w-[40px]">{lead.probability || 0}%</span>
                           </div>
                         </TableCell>
                         <TableCell>
-                          <div className="text-sm text-slate-300">{lead.lastContact}</div>
+                          <div className="text-sm text-slate-300">
+                            {lead.lastContact ? new Date(lead.lastContact).toLocaleDateString() : 'No contact yet'}
+                          </div>
                         </TableCell>
                         <TableCell>
                           <div className="flex gap-2">
