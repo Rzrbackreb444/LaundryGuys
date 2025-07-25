@@ -43,6 +43,16 @@ export interface IStorage {
   
   // Location analysis operations
   createLocationAnalysis(analysis: InsertLocationAnalysis): Promise<LocationAnalysis>;
+  getLocationAnalyses(): Promise<LocationAnalysis[]>;
+  
+  // CRM operations
+  createCrmLead(lead: InsertCrmLead): Promise<CrmLead>;
+  getCrmLeads(): Promise<CrmLead[]>;
+  updateCrmLead(id: string, lead: Partial<CrmLead>): Promise<CrmLead>;
+  deleteCrmLead(id: string): Promise<void>;
+  
+  createCrmActivity(activity: InsertCrmActivity): Promise<CrmActivity>;
+  getCrmActivities(): Promise<CrmActivity[]>;
   getUserLocationAnalyses(userId: string): Promise<LocationAnalysis[]>;
   
   // Equipment configuration operations
@@ -134,11 +144,10 @@ export class DatabaseStorage implements IStorage {
     return newAnalysis;
   }
 
-  async getUserLocationAnalyses(userId: string): Promise<LocationAnalysis[]> {
+  async getLocationAnalyses(): Promise<LocationAnalysis[]> {
     return await db
       .select()
       .from(locationAnalyses)
-      .where(eq(locationAnalyses.userId, userId))
       .orderBy(desc(locationAnalyses.createdAt));
   }
 
@@ -271,6 +280,10 @@ export class DatabaseStorage implements IStorage {
       .from(crmActivities)
       .orderBy(desc(crmActivities.createdAt))
       .limit(50);
+  }
+
+  async getUserLocationAnalyses(userId: string): Promise<LocationAnalysis[]> {
+    return await db.select().from(locationAnalyses).where(eq(locationAnalyses.userId, userId));
   }
 }
 

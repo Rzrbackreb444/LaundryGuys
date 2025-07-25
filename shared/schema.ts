@@ -53,34 +53,36 @@ export const businessProjects = pgTable("business_projects", {
   updatedAt: timestamp("updated_at").defaultNow(),
 });
 
-// Location analysis table
+// Location analysis table - Real demographic analysis results
 export const locationAnalyses = pgTable("location_analyses", {
   id: uuid("id").primaryKey().default(sql`gen_random_uuid()`),
-  userId: uuid("user_id").references(() => users.id).notNull(),
-  projectId: uuid("project_id").references(() => businessProjects.id),
+  userId: uuid("user_id").references(() => users.id),
   address: text("address").notNull(),
   city: varchar("city", { length: 100 }).notNull(),
   state: varchar("state", { length: 50 }).notNull(),
-  zipCode: varchar("zip_code", { length: 10 }).notNull(),
+  zipCode: varchar("zip_code", { length: 10 }),
   
-  // Demographic data
+  // Real demographic data from Census/ACS API
   population: integer("population"),
-  medianIncome: decimal("median_income", { precision: 10, scale: 2 }),
-  rentedHouseholds: decimal("rented_households", { precision: 5, scale: 2 }),
-  competitorCount: integer("competitor_count"),
+  populationDensity: integer("population_density"),
+  medianIncome: integer("median_income"),
+  renterPercentage: decimal("renter_percentage", { precision: 5, scale: 2 }),
+  hispanicPercentage: decimal("hispanic_percentage", { precision: 5, scale: 2 }),
+  neighborhoodAge: integer("neighborhood_age"),
+  blueCollarPercentage: decimal("blue_collar_percentage", { precision: 5, scale: 2 }),
+  householdSize: decimal("household_size", { precision: 3, scale: 1 }),
+  apartmentComplexes: integer("apartment_complexes"),
   
-  // Scoring
-  overallScore: decimal("overall_score", { precision: 3, scale: 1 }),
-  populationScore: decimal("population_score", { precision: 3, scale: 1 }),
-  incomeScore: decimal("income_score", { precision: 3, scale: 1 }),
-  competitionScore: decimal("competition_score", { precision: 3, scale: 1 }),
+  // Larry Larsen PEP scoring
+  score: integer("score"),
+  grade: varchar("grade", { length: 2 }),
+  recommendations: text("recommendations").array(),
+  warnings: text("warnings").array(),
   
-  // Results
-  recommendation: varchar("recommendation", { length: 50 }), // 'excellent', 'good', 'fair', 'poor'
-  monthlyRevenueEstimate: decimal("monthly_revenue_estimate", { precision: 10, scale: 2 }),
-  
+  // Analysis metadata
+  status: varchar("status", { length: 20 }).default('completed'),
+  creditsUsed: integer("credits_used").default(1),
   createdAt: timestamp("created_at").defaultNow(),
-  updatedAt: timestamp("updated_at").defaultNow(),
 });
 
 // Equipment configurations

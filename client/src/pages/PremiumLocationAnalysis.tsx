@@ -84,104 +84,29 @@ export default function PremiumLocationAnalysis() {
       await new Promise(resolve => setTimeout(resolve, 1200));
     }
     
-    // Generate realistic results based on research
-    const mockResults: DemographicResults = {
-      population: Math.floor(Math.random() * 50000) + 15000,
-      populationDensity: Math.floor(Math.random() * 80000) + 20000,
-      renterPercentage: Math.floor(Math.random() * 40) + 30,
-      hispanicPercentage: Math.floor(Math.random() * 50) + 20,
-      neighborhoodAge: Math.floor(Math.random() * 30) + 15,
-      blueCollarPercentage: Math.floor(Math.random() * 40) + 30,
-      medianIncome: Math.floor(Math.random() * 30000) + 35000,
-      householdSize: parseFloat((Math.random() * 1.5 + 2.0).toFixed(1)),
-      apartmentComplexes: Math.floor(Math.random() * 25) + 5,
-      score: 0,
-      grade: "",
-      recommendations: [],
-      warnings: []
-    };
-    
-    // Calculate score based on Larry Larsen's criteria
-    let score = 0;
-    const recommendations = [];
-    const warnings = [];
-    
-    // Population density scoring (most important factor)
-    if (mockResults.populationDensity >= 35000) {
-      score += 25;
-      recommendations.push("Excellent population density - prime laundromat location");
-    } else if (mockResults.populationDensity >= 20000) {
-      score += 20;
-      recommendations.push("Very good population density supports laundromat success");
-    } else {
-      score += 10;
-      warnings.push("Population density below optimal threshold of 20,000 per mile");
+    try {
+      // Call real location analysis API with authentic demographic data
+      const response = await fetch('/api/location-analysis', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({
+          address: location.address,
+          city: location.city,
+          state: location.state,
+          zipCode: location.zipCode
+        })
+      });
+      
+      if (!response.ok) {
+        throw new Error('Location analysis failed');
+      }
+      
+      const analysisResults = await response.json();
+      setResults(analysisResults);
+    } catch (error) {
+      console.error('Location analysis failed:', error);
+      setResults(null);
     }
-    
-    // Renter percentage
-    if (mockResults.renterPercentage >= 50) {
-      score += 20;
-      recommendations.push("High renter population - excellent customer base");
-    } else if (mockResults.renterPercentage >= 25) {
-      score += 15;
-    } else {
-      warnings.push("Low renter percentage may limit customer demand");
-    }
-    
-    // Hispanic percentage (based on Larry's research)
-    if (mockResults.hispanicPercentage >= 50) {
-      score += 15;
-      recommendations.push("Strong Hispanic demographic - high laundromat usage");
-    } else if (mockResults.hispanicPercentage >= 25) {
-      score += 10;
-    }
-    
-    // Neighborhood age
-    if (mockResults.neighborhoodAge >= 30) {
-      score += 15;
-      recommendations.push("Mature neighborhood likely has older housing without in-unit laundry");
-    } else if (mockResults.neighborhoodAge >= 20) {
-      score += 10;
-    } else {
-      warnings.push("Newer neighborhoods may have more in-unit laundry facilities");
-    }
-    
-    // Blue collar percentage
-    if (mockResults.blueCollarPercentage >= 50) {
-      score += 15;
-      recommendations.push("High blue-collar population correlates with laundromat usage");
-    } else if (mockResults.blueCollarPercentage >= 35) {
-      score += 10;
-    }
-    
-    // Income level (sweet spot analysis)
-    if (mockResults.medianIncome >= 30000 && mockResults.medianIncome <= 60000) {
-      score += 10;
-      recommendations.push("Income level in optimal range for laundromat customers");
-    } else if (mockResults.medianIncome < 30000) {
-      warnings.push("Very low income area may struggle with pricing");
-    } else {
-      warnings.push("High income area may prefer in-home laundry solutions");
-    }
-    
-    // Assign grade
-    let grade = "";
-    if (score >= 85) grade = "A+";
-    else if (score >= 80) grade = "A";
-    else if (score >= 75) grade = "A-";
-    else if (score >= 70) grade = "B+";
-    else if (score >= 65) grade = "B";
-    else if (score >= 60) grade = "B-";
-    else if (score >= 55) grade = "C+";
-    else if (score >= 50) grade = "C";
-    else grade = "D";
-    
-    mockResults.score = score;
-    mockResults.grade = grade;
-    mockResults.recommendations = recommendations;
-    mockResults.warnings = warnings;
-    
-    setResults(mockResults);
     setIsAnalyzing(false);
   };
 
