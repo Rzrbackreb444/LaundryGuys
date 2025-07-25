@@ -141,20 +141,20 @@ export default function FinancingPrograms() {
         <div className="text-center mb-16">
           <h2 className="text-4xl font-bold text-gray-900 mb-4">Professional Financing Solutions</h2>
           <p className="text-xl text-gray-600 max-w-3xl mx-auto">
-            Automated agency platform powered by Levr.ai's 50+ certified lenders with AI matching, 100% commission retention, and complete autopilot workflows - perfect for building a scalable lending business with minimal manual work
+            Independent commercial financing through The Laundromat Financial Group: specialized laundromat equipment financing, working capital, and acquisition funding with direct lending capabilities and industry expertise
           </p>
           <div className="flex justify-center items-center space-x-3 mt-6 flex-wrap gap-y-2">
-            <div className="flex items-center space-x-2 bg-purple-50 px-3 py-2 rounded-full">
-              <div className="w-3 h-3 bg-purple-600 rounded-full"></div>
-              <span className="text-sm font-medium text-purple-800">Levr.ai - 100% Commission, Autopilot</span>
+            <div className="flex items-center space-x-2 bg-teal-50 px-3 py-2 rounded-full">
+              <div className="w-3 h-3 bg-teal-600 rounded-full"></div>
+              <span className="text-sm font-medium text-teal-800">TLFG Direct Lending - Independent Platform</span>
             </div>
             <div className="flex items-center space-x-2 bg-green-50 px-3 py-2 rounded-full">
               <div className="w-3 h-3 bg-green-600 rounded-full"></div>
-              <span className="text-sm font-medium text-green-800">GoKapital - 6% Commission</span>
+              <span className="text-sm font-medium text-green-800">GoKapital Partnership - 6% Commission</span>
             </div>
             <div className="flex items-center space-x-2 bg-blue-50 px-3 py-2 rounded-full">
               <div className="w-3 h-3 bg-blue-600 rounded-full"></div>
-              <span className="text-sm font-medium text-blue-800">Clean Laundry - Specialist</span>
+              <span className="text-sm font-medium text-blue-800">Clean Laundry Network - Specialist</span>
             </div>
           </div>
         </div>
