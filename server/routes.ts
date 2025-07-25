@@ -86,8 +86,16 @@ export async function registerRoutes(app: Express): Promise<Server> {
 
   app.post("/api/leads", async (req, res) => {
     try {
-      const validatedData = insertLeadSchema.parse(req.body);
-      const lead = await storage.createCrmLead(validatedData);
+      const data = insertLeadSchema.parse(req.body);
+      const lead = await storage.createCrmLead({
+        name: `${data.firstName} ${data.lastName}`,
+        email: data.email,
+        phone: data.phone,
+        company: data.businessName,
+        status: 'new',
+        source: 'qualification_form',
+        notes: `Business Type: ${data.businessType}, Monthly Revenue: $${data.monthlyRevenue}, Credit Score: ${data.creditScore}, Funding Amount: $${data.fundingAmount}, Time in Business: ${data.timeInBusiness} months, Loan Purpose: ${data.loanPurpose}`
+      });
       res.status(201).json(lead);
     } catch (error) {
       if (error instanceof z.ZodError) {
@@ -156,8 +164,14 @@ export async function registerRoutes(app: Express): Promise<Server> {
 
   app.post("/api/activities", async (req, res) => {
     try {
-      const validatedData = activitySchema.parse(req.body);
-      const activity = await storage.createCrmActivity(validatedData);
+      const data = activitySchema.parse(req.body);
+      const activity = await storage.createCrmActivity({
+        activityType: data.type,
+        subject: data.description,
+        description: data.outcome || data.description,
+        leadId: data.leadId.toString(),
+        completed: true
+      });
       res.status(201).json(activity);
     } catch (error) {
       if (error instanceof z.ZodError) {
