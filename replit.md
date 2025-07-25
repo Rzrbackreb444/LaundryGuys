@@ -110,6 +110,12 @@ The application follows a full-stack TypeScript architecture with the following 
 - **Authentic Data**: Uses only real Nicholas Kremers photo and marketing materials - no mock data
 - **Equipment Partnership**: AAdvantage Laundry Systems integration with "Made in USA" messaging
 
+### Strategic Focus: Best Route to Laundry Financing Market
+- Multi-channel entry strategy prioritizing ROK Financial partnership (72% approval rate) + Eastern Funding direct relationship
+- Target customer segments: 1) Existing laundromat owners (equipment), 2) Hotel/hospitality (installations), 3) Apartments (laundry rooms), 4) New investors (acquisitions)
+- Revenue progression: Month 1-3 equipment financing ($75K-$150K deals), Month 4-6 business acquisitions ($200K-$500K), Month 7-12 commercial properties ($300K-$1M+)
+- Competitive advantages: Technology platform + Arkansas operations + industry specialization + higher approval rates through specialized lender partnerships
+
 ### Recent Updates (January 25, 2025)
 - Integrated transparent TLFG logo (`transparent logo tlfg_1753417899708.png`) in header navigation and footer
 - Updated About section with authentic personal story including 2018 stroke experience
