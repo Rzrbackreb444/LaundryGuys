@@ -4,18 +4,22 @@ import { QueryClientProvider } from "@tanstack/react-query";
 import { Toaster } from "@/components/ui/toaster";
 import { TooltipProvider } from "@/components/ui/tooltip";
 import NotFound from "@/pages/not-found";
-import Home from "@/pages/Home";
-import LocationAnalysis from "@/pages/LocationAnalysis";
-import Pricing from "@/pages/Pricing";
+import LaundryGuysHomePremium from "@/pages/LaundryGuysHomePremium";
+import PremiumLocationAnalysis from "@/pages/PremiumLocationAnalysis";
+import ProfessionalDocuments from "@/pages/ProfessionalDocuments";
+import ConsultingMarketplace from "@/pages/ConsultingMarketplace";
+import EquipmentMarketplace from "@/pages/EquipmentMarketplace";
 import Contact from "@/pages/Contact";
-import Navigation from "@/components/Navigation";
+import LaundryGuysNavigation from "@/components/LaundryGuysNavigation";
 
 function Router() {
   return (
     <Switch>
-      <Route path="/" component={Home} />
-      <Route path="/location-analysis" component={LocationAnalysis} />
-      <Route path="/pricing" component={Pricing} />
+      <Route path="/" component={LaundryGuysHomePremium} />
+      <Route path="/location-analysis" component={PremiumLocationAnalysis} />
+      <Route path="/professional-documents" component={ProfessionalDocuments} />
+      <Route path="/consulting" component={ConsultingMarketplace} />
+      <Route path="/equipment" component={EquipmentMarketplace} />
       <Route path="/contact" component={Contact} />
       <Route component={NotFound} />
     </Switch>
@@ -27,7 +31,7 @@ function App() {
     <QueryClientProvider client={queryClient}>
       <TooltipProvider>
         <Toaster />
-        <Navigation />
+        <LaundryGuysNavigation />
         <Router />
       </TooltipProvider>
     </QueryClientProvider>

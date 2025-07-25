@@ -1,124 +1,104 @@
+import { useState } from "react";
 import { Link, useLocation } from "wouter";
 import { Button } from "@/components/ui/button";
 import { Badge } from "@/components/ui/badge";
+import { NavigationMenu, NavigationMenuItem, NavigationMenuList } from "@/components/ui/navigation-menu";
+import { Sheet, SheetContent, SheetTrigger } from "@/components/ui/sheet";
+import { Menu, MapPin, FileText, Users, Building2, Phone } from "lucide-react";
+import transparentLogoPath from "@assets/transparent logo tlfg_1753417899708.png";
 
 export default function LaundryGuysNavigation() {
   const [location] = useLocation();
+  const [isOpen, setIsOpen] = useState(false);
+
+  const navigation = [
+    { name: "Home", href: "/", icon: <Building2 className="h-4 w-4" /> },
+    { name: "Location Analysis", href: "/location-analysis", icon: <MapPin className="h-4 w-4" /> },
+    { name: "Professional Documents", href: "/professional-documents", icon: <FileText className="h-4 w-4" /> },
+    { name: "Expert Consulting", href: "/consulting", icon: <Users className="h-4 w-4" /> },
+    { name: "Equipment", href: "/equipment", icon: <Building2 className="h-4 w-4" /> },
+    { name: "Contact", href: "/contact", icon: <Phone className="h-4 w-4" /> }
+  ];
 
   return (
-    <div className="fixed top-4 left-4 z-50">
-      <div className="bg-slate-900/95 backdrop-blur border border-slate-700/50 rounded-lg p-3">
-        <div className="flex items-center space-x-3">
-          <Badge variant="secondary" className="bg-amber-500/10 text-amber-400 border-amber-500/20">
-            Platform Preview
-          </Badge>
-          <div className="flex space-x-2">
-            <Link href="/">
-              <Button 
-                size="sm" 
-                variant={location === "/" ? "default" : "ghost"}
-                className={location === "/" ? "bg-amber-500 text-slate-900" : "text-slate-300 hover:text-amber-400"}
-              >
-                TLFG
-              </Button>
-            </Link>
-            <Link href="/laundryguys">
-              <Button 
-                size="sm" 
-                variant={location === "/laundryguys" ? "default" : "ghost"}
-                className={location === "/laundryguys" ? "bg-amber-500 text-slate-900" : "text-slate-300 hover:text-amber-400"}
-              >
-                LaundryGuys
-              </Button>
-            </Link>
-            <Link href="/equipment">
-              <Button 
-                size="sm" 
-                variant={location === "/equipment" ? "default" : "ghost"}
-                className={location === "/equipment" ? "bg-amber-500 text-slate-900" : "text-slate-300 hover:text-amber-400"}
-              >
-                Equipment
-              </Button>
-            </Link>
-            <Link href="/marketplace">
-              <Button 
-                size="sm" 
-                variant={location === "/marketplace" ? "default" : "ghost"}
-                className={location === "/marketplace" ? "bg-amber-500 text-slate-900" : "text-slate-300 hover:text-amber-400"}
-              >
-                Marketplace
-              </Button>
-            </Link>
-            <Link href="/consulting">
-              <Button 
-                size="sm" 
-                variant={location === "/consulting" ? "default" : "ghost"}
-                className={location === "/consulting" ? "bg-amber-500 text-slate-900" : "text-slate-300 hover:text-amber-400"}
-              >
-                Consulting
-              </Button>
-            </Link>
-            <Link href="/ai-consulting">
-              <Button 
-                size="sm" 
-                variant={location === "/ai-consulting" ? "default" : "ghost"}
-                className={location === "/ai-consulting" ? "bg-purple-500 text-white" : "text-slate-300 hover:text-purple-400"}
-              >
-                AI Pro Consulting
-              </Button>
-            </Link>
-            <Link href="/ai-location">
-              <Button 
-                size="sm" 
-                variant={location === "/ai-location" ? "default" : "ghost"}
-                className={location === "/ai-location" ? "bg-amber-500 text-slate-900" : "text-slate-300 hover:text-amber-400"}
-              >
-                AI Location
-              </Button>
-            </Link>
-            <Link href="/ai-service">
-              <Button 
-                size="sm" 
-                variant={location === "/ai-service" ? "default" : "ghost"}
-                className={location === "/ai-service" ? "bg-amber-500 text-slate-900" : "text-slate-300 hover:text-amber-400"}
-              >
-                AI Service
-              </Button>
-            </Link>
-            <Link href="/credits">
-              <Button 
-                size="sm" 
-                variant={location === "/credits" ? "default" : "ghost"}
-                className={location === "/credits" ? "bg-amber-500 text-slate-900" : "text-slate-300 hover:text-amber-400"}
-              >
-                Credits
-              </Button>
-            </Link>
+    <header className="fixed top-0 w-full bg-white/95 dark:bg-slate-900/95 backdrop-blur-sm border-b border-gray-200 dark:border-gray-800 z-50">
+      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+        <div className="flex justify-between items-center h-16">
+          {/* Logo */}
+          <Link href="/">
+            <div className="flex items-center space-x-3">
+              <img src={transparentLogoPath} alt="TLFG" className="h-10 w-auto" />
+              <div>
+                <div className="text-xl font-bold text-teal-600 dark:text-teal-400">
+                  Laundry Guys
+                </div>
+                <div className="text-xs text-gray-600 dark:text-gray-400">
+                  Professional Business Platform
+                </div>
+              </div>
+            </div>
+          </Link>
+
+          {/* Desktop Navigation */}
+          <NavigationMenu className="hidden lg:flex">
+            <NavigationMenuList className="flex space-x-1">
+              {navigation.map((item) => (
+                <NavigationMenuItem key={item.name}>
+                  <Link href={item.href}>
+                    <Button
+                      variant={location === item.href ? "default" : "ghost"}
+                      size="sm"
+                      className="flex items-center gap-2"
+                    >
+                      {item.icon}
+                      {item.name}
+                    </Button>
+                  </Link>
+                </NavigationMenuItem>
+              ))}
+            </NavigationMenuList>
+          </NavigationMenu>
+
+          {/* Platform Badge */}
+          <div className="hidden md:flex items-center gap-4">
+            <Badge variant="outline" className="text-teal-600 border-teal-200">
+              Professional Platform
+            </Badge>
           </div>
-          
-          {/* Marketplace Split */}
-          <div className="flex items-center space-x-2">
-            <Link href="/usa-market">
-              <Button 
-                size="sm" 
-                variant={location === "/usa-market" ? "default" : "outline"}
-                className={location === "/usa-market" ? "bg-red-600 text-white" : "border-slate-600 text-slate-300 hover:bg-slate-700"}
-              >
-                🇺🇸 USA Market
+
+          {/* Mobile Menu */}
+          <Sheet open={isOpen} onOpenChange={setIsOpen}>
+            <SheetTrigger asChild className="lg:hidden">
+              <Button variant="ghost" size="sm">
+                <Menu className="h-5 w-5" />
               </Button>
-            </Link>
-            <Link href="/global-market">
-              <Button 
-                size="sm" 
-                variant={location === "/global-market" ? "default" : "outline"}
-                className={location === "/global-market" ? "bg-blue-600 text-white" : "border-slate-600 text-slate-300 hover:bg-slate-700"}
-              >
-                🌍 Global Market
-              </Button>
-            </Link>
-          </div>
+            </SheetTrigger>
+            <SheetContent side="right" className="w-80">
+              <div className="flex flex-col space-y-4 mt-8">
+                <div className="flex items-center space-x-3 mb-6">
+                  <img src={transparentLogoPath} alt="TLFG" className="h-8 w-auto" />
+                  <div>
+                    <div className="font-bold text-teal-600">Laundry Guys</div>
+                    <div className="text-xs text-gray-600">Professional Platform</div>
+                  </div>
+                </div>
+                {navigation.map((item) => (
+                  <Link key={item.name} href={item.href}>
+                    <Button
+                      variant={location === item.href ? "default" : "ghost"}
+                      className="w-full justify-start flex items-center gap-3"
+                      onClick={() => setIsOpen(false)}
+                    >
+                      {item.icon}
+                      {item.name}
+                    </Button>
+                  </Link>
+                ))}
+              </div>
+            </SheetContent>
+          </Sheet>
         </div>
       </div>
-    </div>
+    </header>
   );
 }

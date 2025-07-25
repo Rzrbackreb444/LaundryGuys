@@ -10,11 +10,11 @@ export async function registerRoutes(app: Express): Promise<Server> {
     try {
       const validatedData = insertLocationAnalysisSchema.parse(req.body);
       
-      // Simulate analysis process - in production, this would call real demographic APIs
+      // Simulate professional analysis - in production, integrate with Census API
       const analysisResult = {
         id: nanoid(),
         ...validatedData,
-        userId: req.user?.id || null, // Add user ID if authenticated
+        userId: null, // Add user authentication later
         status: "completed",
         populationDensity: Math.floor(Math.random() * 10000) + 2000,
         medianIncome: Math.floor(Math.random() * 50000) + 30000,
@@ -33,17 +33,16 @@ export async function registerRoutes(app: Express): Promise<Server> {
         createdAt: new Date()
       };
 
-      // Store analysis result
       const analysis = await storage.createLocationAnalysis(analysisResult);
       
-      console.log(`Location Analysis: ${validatedData.address}, ${validatedData.city}, ${validatedData.state}`);
+      console.log(`🎯 Location Analysis: ${validatedData.address}, ${validatedData.city}, ${validatedData.state}`);
       
       res.json(analysis);
     } catch (error) {
       console.error("Location analysis error:", error);
       res.status(400).json({ 
         error: "Invalid request data",
-        details: error.message 
+        details: error instanceof Error ? error.message : "Unknown error"
       });
     }
   });
@@ -61,134 +60,26 @@ export async function registerRoutes(app: Express): Promise<Server> {
 
       const contact = await storage.createContactRequest(contactRequest);
       
-      console.log(`Contact Request: ${validatedData.name} - ${validatedData.subject}`);
+      console.log(`📧 Contact Request: ${validatedData.name} - ${validatedData.subject}`);
       
       res.json({ success: true, id: contact.id });
     } catch (error) {
       console.error("Contact form error:", error);
       res.status(400).json({ 
         error: "Invalid request data",
-        details: error.message 
+        details: error instanceof Error ? error.message : "Unknown error"
       });
     }
   });
 
-  // Get user's analysis history (for authenticated users)
-  app.get("/api/my-analyses", async (req, res) => {
-        message: "Application prepared successfully"
-      });
-    } catch (error) {
-      console.error("Error capturing lead:", error);
-      res.status(400).json({ 
-        message: "Error capturing lead information",
-        error: error instanceof Error ? error.message : "Unknown error"
-      });
-    }
-  });
-
-  // Get recent leads for notifications
-  app.get("/api/leads/recent", async (req, res) => {
+  // Get all contact requests (for admin)
+  app.get("/api/contact-requests", async (req, res) => {
     try {
-      const leads = await storage.getRecentLeads(10);
-      res.json(leads);
-    } catch (error) {
-      console.error("Error fetching recent leads:", error);
-      res.status(500).json({ message: "Error fetching leads" });
-    }
-  });
-
-  // Update lead status (for follow-up tracking)
-  app.patch("/api/leads/:id/status", async (req, res) => {
-    try {
-      const { id } = req.params;
-      const { status, notes } = req.body;
-      
-      const updatedLead = await storage.updateLead(id, {
-        status: status,
-        followUpNotes: notes,
-        lastContactDate: new Date().toISOString()
-      });
-      
-      console.log(`📞 LEAD UPDATE: ${id} - Status: ${status}`);
-      res.json(updatedLead);
-    } catch (error) {
-      console.error("Error updating lead status:", error);
-      res.status(400).json({ message: "Error updating lead" });
-    }
-  });
-
-  // Get lead qualification results
-  app.get("/api/leads/:id/qualification", async (req, res) => {
-    try {
-      const lead = await storage.getLeadById(req.params.id);
-      if (!lead) {
-        return res.status(404).json({ message: "Lead not found" });
-      }
-
-      const qualificationResults = qualifyLead({
-        annualRevenue: lead.annualRevenue,
-        timeInBusiness: lead.timeInBusiness,
-        creditScore: lead.creditScore || 0,
-        businessType: lead.businessType,
-      });
-
-      res.json(qualificationResults);
-    } catch (error) {
-      console.error("Error getting qualification:", error);
-      res.status(500).json({ 
-        message: "Failed to get qualification results",
-        error: error instanceof Error ? error.message : "Unknown error"
-      });
-    }
-  });
-
-  // Create consultation request
-  app.post("/api/consultation-requests", async (req, res) => {
-    try {
-      const validatedData = insertConsultationRequestSchema.parse(req.body);
-      const request = await storage.createConsultationRequest(validatedData);
-      
-      // Log submission for notification
-      console.log(`NEW CONSULTATION REQUEST: ${request.firstName} ${request.lastName} (${request.email}) - ${request.financingNeed}`);
-      
-      res.json({
-        message: "Consultation request submitted successfully",
-        request,
-      });
-    } catch (error) {
-      console.error("Error creating consultation request:", error);
-      res.status(400).json({ 
-        message: "Invalid consultation request data",
-        error: error instanceof Error ? error.message : "Unknown error"
-      });
-    }
-  });
-
-  // Get all leads (for admin/internal use)
-  app.get("/api/leads", async (req, res) => {
-    try {
-      const leads = await storage.getLeads();
-      res.json(leads);
-    } catch (error) {
-      console.error("Error fetching leads:", error);
-      res.status(500).json({ 
-        message: "Failed to fetch leads",
-        error: error instanceof Error ? error.message : "Unknown error"
-      });
-    }
-  });
-
-  // Get all consultation requests (for admin/internal use)
-  app.get("/api/consultation-requests", async (req, res) => {
-    try {
-      const requests = await storage.getConsultationRequests();
+      const requests = await storage.getContactRequests();
       res.json(requests);
     } catch (error) {
-      console.error("Error fetching consultation requests:", error);
-      res.status(500).json({ 
-        message: "Failed to fetch consultation requests",
-        error: error instanceof Error ? error.message : "Unknown error"
-      });
+      console.error("Error fetching contact requests:", error);
+      res.status(500).json({ error: "Failed to fetch contact requests" });
     }
   });
 

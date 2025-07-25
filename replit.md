@@ -8,12 +8,9 @@ This is a commercial financing consultation application for The Laundromat Finan
 
 Preferred communication style: Simple, everyday language.
 
-**Focus Challenge**: User is "extremely manic" and "balls deep in AI" business development, needs lending platform to run on autopilot while focusing on:
-- AI platform with dual GPT-4o + Claude, smart routing orchestration
-- Golden doodle breeding business (pregnant female, AKC certified male)
-- Multiple parallel business opportunities creating decision paralysis
+**Platform Vision**: Comprehensive business guidance ecosystem that combines professional location analysis, expert consulting, industry templates, and equipment marketplace - the first truly complete platform for laundromat entrepreneurs.
 
-**Platform Strategy**: Professional "transparent link slinger" with complete commission disclosure, leveraging authentic stroke survivor story for credibility, designed for zero-contact autopilot operation through 65K Facebook group distribution.
+**Strategic Focus**: Create immersive, depth-driven experiences that actually help people succeed in the laundromat business, not basic tools like everyone else. Position as the authoritative industry platform with "Laundry Guys" brand recognition.
 
 ## System Architecture
 
