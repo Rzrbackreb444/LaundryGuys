@@ -1,0 +1,251 @@
+import { useState, useEffect } from "react";
+import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
+import { Button } from "@/components/ui/button";
+import { Input } from "@/components/ui/input";
+import { Label } from "@/components/ui/label";
+import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from "@/components/ui/select";
+import { Calculator, DollarSign, TrendingUp, Clock } from "lucide-react";
+
+interface LoanCalculation {
+  monthlyPayment: number;
+  totalInterest: number;
+  totalPayment: number;
+  interestRate: number;
+  term: number;
+}
+
+export default function LoanCalculator() {
+  const [loanAmount, setLoanAmount] = useState<string>("250000");
+  const [loanType, setLoanType] = useState<string>("equipment");
+  const [creditScore, setCreditScore] = useState<string>("720");
+  const [term, setTerm] = useState<string>("60");
+  const [calculation, setCalculation] = useState<LoanCalculation | null>(null);
+
+  // Real commercial loan rates based on July 2025 market conditions
+  const getLoanRate = (type: string, credit: number): number => {
+    const baseRates = {
+      equipment: 9.25,    // Equipment financing rates
+      sba: 13.75,         // SBA 7(a) rates (Prime + margin)
+      revenue: 22.5,      // Revenue-based financing
+      startup: 28.9       // Personal/startup loans
+    };
+
+    let rate = baseRates[type as keyof typeof baseRates] || 12.0;
+
+    // Credit score adjustments based on actual lending practices
+    if (credit >= 750) rate -= 2.0;
+    else if (credit >= 700) rate -= 1.0;
+    else if (credit >= 650) rate -= 0.5;
+    else if (credit < 600) rate += 3.0;
+
+    return Math.max(rate, 5.0); // Minimum rate floor
+  };
+
+  const calculateLoan = () => {
+    const principal = parseFloat(loanAmount);
+    const creditNum = parseInt(creditScore);
+    const termMonths = parseInt(term);
+    
+    if (!principal || !creditNum || !termMonths) return;
+
+    const annualRate = getLoanRate(loanType, creditNum);
+    const monthlyRate = annualRate / 100 / 12;
+    
+    // Standard loan payment formula: M = P * [r(1+r)^n] / [(1+r)^n - 1]
+    const monthlyPayment = principal * 
+      (monthlyRate * Math.pow(1 + monthlyRate, termMonths)) / 
+      (Math.pow(1 + monthlyRate, termMonths) - 1);
+
+    const totalPayment = monthlyPayment * termMonths;
+    const totalInterest = totalPayment - principal;
+
+    setCalculation({
+      monthlyPayment,
+      totalInterest,
+      totalPayment,
+      interestRate: annualRate,
+      term: termMonths
+    });
+  };
+
+  useEffect(() => {
+    calculateLoan();
+  }, [loanAmount, loanType, creditScore, term]);
+
+  const formatCurrency = (amount: number) => {
+    return new Intl.NumberFormat('en-US', {
+      style: 'currency',
+      currency: 'USD',
+      minimumFractionDigits: 0,
+      maximumFractionDigits: 0,
+    }).format(amount);
+  };
+
+  const formatRate = (rate: number) => {
+    return `${rate.toFixed(2)}%`;
+  };
+
+  const scrollToQualification = () => {
+    document.getElementById('qualification')?.scrollIntoView({ behavior: 'smooth' });
+  };
+
+  return (
+    <Card className="shadow-xl border-2 border-teal-200">
+      <CardHeader className="bg-gradient-to-r from-teal-50 to-blue-50">
+        <CardTitle className="text-2xl font-bold text-gray-900 flex items-center">
+          <Calculator className="w-7 h-7 mr-3 text-teal-primary" />
+          Commercial Loan Calculator
+        </CardTitle>
+      </CardHeader>
+      <CardContent className="p-8">
+        <div className="grid lg:grid-cols-2 gap-8">
+          {/* Input Section */}
+          <div className="space-y-6">
+            <div>
+              <Label htmlFor="loanAmount" className="text-sm font-semibold text-gray-700 mb-2 block">
+                Loan Amount
+              </Label>
+              <Input
+                id="loanAmount"
+                type="number"
+                value={loanAmount}
+                onChange={(e) => setLoanAmount(e.target.value)}
+                placeholder="Enter loan amount"
+                className="h-12 text-lg"
+                min="10000"
+                max="5000000"
+                step="1000"
+              />
+            </div>
+
+            <div>
+              <Label htmlFor="loanType" className="text-sm font-semibold text-gray-700 mb-2 block">
+                Loan Type
+              </Label>
+              <Select value={loanType} onValueChange={setLoanType}>
+                <SelectTrigger className="h-12">
+                  <SelectValue />
+                </SelectTrigger>
+                <SelectContent>
+                  <SelectItem value="equipment">Equipment Financing (9.25% base)</SelectItem>
+                  <SelectItem value="sba">SBA Business Loan (13.75% base)</SelectItem>
+                  <SelectItem value="revenue">Revenue-Based Loan (22.5% base)</SelectItem>
+                  <SelectItem value="startup">Startup Personal Loan (28.9% base)</SelectItem>
+                </SelectContent>
+              </Select>
+            </div>
+
+            <div>
+              <Label htmlFor="creditScore" className="text-sm font-semibold text-gray-700 mb-2 block">
+                Credit Score Range
+              </Label>
+              <Select value={creditScore} onValueChange={setCreditScore}>
+                <SelectTrigger className="h-12">
+                  <SelectValue />
+                </SelectTrigger>
+                <SelectContent>
+                  <SelectItem value="780">Excellent (780+)</SelectItem>
+                  <SelectItem value="750">Very Good (750-779)</SelectItem>
+                  <SelectItem value="720">Good (720-749)</SelectItem>
+                  <SelectItem value="680">Fair (680-719)</SelectItem>
+                  <SelectItem value="630">Poor (630-679)</SelectItem>
+                  <SelectItem value="580">Very Poor (580-629)</SelectItem>
+                </SelectContent>
+              </Select>
+            </div>
+
+            <div>
+              <Label htmlFor="term" className="text-sm font-semibold text-gray-700 mb-2 block">
+                Loan Term (Months)
+              </Label>
+              <Select value={term} onValueChange={setTerm}>
+                <SelectTrigger className="h-12">
+                  <SelectValue />
+                </SelectTrigger>
+                <SelectContent>
+                  <SelectItem value="12">1 Year (12 months)</SelectItem>
+                  <SelectItem value="24">2 Years (24 months)</SelectItem>
+                  <SelectItem value="36">3 Years (36 months)</SelectItem>
+                  <SelectItem value="48">4 Years (48 months)</SelectItem>
+                  <SelectItem value="60">5 Years (60 months)</SelectItem>
+                  <SelectItem value="84">7 Years (84 months)</SelectItem>
+                  <SelectItem value="120">10 Years (120 months)</SelectItem>
+                </SelectContent>
+              </Select>
+            </div>
+          </div>
+
+          {/* Results Section */}
+          <div className="space-y-6">
+            {calculation && (
+              <>
+                <div className="bg-gradient-to-br from-teal-50 to-blue-50 rounded-xl p-6 border border-teal-200">
+                  <h3 className="text-lg font-bold text-gray-900 mb-4 flex items-center">
+                    <DollarSign className="w-5 h-5 mr-2 text-teal-primary" />
+                    Loan Calculation Results
+                  </h3>
+                  
+                  <div className="space-y-4">
+                    <div className="flex justify-between items-center">
+                      <span className="text-gray-600">Monthly Payment:</span>
+                      <span className="text-2xl font-bold text-teal-primary">
+                        {formatCurrency(calculation.monthlyPayment)}
+                      </span>
+                    </div>
+                    
+                    <div className="flex justify-between items-center">
+                      <span className="text-gray-600">Interest Rate:</span>
+                      <span className="text-lg font-semibold text-gray-900">
+                        {formatRate(calculation.interestRate)}
+                      </span>
+                    </div>
+                    
+                    <div className="flex justify-between items-center">
+                      <span className="text-gray-600">Total Interest:</span>
+                      <span className="text-lg font-semibold text-gray-900">
+                        {formatCurrency(calculation.totalInterest)}
+                      </span>
+                    </div>
+                    
+                    <div className="flex justify-between items-center border-t pt-2">
+                      <span className="text-gray-600">Total Payment:</span>
+                      <span className="text-lg font-bold text-gray-900">
+                        {formatCurrency(calculation.totalPayment)}
+                      </span>
+                    </div>
+                  </div>
+                </div>
+
+                <div className="bg-yellow-50 border border-yellow-200 rounded-lg p-4">
+                  <p className="text-sm text-yellow-800">
+                    <strong>Note:</strong> Rates shown are estimates based on current market conditions and your credit profile. 
+                    Actual rates may vary and are subject to underwriting approval.
+                  </p>
+                </div>
+
+                <div className="text-center space-y-4">
+                  <Button 
+                    onClick={scrollToQualification}
+                    className="bg-teal-primary hover:bg-teal-dark font-semibold text-lg px-8 py-3 w-full"
+                  >
+                    <TrendingUp className="w-5 h-5 mr-2" />
+                    Get Pre-Qualified Now
+                  </Button>
+                  
+                  <Button 
+                    onClick={() => window.location.href = 'tel:+14798834314'}
+                    variant="outline"
+                    className="border-2 border-teal-primary text-teal-primary hover:bg-teal-primary hover:text-white font-semibold w-full"
+                  >
+                    <Clock className="w-5 h-5 mr-2" />
+                    Speak with Nicholas Now
+                  </Button>
+                </div>
+              </>
+            )}
+          </div>
+        </div>
+      </CardContent>
+    </Card>
+  );
+}

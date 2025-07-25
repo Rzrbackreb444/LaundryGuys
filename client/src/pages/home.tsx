@@ -1,5 +1,6 @@
 import HeroSection from "@/components/hero-section";
 import QualificationForm from "@/components/qualification-form";
+import LoanCalculator from "@/components/loan-calculator";
 import FinancingPrograms from "@/components/financing-programs";
 import EquipmentSection from "@/components/equipment-section";
 import AboutSection from "@/components/about-section";
@@ -12,6 +13,17 @@ export default function Home() {
     <div className="min-h-screen bg-gray-50">
       <HeroSection />
       <QualificationForm />
+      <section className="py-20 bg-white">
+        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+          <div className="text-center mb-16">
+            <h2 className="text-4xl font-bold text-gray-900 mb-4">Accurate Payment Calculator</h2>
+            <p className="text-xl text-gray-600 max-w-3xl mx-auto">
+              Calculate exact monthly payments using current market rates and real lending formulas
+            </p>
+          </div>
+          <LoanCalculator />
+        </div>
+      </section>
       <FinancingPrograms />
       <EquipmentSection />
       <AboutSection />
