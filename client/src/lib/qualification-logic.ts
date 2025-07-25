@@ -1,13 +1,19 @@
-// Multi-tier qualification system with automated partner routing
+// Comprehensive financing platform: startup to $3M commercial deals
 export interface QualificationInput {
   annualRevenue: number;
   timeInBusiness: number; // in months
   creditScore: number;
   businessType: string;
   loanAmount?: number;
+  loanPurpose: 'startup' | 'equipment' | 'acquisition' | 'commercial_real_estate' | 'working_capital' | 'expansion';
   hasAssets?: boolean;
   hasDailyCreditCardSales?: boolean;
   hasB2BInvoices?: boolean;
+  personalIncome?: number; // For startup funding
+  downPaymentAvailable?: number; // For real estate/acquisitions
+  propertyValue?: number; // For commercial real estate
+  existingDebt?: number;
+  liquidAssets?: number;
 }
 
 export interface QualificationProgram {
@@ -18,9 +24,12 @@ export interface QualificationProgram {
   requirements: string[];
   applicationUrl?: string;
   tier: number;
-  partnerType: 'bank' | 'alternative' | 'mca' | 'factoring' | 'abl';
+  partnerType: 'bank' | 'alternative' | 'mca' | 'factoring' | 'abl' | 'personal_credit' | 'hard_money' | 'sba' | 'commercial_re';
   commissionRate?: string;
   routingPriority: number;
+  loanPurpose: string[];
+  fundingSpeed: string;
+  maxAmount: number;
 }
 
 export interface QualificationResults {
@@ -42,76 +51,209 @@ export interface QualificationResults {
 export function qualifyLead(input: QualificationInput): QualificationResults {
   const programs: QualificationProgram[] = [];
   
-  // TIER 1: Primary Bank Partners (Best Terms)
+  // PERSONAL CREDIT PROGRAMS (STARTUP FUNDING) - Highest Volume from Facebook Group
   
-
-
-  // LendingClub API Integration (Developer Program)
-  if (input.annualRevenue >= 75000 && input.timeInBusiness >= 12 && input.creditScore >= 600) {
+  // Preferred Funding Group - Personal Credit Startup Specialists
+  if (input.creditScore >= 600 && (input.personalIncome || 0) >= 50000 && input.loanPurpose === 'startup') {
     programs.push({
-      name: 'LendingClub Developer Network',
-      amount: '$25,000 - $500,000',
-      approval: 'API Integration, Real-time Decisions',
+      name: 'Preferred Funding Group - Personal Credit Startup',
+      amount: '$50,000 - $250,000',
+      approval: 'Personal Credit, No Business History Required',
       status: 'QUALIFIED',
       tier: 1,
-      partnerType: 'bank',
-      routingPriority: 2,
-      commissionRate: 'Performance-based',
+      partnerType: 'personal_credit',
+      routingPriority: 1,
+      commissionRate: '2-4%',
+      fundingSpeed: '3-7 days',
+      maxAmount: 250000,
+      loanPurpose: ['startup', 'equipment'],
       requirements: [
-        '$75,000+ annual revenue',
-        '12+ months in business',
-        '600+ credit score',
-        'Automated underwriting through API'
+        '600+ personal credit score',
+        '$50,000+ personal income',
+        'No business history required',
+        'Equipment purchase plans'
       ],
-      applicationUrl: `https://www.lendingclub.com/apply?ref=tlfg_api`
+      applicationUrl: `https://preferredfunding.com/apply?broker=tlfg`
     });
   }
 
-  // Lendflow Embedded Credit (75+ Lender Network)
-  if (input.annualRevenue >= 60000 && input.timeInBusiness >= 6 && input.creditScore >= 580) {
+  // ROK Financial - Alternative Personal Credit
+  if (input.creditScore >= 550 && (input.personalIncome || 0) >= 40000 && input.loanPurpose === 'startup') {
     programs.push({
-      name: 'Lendflow Multi-Lender Network',
-      amount: '$10,000 - $2,000,000',
-      approval: '75+ Lenders, 42% Faster Funding',
+      name: 'ROK Financial - Alternative Personal Credit',
+      amount: '$25,000 - $150,000',
+      approval: 'Lower Credit Requirements, 72% Approval Rate',
+      status: 'QUALIFIED',
+      tier: 1,
+      partnerType: 'personal_credit',
+      routingPriority: 2,
+      commissionRate: '1.5-3%',
+      fundingSpeed: '5-10 days',
+      maxAmount: 150000,
+      loanPurpose: ['startup', 'equipment', 'working_capital'],
+      requirements: [
+        '550+ personal credit score',
+        '$40,000+ personal income',
+        'Debt-to-income under 40%',
+        'Equipment financing focus'
+      ],
+      applicationUrl: `https://rokfinancial.com/apply?ref=tlfg`
+    });
+  }
+
+  // COMMERCIAL REAL ESTATE ($1M - $3M) - Highest Commission Deals
+  
+  // Eastern Funding Commercial Real Estate Division
+  if (input.loanPurpose === 'commercial_real_estate' && (input.propertyValue || 0) >= 500000 && input.creditScore >= 650) {
+    programs.push({
+      name: 'Eastern Funding - Commercial Real Estate',
+      amount: '$500,000 - $3,000,000',
+      approval: 'Commercial Laundromat Properties & Acquisitions',
+      status: 'QUALIFIED',
+      tier: 1,
+      partnerType: 'commercial_re',
+      routingPriority: 3,
+      commissionRate: '1-2% ($10K-$60K per deal)',
+      fundingSpeed: '30-45 days',
+      maxAmount: 3000000,
+      loanPurpose: ['commercial_real_estate', 'acquisition'],
+      requirements: [
+        '$500,000+ property value',
+        '650+ credit score',
+        '25% down payment available',
+        'Commercial laundromat experience preferred'
+      ],
+      applicationUrl: `https://easternfunding.com/commercial-re?broker=tlfg`
+    });
+  }
+
+  // Hard Money Lenders - Fast Commercial Real Estate
+  if (input.loanPurpose === 'commercial_real_estate' && (input.downPaymentAvailable || 0) >= 100000 && input.creditScore >= 600) {
+    programs.push({
+      name: 'Commercial Hard Money Network',
+      amount: '$250,000 - $5,000,000',
+      approval: 'Asset-Based, Fast Closing (7-14 days)',
+      status: 'QUALIFIED',
+      tier: 2,
+      partnerType: 'hard_money',
+      routingPriority: 4,
+      commissionRate: '2-3% ($5K-$150K per deal)',
+      fundingSpeed: '7-14 days',
+      maxAmount: 5000000,
+      loanPurpose: ['commercial_real_estate', 'acquisition'],
+      requirements: [
+        '$100,000+ down payment',
+        '600+ credit score',
+        '70% LTV maximum',
+        'Exit strategy required'
+      ],
+      applicationUrl: `https://tlfg.com/hard-money-application`
+    });
+  }
+
+  // BUSINESS ACQUISITIONS ($100K - $2M)
+  
+  // LendingClub Business Acquisition Program
+  if (input.loanPurpose === 'acquisition' && input.annualRevenue >= 100000 && input.creditScore >= 680) {
+    programs.push({
+      name: 'LendingClub - Business Acquisition',
+      amount: '$100,000 - $2,000,000',
+      approval: 'Existing Business Acquisition Financing',
       status: 'QUALIFIED',
       tier: 1,
       partnerType: 'bank',
-      routingPriority: 3,
+      routingPriority: 5,
+      commissionRate: '1.5-2.5%',
+      fundingSpeed: '15-30 days',
+      maxAmount: 2000000,
+      loanPurpose: ['acquisition'],
+      requirements: [
+        '$100,000+ annual revenue',
+        '680+ credit score',
+        'Target business financials',
+        'Industry experience preferred'
+      ],
+      applicationUrl: `https://lendingclub.com/business-acquisition?ref=tlfg`
+    });
+  }
+
+  // EQUIPMENT FINANCING ($25K - $500K)
+  
+  // Eastern Funding Equipment Division (Core Specialization)
+  if (input.loanPurpose === 'equipment' && input.creditScore >= 500) {
+    programs.push({
+      name: 'Eastern Funding - Equipment Financing',
+      amount: '$25,000 - $500,000',
+      approval: '27 Years Commercial Laundry Expertise',
+      status: 'QUALIFIED',
+      tier: 1,
+      partnerType: 'bank',
+      routingPriority: 6,
+      commissionRate: '1.5-3%',
+      fundingSpeed: '24-48 hours',
+      maxAmount: 500000,
+      loanPurpose: ['equipment'],
+      requirements: [
+        '500+ credit score',
+        'Equipment specifications',
+        'Vendor quotes required',
+        'Commercial laundry focus'
+      ],
+      applicationUrl: `https://easternfunding.com/xpress-app?ref=tlfg`
+    });
+  }
+
+  // WORKING CAPITAL & EXPANSION
+  
+  // Lendflow Multi-Lender Network
+  if (input.annualRevenue >= 60000 && input.timeInBusiness >= 6 && input.creditScore >= 580) {
+    programs.push({
+      name: 'Lendflow - Multi-Lender Network',
+      amount: '$10,000 - $2,000,000',
+      approval: '75+ Lenders, Multiple Products',
+      status: 'QUALIFIED',
+      tier: 1,
+      partnerType: 'bank',
+      routingPriority: 7,
       commissionRate: 'Revenue share',
+      fundingSpeed: '5-15 days',
+      maxAmount: 2000000,
+      loanPurpose: ['working_capital', 'expansion', 'equipment'],
       requirements: [
         '$60,000+ annual revenue',
         '6+ months in business',
         '580+ credit score',
-        'Embedded credit infrastructure'
+        'Multiple product options'
       ],
       applicationUrl: `https://lendflow.com/apply?partner=tlfg`
     });
   }
 
-  // TIER 2: Alternative Lending (Secondary Options)
-  
-  // Fora Financial - MCA Specialist
-  if (input.annualRevenue >= 120000 && input.timeInBusiness >= 6 && input.creditScore >= 500 && input.hasDailyCreditCardSales) {
+  // Fora Financial - MCA for High-Volume Locations
+  if (input.annualRevenue >= 120000 && input.hasDailyCreditCardSales && input.creditScore >= 500) {
     programs.push({
       name: 'Fora Financial - Merchant Cash Advance',
       amount: '$10,000 - $1,500,000',
-      approval: 'Daily Credit Card Sales Required',
+      approval: 'Daily Revenue-Based Funding',
       status: 'QUALIFIED',
       tier: 2,
       partnerType: 'mca',
-      routingPriority: 4,
+      routingPriority: 8,
       commissionRate: 'Revenue share',
+      fundingSpeed: '1-3 days',
+      maxAmount: 1500000,
+      loanPurpose: ['working_capital', 'expansion'],
       requirements: [
         '$10,000+ monthly revenue',
-        '6+ months in business',
+        'Daily credit card processing',
         '500+ credit score',
-        'Daily credit card processing required'
+        'High-volume locations'
       ],
       applicationUrl: `https://forafinancial.com/apply?broker=tlfg`
     });
   }
 
-  // Business Factors - Asset-Based Lending
+  // Business Factors - Asset-Based Lending for Large Deals
   if (input.annualRevenue >= 500000 && input.timeInBusiness >= 12 && input.hasAssets) {
     programs.push({
       name: 'Business Factors - Asset-Based Lending',
@@ -120,8 +262,11 @@ export function qualifyLead(input: QualificationInput): QualificationResults {
       status: 'QUALIFIED',
       tier: 2,
       partnerType: 'abl',
-      routingPriority: 5,
+      routingPriority: 9,
       commissionRate: '0.5-1% of facility',
+      fundingSpeed: '15-30 days',
+      maxAmount: 20000000,
+      loanPurpose: ['working_capital', 'expansion', 'acquisition'],
       requirements: [
         '$500,000+ annual revenue',
         '12+ months in business',
@@ -132,9 +277,7 @@ export function qualifyLead(input: QualificationInput): QualificationResults {
     });
   }
 
-  // TIER 3: Invoice-Based Financing
-  
-  // Advance Credit Funding - Factoring (25% Commission)
+  // Advance Credit Funding - Invoice Factoring (25% Commission)
   if (input.annualRevenue >= 100000 && input.timeInBusiness >= 6 && input.hasB2BInvoices) {
     programs.push({
       name: 'Advance Credit Funding - Invoice Factoring',
@@ -143,8 +286,11 @@ export function qualifyLead(input: QualificationInput): QualificationResults {
       status: 'QUALIFIED',
       tier: 3,
       partnerType: 'factoring',
-      routingPriority: 6,
+      routingPriority: 10,
       commissionRate: '25% of factor fee (ongoing)',
+      fundingSpeed: '24-48 hours',
+      maxAmount: 10000000,
+      loanPurpose: ['working_capital'],
       requirements: [
         'B2B commercial invoices',
         '6+ months in business',
@@ -155,27 +301,6 @@ export function qualifyLead(input: QualificationInput): QualificationResults {
     });
   }
 
-  // Eastern Funding Direct Lender (Legacy Partner - To be phased out)
-  if (input.annualRevenue >= 75000 && input.timeInBusiness >= 6 && input.creditScore >= 500) {
-    programs.push({
-      name: 'Eastern Funding - Commercial Laundry Specialist',
-      amount: '$25,000 - $500,000',
-      approval: '27 Years Industry Experience - Direct Lender',
-      status: 'QUALIFIED',
-      tier: 1,
-      partnerType: 'bank',
-      routingPriority: 7,
-      commissionRate: '1-3%',
-      requirements: [
-        '$75,000+ annual revenue',
-        '6+ months in business',
-        '500+ credit score',
-        '24-hour XPRESS-APP approvals'
-      ],
-      applicationUrl: `https://www.easternfunding.com/xpress-app/?referral=tlfg`
-    });
-  }
-
   // If no programs qualify, suggest consultation
   if (programs.length === 0) {
     programs.push({
@@ -183,6 +308,12 @@ export function qualifyLead(input: QualificationInput): QualificationResults {
       amount: 'Tailored to your needs',
       approval: 'Contact for personalized review',
       status: 'CONSULTATION_NEEDED',
+      tier: 0,
+      partnerType: 'bank',
+      routingPriority: 99,
+      fundingSpeed: 'Varies',
+      maxAmount: 5000000,
+      loanPurpose: ['startup', 'equipment', 'acquisition', 'commercial_real_estate', 'working_capital', 'expansion'],
       requirements: [
         'Professional consultation with Nicholas Kremers',
         'Custom financing solutions available',
