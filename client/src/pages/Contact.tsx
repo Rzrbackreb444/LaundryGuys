@@ -7,7 +7,7 @@ import { Badge } from "@/components/ui/badge";
 import { Mail, Phone, MapPin, Clock } from "lucide-react";
 import { useForm } from "react-hook-form";
 import { zodResolver } from "@hookform/resolvers/zod";
-import { insertContactRequestSchema, type InsertContactRequest } from "@shared/schema";
+import { insertConsultationRequest, type InsertConsultationRequest } from "@shared/schema";
 import { useMutation } from "@tanstack/react-query";
 import { apiRequest } from "@/lib/queryClient";
 import { useToast } from "@/hooks/use-toast";
@@ -16,18 +16,19 @@ import nickPhotoPath from "@assets/Nick_1753417952693.jpg";
 export default function Contact() {
   const { toast } = useToast();
 
-  const form = useForm<InsertContactRequest>({
-    resolver: zodResolver(insertContactRequestSchema),
+  const form = useForm<InsertConsultationRequest>({
+    resolver: zodResolver(insertConsultationRequest),
     defaultValues: {
-      name: "",
-      email: "",
-      subject: "",
-      message: "",
+      userId: "guest",
+      consultationType: "general",
+      urgency: "medium",
+      description: "",
+      specificQuestions: "",
     },
   });
 
   const contactMutation = useMutation({
-    mutationFn: async (data: InsertContactRequest) => {
+    mutationFn: async (data: InsertConsultationRequest) => {
       return apiRequest("POST", "/api/contact", data);
     },
     onSuccess: () => {

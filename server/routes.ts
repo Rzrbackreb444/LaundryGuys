@@ -1,14 +1,14 @@
 import type { Express } from "express";
 import { createServer, type Server } from "http";
 import { storage } from "./storage";
-import { insertContactRequestSchema, insertLocationAnalysisSchema } from "@shared/schema";
+import { insertConsultationRequest, insertLocationAnalysis } from "@shared/schema";
 import { nanoid } from "nanoid";
 
 export async function registerRoutes(app: Express): Promise<Server> {
   // Location analysis endpoint
   app.post("/api/location-analysis", async (req, res) => {
     try {
-      const validatedData = insertLocationAnalysisSchema.parse(req.body);
+      const validatedData = insertLocationAnalysis.parse(req.body);
       
       // Simulate professional analysis - in production, integrate with Census API
       const analysisResult = {
@@ -50,7 +50,7 @@ export async function registerRoutes(app: Express): Promise<Server> {
   // Contact form endpoint
   app.post("/api/contact", async (req, res) => {
     try {
-      const validatedData = insertContactRequestSchema.parse(req.body);
+      const validatedData = insertConsultationRequest.parse(req.body);
       
       const contactRequest = {
         id: nanoid(),
@@ -58,9 +58,9 @@ export async function registerRoutes(app: Express): Promise<Server> {
         createdAt: new Date()
       };
 
-      const contact = await storage.createContactRequest(contactRequest);
+      const contact = await storage.createConsultationRequest(contactRequest);
       
-      console.log(`📧 Contact Request: ${validatedData.name} - ${validatedData.subject}`);
+      console.log(`📧 Consultation Request: ${validatedData.userId} - ${validatedData.consultationType}`);
       
       res.json({ success: true, id: contact.id });
     } catch (error) {
@@ -75,7 +75,7 @@ export async function registerRoutes(app: Express): Promise<Server> {
   // Get all contact requests (for admin)
   app.get("/api/contact-requests", async (req, res) => {
     try {
-      const requests = await storage.getContactRequests();
+      const requests = await storage.getUserConsultationRequests("admin");
       res.json(requests);
     } catch (error) {
       console.error("Error fetching contact requests:", error);

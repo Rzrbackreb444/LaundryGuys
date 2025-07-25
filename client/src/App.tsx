@@ -15,6 +15,7 @@ import SubdomainHub from "@/pages/SubdomainHub";
 import SubdomainServices from "@/pages/SubdomainServices";
 import LaundryEverything from "@/pages/LaundryEverything";
 import Dashboard from "@/pages/Dashboard";
+import PlatformHub from "@/pages/PlatformHub";
 import EquipmentCalculator from "@/pages/EquipmentCalculator";
 import AILocationAnalysis from "@/pages/AILocationAnalysis";
 import ServiceTechAI from "@/pages/ServiceTechAI";
@@ -26,6 +27,7 @@ function Router() {
     <Switch>
       <Route path="/" component={LaundryGuysHomePremium} />
       <Route path="/dashboard" component={Dashboard} />
+      <Route path="/platform-hub" component={PlatformHub} />
       <Route path="/equipment-calculator" component={EquipmentCalculator} />
       <Route path="/location-analysis" component={PremiumLocationAnalysis} />
       <Route path="/professional-documents" component={ProfessionalDocuments} />

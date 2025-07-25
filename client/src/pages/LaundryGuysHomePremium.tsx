@@ -151,17 +151,17 @@ export default function LaundryGuysHomePremium() {
 
               {/* CTA Buttons */}
               <div className="flex flex-col sm:flex-row gap-4">
-                <Link href="/dashboard">
-                  <Button size="lg" className="bg-teal-600 hover:bg-teal-700 text-white font-semibold text-lg px-8 py-4 shadow-lg shadow-teal-500/25">
-                    <BarChart3 className="mr-2 h-5 w-5" />
-                    Business Dashboard
+                <Link href="/platform-hub">
+                  <Button size="lg" className="bg-gradient-to-r from-teal-600 to-blue-600 hover:from-teal-700 hover:to-blue-700 text-white font-semibold text-lg px-8 py-4 shadow-lg shadow-teal-500/25">
+                    <LayoutDashboard className="mr-2 h-5 w-5" />
+                    Complete Platform
                     <ArrowRight className="ml-2 h-5 w-5" />
                   </Button>
                 </Link>
-                <Link href="/location-analysis">
+                <Link href="/dashboard">
                   <Button size="lg" className="bg-blue-600 hover:bg-blue-700 text-white font-semibold text-lg px-8 py-4 shadow-lg shadow-blue-500/25">
-                    <Target className="mr-2 h-5 w-5" />
-                    Location Analysis
+                    <BarChart3 className="mr-2 h-5 w-5" />
+                    Business Dashboard
                   </Button>
                 </Link>
               </div>
