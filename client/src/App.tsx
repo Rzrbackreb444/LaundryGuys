@@ -6,11 +6,14 @@ import { TooltipProvider } from "@/components/ui/tooltip";
 import NotFound from "@/pages/not-found";
 import Home from "@/pages/home";
 import Admin from "@/pages/admin";
+import LaundryGuysHome from "@/pages/LaundryGuysHome";
+import LaundryGuysNavigation from "@/components/LaundryGuysNavigation";
 
 function Router() {
   return (
     <Switch>
       <Route path="/" component={Home} />
+      <Route path="/laundryguys" component={LaundryGuysHome} />
       <Route path="/admin" component={Admin} />
       <Route component={NotFound} />
     </Switch>
@@ -22,6 +25,7 @@ function App() {
     <QueryClientProvider client={queryClient}>
       <TooltipProvider>
         <Toaster />
+        <LaundryGuysNavigation />
         <Router />
       </TooltipProvider>
     </QueryClientProvider>
