@@ -63,10 +63,10 @@ export default function LaundryEverything() {
       icon: MapPin,
       color: "bg-purple-500",
       items: [
-        { name: "Site Selection", url: "https://location.laundryguys.net/sites", price: "Data-driven", description: "PEP methodology analysis" },
-        { name: "Lease Negotiation", url: "https://laundryguys.net/consulting/lease", price: "Expert guidance", description: "Commercial real estate expertise" },
-        { name: "Property Development", url: "https://laundryguys.net/consulting/development", price: "Full service", description: "Ground-up construction management" },
-        { name: "Existing Business Sales", url: "https://marketplace.laundryguys.net/businesses", price: "Commission", description: "Turn-key laundromat acquisitions" }
+        { name: "BizBuySell Laundromats", url: "https://bizbuysell.com/laundromat-businesses-for-sale", price: "Marketplace", description: "Existing laundromat listings" },
+        { name: "LoopNet Commercial", url: "https://loopnet.com", price: "Commercial RE", description: "Commercial property search" },
+        { name: "CCIM Institute", url: "https://ccim.com", price: "Professional network", description: "Commercial real estate experts" },
+        { name: "LaundryMat For Sale", url: "https://laundrymatforsale.com", price: "Specialized", description: "Laundromat-specific listings" }
       ]
     },
     {
@@ -74,10 +74,10 @@ export default function LaundryEverything() {
       icon: BarChart3,
       color: "bg-orange-500",
       items: [
-        { name: "Analytics Dashboard", url: "https://analytics.laundryguys.net", price: "Performance", description: "Multi-location tracking" },
-        { name: "Staff Training", url: "https://laundryguys.net/training", price: "Professional", description: "Employee development programs" },
-        { name: "Marketing Materials", url: "https://laundryguys.net/marketing", price: "Ready-made", description: "Grand opening campaigns" },
-        { name: "POS Systems", url: "https://marketplace.laundryguys.net/pos", price: "Integrated", description: "Payment processing solutions" }
+        { name: "FasCard Systems", url: "https://fascard.com", price: "Industry standard", description: "Laundry payment processing" },
+        { name: "Cents Pay", url: "https://centspay.com", price: "Mobile payments", description: "App-based customer payments" },
+        { name: "LaundryPay", url: "https://laundrypay.com", price: "Contactless", description: "Card and mobile solutions" },
+        { name: "Speed Queen Connect", url: "https://speedqueen.com/connect", price: "Equipment integrated", description: "Machine monitoring system" }
       ]
     },
     {
@@ -85,10 +85,10 @@ export default function LaundryEverything() {
       icon: FileText,
       color: "bg-gray-500",
       items: [
-        { name: "Industry Associations", url: "/resources/associations", price: "Connections", description: "CLA, MLA networking" },
-        { name: "Trade Publications", url: "/resources/publications", price: "Industry news", description: "Latest trends and insights" },
-        { name: "Educational Content", url: "/resources/education", price: "Free access", description: "Webinars and courses" },
-        { name: "Regulatory Compliance", url: "/resources/compliance", price: "Guidelines", description: "Local regulations and permits" }
+        { name: "Coin Laundry Association", url: "https://coinlaundry.org", price: "Membership", description: "Industry's leading trade association" },
+        { name: "Multi-Housing Laundry", url: "https://mhlassociation.org", price: "Networking", description: "Multi-family property focus" },
+        { name: "Laundromat Resource", url: "https://laundromatresource.com", price: "Free content", description: "Industry news and insights" },
+        { name: "Local Permits Guide", url: "https://laundryguys.net/permits", price: "State guides", description: "Regulatory compliance help" }
       ]
     }
   ];
