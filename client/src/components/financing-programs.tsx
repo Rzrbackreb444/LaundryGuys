@@ -141,20 +141,20 @@ export default function FinancingPrograms() {
         <div className="text-center mb-16">
           <h2 className="text-4xl font-bold text-gray-900 mb-4">Professional Financing Solutions</h2>
           <p className="text-xl text-gray-600 max-w-3xl mx-auto">
-            Nicholas Kremers operates as a certified GoKapital broker partner specializing in commercial laundry financing nationwide. Full automation through GoKapital's proven platform with proprietary CRM, dedicated account management, and up to 6% commission structure - covering equipment financing, working capital, real estate, and business acquisitions for all commercial laundry operations
+            Automated commercial laundry financing marketplace connecting businesses directly with multiple lenders through API integrations. Zero human intervention required - applications automatically distributed to qualified lenders with real-time responses and commission tracking. Arkansas-based operations with direct marketplace access covering equipment, real estate, working capital, and acquisition financing
           </p>
           <div className="flex justify-center items-center space-x-3 mt-6 flex-wrap gap-y-2">
             <div className="flex items-center space-x-2 bg-teal-50 px-3 py-2 rounded-full">
               <div className="w-3 h-3 bg-teal-600 rounded-full"></div>
-              <span className="text-sm font-medium text-teal-800">GoKapital Certified Partner</span>
+              <span className="text-sm font-medium text-teal-800">Direct Marketplace Automation</span>
             </div>
             <div className="flex items-center space-x-2 bg-purple-50 px-3 py-2 rounded-full">
               <div className="w-3 h-3 bg-purple-600 rounded-full"></div>
-              <span className="text-sm font-medium text-purple-800">Full Automation + CRM System</span>
+              <span className="text-sm font-medium text-purple-800">API-Driven Lender Connections</span>
             </div>
             <div className="flex items-center space-x-2 bg-blue-50 px-3 py-2 rounded-full">
               <div className="w-3 h-3 bg-blue-600 rounded-full"></div>
-              <span className="text-sm font-medium text-blue-800">Up to 6% Commission Structure</span>
+              <span className="text-sm font-medium text-blue-800">Zero Human Intervention</span>
             </div>
           </div>
         </div>
