@@ -141,20 +141,20 @@ export default function FinancingPrograms() {
         <div className="text-center mb-16">
           <h2 className="text-4xl font-bold text-gray-900 mb-4">Professional Financing Solutions</h2>
           <p className="text-xl text-gray-600 max-w-3xl mx-auto">
-            Nicholas Kremers operates from Arkansas connecting all commercial laundry operations nationwide with direct funding sources - no business formation required. Direct access to 800+ SBA lenders, private equipment financiers, and institutional partners covering laundromats, hotels, car washes, apartments, and industrial facilities through automated referral networks
+            Nicholas Kremers operates as a referral partner connecting commercial laundry operations nationwide with established financing sources. Starting with proven partnerships through SBA Lender Match, Eastern Funding, Laundrylux, and Clean Laundry Funding - earning referral commissions on successful placements with zero upfront investment or business formation requirements
           </p>
           <div className="flex justify-center items-center space-x-3 mt-6 flex-wrap gap-y-2">
             <div className="flex items-center space-x-2 bg-teal-50 px-3 py-2 rounded-full">
               <div className="w-3 h-3 bg-teal-600 rounded-full"></div>
-              <span className="text-sm font-medium text-teal-800">Individual Operator - Zero Setup Required</span>
+              <span className="text-sm font-medium text-teal-800">Referral Partner - Easy Start</span>
             </div>
             <div className="flex items-center space-x-2 bg-purple-50 px-3 py-2 rounded-full">
               <div className="w-3 h-3 bg-purple-600 rounded-full"></div>
-              <span className="text-sm font-medium text-purple-800">Direct Lender Access - 800+ Sources</span>
+              <span className="text-sm font-medium text-purple-800">Proven Partners - Established Networks</span>
             </div>
             <div className="flex items-center space-x-2 bg-blue-50 px-3 py-2 rounded-full">
               <div className="w-3 h-3 bg-blue-600 rounded-full"></div>
-              <span className="text-sm font-medium text-blue-800">All Commercial Laundry - Hotels to Industrial</span>
+              <span className="text-sm font-medium text-blue-800">Commission Only - Zero Risk</span>
             </div>
           </div>
         </div>
