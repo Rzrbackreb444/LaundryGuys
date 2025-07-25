@@ -3,10 +3,11 @@ import { randomUUID } from "crypto";
 
 export interface IStorage {
   // Lead management
-  createLead(lead: InsertLead): Promise<Lead>;
-  getLeadById(id: string): Promise<Lead | undefined>;
-  getLeads(): Promise<Lead[]>;
-  updateLead(id: string, updates: Partial<Lead>): Promise<Lead | undefined>;
+  createLead(lead: any): Promise<any>;
+  getLeadById(id: string): Promise<any | undefined>;
+  getLeads(): Promise<any[]>;
+  updateLead(id: string, updates: Partial<any>): Promise<any | undefined>;
+  getRecentLeads(limit: number): Promise<any[]>;
   
   // Consultation requests
   createConsultationRequest(request: InsertConsultationRequest): Promise<ConsultationRequest>;
@@ -14,7 +15,7 @@ export interface IStorage {
 }
 
 export class MemStorage implements IStorage {
-  private leads: Map<string, Lead>;
+  private leads: Map<string, any>;
   private consultationRequests: Map<string, ConsultationRequest>;
 
   constructor() {
@@ -22,30 +23,31 @@ export class MemStorage implements IStorage {
     this.consultationRequests = new Map();
   }
 
-  async createLead(insertLead: InsertLead): Promise<Lead> {
-    const id = randomUUID();
-    const lead: Lead = {
-      ...insertLead,
-      id,
-      creditScore: insertLead.creditScore ?? null,
-      qualifiedPrograms: [],
-      isQualified: false,
-      consultationRequested: false,
+  async createLead(leadData: any): Promise<any> {
+    const lead = {
+      ...leadData,
       createdAt: new Date(),
     };
-    this.leads.set(id, lead);
+    this.leads.set(lead.id, lead);
     return lead;
   }
 
-  async getLeadById(id: string): Promise<Lead | undefined> {
+  async getLeadById(id: string): Promise<any | undefined> {
     return this.leads.get(id);
   }
 
-  async getLeads(): Promise<Lead[]> {
+  async getLeads(): Promise<any[]> {
     return Array.from(this.leads.values());
   }
 
-  async updateLead(id: string, updates: Partial<Lead>): Promise<Lead | undefined> {
+  async getRecentLeads(limit: number): Promise<any[]> {
+    const allLeads = Array.from(this.leads.values());
+    return allLeads
+      .sort((a, b) => new Date(b.createdAt).getTime() - new Date(a.createdAt).getTime())
+      .slice(0, limit);
+  }
+
+  async updateLead(id: string, updates: Partial<any>): Promise<any | undefined> {
     const existingLead = this.leads.get(id);
     if (!existingLead) return undefined;
     

@@ -3,44 +3,77 @@ import { createServer, type Server } from "http";
 import { storage } from "./storage";
 import { insertLeadSchema, insertConsultationRequestSchema } from "@shared/schema";
 import { qualifyLead } from "../client/src/lib/qualification-logic";
+import { nanoid } from "nanoid";
 
 export async function registerRoutes(app: Express): Promise<Server> {
-  // Create lead and check qualification
+  // Create lead with attribution tracking
   app.post("/api/leads", async (req, res) => {
     try {
-      const validatedData = insertLeadSchema.parse(req.body);
+      // Generate unique tracking ID for attribution
+      const trackingId = nanoid(12);
       
-      // Create the lead
-      const lead = await storage.createLead(validatedData);
+      const leadData = {
+        ...req.body,
+        id: nanoid(),
+        trackingId: trackingId,
+        source: req.body.source || 'website',
+        timestamp: new Date().toISOString(),
+        followUpScheduled: false,
+        partnerNotified: false
+      };
+
+      // Store lead in our system first
+      const lead = await storage.createLead(leadData);
       
-      // Check qualification using GoKapital's exact requirements
-      const qualificationResults = qualifyLead({
-        annualRevenue: lead.annualRevenue,
-        timeInBusiness: lead.timeInBusiness,
-        creditScore: lead.creditScore || 0,
-        businessType: lead.businessType,
-      });
-      
-      // Update lead with qualification results
-      const updatedLead = await storage.updateLead(lead.id, {
-        qualifiedPrograms: qualificationResults.programs.map(p => p.name),
-        isQualified: qualificationResults.programs.length > 0,
-      });
-      
-      // Log qualification for notification
-      const qualStatus = qualificationResults.programs.length > 0 ? 'QUALIFIED' : 'REVIEW NEEDED';
-      console.log(`NEW QUALIFICATION: ${lead.contactName} (${lead.email}) - ${qualStatus} - Programs: ${qualificationResults.programs.map(p => p.name).join(', ')}`);
+      // Log lead capture for immediate notification
+      console.log(`🎯 NEW LEAD CAPTURED: ${leadData.fullName || leadData.contactName} (${leadData.email})`);
+      console.log(`   Tracking ID: ${trackingId}`);
+      console.log(`   Partner: ${leadData.recommendedPartner || 'TBD'}`);
+      console.log(`   Amount: ${leadData.loanAmount || leadData.requestedAmount}`);
+      console.log(`   Phone: ${leadData.phone || leadData.contactPhone}`);
       
       res.json({
-        lead: updatedLead,
-        qualification: qualificationResults,
+        success: true,
+        trackingId: trackingId,
+        message: "Lead captured successfully - we'll follow up within 24 hours"
       });
     } catch (error) {
-      console.error("Error creating lead:", error);
+      console.error("Error capturing lead:", error);
       res.status(400).json({ 
-        message: "Invalid lead data provided",
+        message: "Error capturing lead information",
         error: error instanceof Error ? error.message : "Unknown error"
       });
+    }
+  });
+
+  // Get recent leads for notifications
+  app.get("/api/leads/recent", async (req, res) => {
+    try {
+      const leads = await storage.getRecentLeads(10);
+      res.json(leads);
+    } catch (error) {
+      console.error("Error fetching recent leads:", error);
+      res.status(500).json({ message: "Error fetching leads" });
+    }
+  });
+
+  // Update lead status (for follow-up tracking)
+  app.patch("/api/leads/:id/status", async (req, res) => {
+    try {
+      const { id } = req.params;
+      const { status, notes } = req.body;
+      
+      const updatedLead = await storage.updateLead(id, {
+        status: status,
+        followUpNotes: notes,
+        lastContactDate: new Date().toISOString()
+      });
+      
+      console.log(`📞 LEAD UPDATE: ${id} - Status: ${status}`);
+      res.json(updatedLead);
+    } catch (error) {
+      console.error("Error updating lead status:", error);
+      res.status(400).json({ message: "Error updating lead" });
     }
   });
 

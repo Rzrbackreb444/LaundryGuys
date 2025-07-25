@@ -5,6 +5,8 @@ import { Input } from "@/components/ui/input";
 import { Label } from "@/components/ui/label";
 import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from "@/components/ui/select";
 import { Calculator, DollarSign, TrendingUp, Clock, ExternalLink, Shield } from "lucide-react";
+import LeadCaptureModal from "./lead-capture-modal";
+import { PlatformHoppingWarning, useAttributionTracking } from "./attribution-system";
 
 interface LoanCalculation {
   monthlyPayment: number;
@@ -26,6 +28,8 @@ export default function LoanCalculator() {
   const [creditScore, setCreditScore] = useState<string>("720");
   const [term, setTerm] = useState<string>("60");
   const [calculation, setCalculation] = useState<LoanCalculation | null>(null);
+  const [showLeadCapture, setShowLeadCapture] = useState(false);
+  const { getAttribution } = useAttributionTracking();
 
   // GoKapital's actual rate structures (2025)
   const getLoanRate = (type: string, credit: number): number => {
@@ -292,7 +296,7 @@ export default function LoanCalculator() {
                     </div>
                     
                     <Button 
-                      onClick={() => window.open(calculation.recommendedPartner.applicationUrl, '_blank')}
+                      onClick={() => setShowLeadCapture(true)}
                       className="bg-teal-primary hover:bg-teal-dark font-semibold w-full"
                     >
                       <ExternalLink className="w-5 h-5 mr-2" />
@@ -307,6 +311,8 @@ export default function LoanCalculator() {
                     Our consultation services are provided at no cost - we're compensated by lending partners upon successful funding.
                   </p>
                 </div>
+
+                <PlatformHoppingWarning />
 
                 <div className="text-center space-y-4">
                   <Button 
@@ -331,6 +337,16 @@ export default function LoanCalculator() {
           </div>
         </div>
       </CardContent>
+      
+      {calculation && (
+        <LeadCaptureModal
+          isOpen={showLeadCapture}
+          onClose={() => setShowLeadCapture(false)}
+          partnerName={calculation.recommendedPartner.name}
+          partnerUrl={calculation.recommendedPartner.applicationUrl}
+          partnerReason={calculation.recommendedPartner.reason}
+        />
+      )}
     </Card>
   );
 }
