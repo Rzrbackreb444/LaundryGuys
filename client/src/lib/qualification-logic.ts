@@ -24,37 +24,37 @@ export interface QualificationResults {
 export function qualifyLead(input: QualificationInput): QualificationResults {
   const programs: QualificationProgram[] = [];
   
-  // GoKapital Business Loans (Laundromat Specialists)
-  if (input.annualRevenue >= 360000 && input.timeInBusiness >= 6 && input.creditScore >= 500) {
+  // Credibly Working Capital (Direct Lender)
+  if (input.annualRevenue >= 180000 && input.timeInBusiness >= 6 && input.creditScore >= 500) {
     programs.push({
-      name: 'GoKapital Working Capital Loan',
-      amount: '$30,000 - $50,000,000',
-      approval: '95% Approval Rate, 24-Hour Decisions',
+      name: 'Credibly Working Capital Loan',
+      amount: '$10,000 - $600,000',
+      approval: '4-Hour Approvals, Direct Lender',
       status: 'QUALIFIED',
       requirements: [
-        '$30,000 monthly revenue minimum',
+        '$15,000 monthly revenue minimum',
         '6 months minimum in business',
-        'Any credit score accepted',
-        'Cash business expertise'
+        '500+ credit score required',
+        'Cash business friendly'
       ],
-      applicationUrl: `https://www.gokapital.com/apply?broker=nicholas_kremers&industry=laundromat`
+      applicationUrl: `https://www.credibly.com/apply?broker=nicholas_kremers&industry=laundromat`
     });
   }
 
-  // GoKapital Equipment Financing (Laundromat Focus)
-  if (input.annualRevenue >= 150000 && input.timeInBusiness >= 6 && input.creditScore >= 500) {
+  // Credibly Equipment Financing (Direct Lender)
+  if (input.annualRevenue >= 120000 && input.timeInBusiness >= 6 && input.creditScore >= 550) {
     programs.push({
-      name: 'GoKapital Equipment Financing',
-      amount: '$20,000 - $5,000,000',
-      approval: 'Laundromat Equipment Specialist',
+      name: 'Credibly Equipment Financing',
+      amount: '$10,000 - $10,000,000',
+      approval: 'Direct Lender, 4-Hour Decisions',
       status: 'QUALIFIED',
       requirements: [
-        '$12,500 monthly revenue minimum',
+        '$10,000 monthly revenue minimum',
         '6 months minimum in business',
-        'Any credit score accepted',
-        'Up to 7 years, rates from 7%'
+        '550+ FICO score required',
+        'Equipment as collateral'
       ],
-      applicationUrl: `https://www.gokapital.com/apply?broker=nicholas_kremers&program=equipment`
+      applicationUrl: `https://www.credibly.com/apply?broker=nicholas_kremers&program=equipment`
     });
   }
 

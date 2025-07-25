@@ -141,12 +141,12 @@ export default function FinancingPrograms() {
         <div className="text-center mb-16">
           <h2 className="text-4xl font-bold text-gray-900 mb-4">Professional Financing Solutions</h2>
           <p className="text-xl text-gray-600 max-w-3xl mx-auto">
-            Specialized laundromat financing through GoKapital's cash-business expertise: equipment financing, working capital, SBA loans, lines of credit with 95% approval rates and up to 6% broker commissions
+            Instant broker access through Credibly's direct lending platform: working capital up to $600K, equipment financing $10K-$10M, 4-hour approvals with A+ BBB rating and instant online dashboard
           </p>
           <div className="flex justify-center items-center mt-6">
-            <div className="flex items-center space-x-2 bg-green-50 px-4 py-2 rounded-full">
-              <div className="w-3 h-3 bg-green-600 rounded-full"></div>
-              <span className="text-sm font-medium text-green-800">GoKapital Laundromat Specialist - Up to 6% Commission</span>
+            <div className="flex items-center space-x-2 bg-blue-50 px-4 py-2 rounded-full">
+              <div className="w-3 h-3 bg-blue-600 rounded-full"></div>
+              <span className="text-sm font-medium text-blue-800">Credibly Direct Lender - Instant Broker Portal Access</span>
             </div>
           </div>
         </div>
