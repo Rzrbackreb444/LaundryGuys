@@ -76,21 +76,21 @@ export function qualifyLead(input: QualificationInput): QualificationResults {
     });
   }
 
-  // Startup Business Loans (LendFoundry platform)
+  // Startup Personal Credit Loans (LendFoundry platform)
   if (input.timeInBusiness < 12 && input.creditScore >= 620) {
     programs.push({
-      name: 'Startup Business Loan',
+      name: 'Startup Personal Credit Loan',
       amount: '$20,000 - $750,000',
       approval: '24-48 hours with AI Assessment',
       status: 'QUALIFIED',
       requirements: [
-        'AI-powered personal income assessment',
-        '620+ FICO score minimum',
-        'Real-time creditworthiness tracking',
-        'Flexible qualification criteria',
+        'Personal credit score 620+ (no business credit required)',
+        'Personal income verification ($50K+ annual)',
+        'No collateral required for amounts under $100K',
+        'Real-time personal creditworthiness tracking',
         '1-7 years, monthly payments'
       ],
-      applicationUrl: `https://lendfoundry.com/apply?broker=nicholas_kremers&program=startup&industry=commercial_laundry`
+      applicationUrl: `https://lendfoundry.com/apply?broker=nicholas_kremers&program=personal_credit_startup&industry=commercial_laundry`
     });
   }
 

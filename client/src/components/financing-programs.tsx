@@ -79,19 +79,19 @@ export default function FinancingPrograms() {
     },
     {
       id: "startup",
-      title: "Startup Personal Loans",
-      subtitle: "Perfect for new laundromat ventures",
-      badge: "New Business",
+      title: "Startup Personal Credit Loans",
+      subtitle: "Launch your laundromat using personal credit",
+      badge: "No Business Credit Required",
       icon: TrendingUp,
-      amount: "$20K - $500K",
-      approval: "1-5 Years",
+      amount: "$20K - $750K",
+      approval: "24-48 Hours",
       backgroundImage: laundromatFloorImg,
       requirements: [
-        "$50,000+ annual income (taxes or paystubs)",
-        "680+ Experian FICO score",
-        "Strong credit history required",
-        "Less than 35% utilization",
-        "24 hours approval, 1-2 weeks funding"
+        "$50,000+ annual personal income",
+        "620+ personal FICO score (no business credit needed)",
+        "AI-powered personal income assessment",
+        "No collateral required under $100K",
+        "24-48 hours approval with real-time tracking"
       ]
     }
   ];
