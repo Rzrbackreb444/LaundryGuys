@@ -1,0 +1,159 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+:root {
+  --background: hsl(0, 0%, 100%);
+  --foreground: hsl(20, 14.3%, 4.1%);
+  --muted: hsl(60, 4.8%, 95.9%);
+  --muted-foreground: hsl(25, 5.3%, 44.7%);
+  --popover: hsl(0, 0%, 100%);
+  --popover-foreground: hsl(20, 14.3%, 4.1%);
+  --card: hsl(0, 0%, 100%);
+  --card-foreground: hsl(20, 14.3%, 4.1%);
+  --border: hsl(20, 5.9%, 90%);
+  --input: hsl(20, 5.9%, 90%);
+  --primary: hsl(180, 83%, 38%);
+  --primary-foreground: hsl(180, 100%, 99%);
+  --secondary: hsl(60, 4.8%, 95.9%);
+  --secondary-foreground: hsl(24, 9.8%, 10%);
+  --accent: hsl(60, 4.8%, 95.9%);
+  --accent-foreground: hsl(24, 9.8%, 10%);
+  --destructive: hsl(0, 84.2%, 60.2%);
+  --destructive-foreground: hsl(60, 9.1%, 97.8%);
+  --ring: hsl(20, 14.3%, 4.1%);
+  --radius: 0.5rem;
+  
+  /* Custom Teal/Turquoise colors for The Laundromat Financial Group */
+  --teal-primary: hsl(180, 83%, 38%);
+  --teal-dark: hsl(180, 83%, 30%);
+  --teal-light: hsl(180, 100%, 97%);
+  --teal-pale: hsl(180, 83%, 85%);
+}
+
+.dark {
+  --background: hsl(240, 10%, 3.9%);
+  --foreground: hsl(0, 0%, 98%);
+  --muted: hsl(240, 3.7%, 15.9%);
+  --muted-foreground: hsl(240, 5%, 64.9%);
+  --popover: hsl(240, 10%, 3.9%);
+  --popover-foreground: hsl(0, 0%, 98%);
+  --card: hsl(240, 10%, 3.9%);
+  --card-foreground: hsl(0, 0%, 98%);
+  --border: hsl(240, 3.7%, 15.9%);
+  --input: hsl(240, 3.7%, 15.9%);
+  --primary: hsl(180, 83%, 38%);
+  --primary-foreground: hsl(180, 100%, 99%);
+  --secondary: hsl(240, 3.7%, 15.9%);
+  --secondary-foreground: hsl(0, 0%, 98%);
+  --accent: hsl(240, 3.7%, 15.9%);
+  --accent-foreground: hsl(0, 0%, 98%);
+  --destructive: hsl(0, 62.8%, 30.6%);
+  --destructive-foreground: hsl(0, 0%, 98%);
+  --ring: hsl(240, 4.9%, 83.9%);
+  --teal-primary: hsl(180, 83%, 38%);
+  --teal-dark: hsl(180, 83%, 30%);
+  --teal-light: hsl(180, 100%, 97%);
+  --teal-pale: hsl(180, 83%, 85%);
+}
+
+@layer base {
+  * {
+    @apply border-border;
+  }
+
+  body {
+    @apply font-sans antialiased bg-background text-foreground;
+  }
+}
+
+@layer components {
+  .hero-gradient {
+    background: linear-gradient(135deg, var(--teal-primary) 0%, var(--teal-dark) 100%);
+  }
+  
+  .hero-overlay {
+    background: linear-gradient(rgba(20, 184, 166, 0.85), rgba(13, 148, 136, 0.85));
+  }
+  
+  .qualification-card {
+    background: rgba(255, 255, 255, 0.95);
+    backdrop-filter: blur(10px);
+    border: 1px solid rgba(255, 255, 255, 0.2);
+  }
+  
+  .program-card {
+    transition: all 0.3s ease;
+  }
+  
+  .program-card:hover {
+    transform: translateY(-4px);
+    box-shadow: 0 20px 25px -5px rgba(0, 0, 0, 0.1), 0 10px 10px -5px rgba(0, 0, 0, 0.04);
+  }
+  
+  .btn-primary {
+    @apply bg-primary text-primary-foreground hover:bg-primary/90 px-6 py-3 rounded-lg font-semibold transition-colors;
+  }
+  
+  .btn-secondary {
+    @apply border-2 border-primary text-primary hover:bg-primary hover:text-primary-foreground px-6 py-3 rounded-lg font-semibold transition-colors;
+  }
+  
+  .trust-indicator {
+    @apply text-center p-4 bg-white rounded-lg shadow-sm;
+  }
+  
+  .qualification-result-qualified {
+    @apply bg-green-50 border-l-4 border-green-500 p-4 rounded-lg;
+  }
+  
+  .qualification-result-consultation {
+    @apply bg-yellow-50 border-l-4 border-yellow-500 p-4 rounded-lg;
+  }
+}
+
+@layer utilities {
+  .text-teal-primary {
+    color: var(--teal-primary);
+  }
+  
+  .text-teal-dark {
+    color: var(--teal-dark);
+  }
+  
+  .text-teal-pale {
+    color: var(--teal-pale);
+  }
+  
+  .bg-teal-primary {
+    background-color: var(--teal-primary);
+  }
+  
+  .bg-teal-dark {
+    background-color: var(--teal-dark);
+  }
+  
+  .bg-teal-light {
+    background-color: var(--teal-light);
+  }
+  
+  .bg-teal-pale {
+    background-color: var(--teal-pale);
+  }
+  
+  .border-teal-primary {
+    border-color: var(--teal-primary);
+  }
+  
+  .hover\:bg-teal-dark:hover {
+    background-color: var(--teal-dark);
+  }
+  
+  .hover\:text-teal-primary:hover {
+    color: var(--teal-primary);
+  }
+  
+  .focus\:ring-teal-primary:focus {
+    --tw-ring-color: var(--teal-primary);
+  }
+}

@@ -1,0 +1,84 @@
+import { Button } from "@/components/ui/button";
+import { Star, Users, Handshake, Award, Phone, Mail } from "lucide-react";
+import nickImage from "@assets/Nick_1753417952693.jpg";
+
+export default function AboutSection() {
+  const callPhone = () => {
+    window.location.href = 'tel:+14798834314';
+  };
+
+  const sendEmail = () => {
+    window.location.href = 'mailto:thelaundromatfinancialgroupfb@gmail.com';
+  };
+
+  return (
+    <section id="about" className="py-20 bg-white">
+      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+        <div className="grid lg:grid-cols-2 gap-12 items-center">
+          <div>
+            <img 
+              src={nickImage} 
+              alt="Nicholas Kremers - Commercial Loan Consultant" 
+              className="rounded-2xl shadow-xl w-full max-w-md mx-auto lg:mx-0"
+            />
+          </div>
+          <div>
+            <h2 className="text-4xl font-bold text-gray-900 mb-6">Nicholas Kremers</h2>
+            <h3 className="text-2xl font-semibold text-teal-primary mb-4">Executive Commercial Loan Consultant</h3>
+            <p className="text-lg text-gray-700 mb-6 leading-relaxed">
+              As an established GoKapital broker partner, I specialize in securing commercial financing for laundromat owners, equipment buyers, and related industries. With direct access to 75+ lenders and proven expertise in the commercial laundry sector, I help business owners navigate complex financing requirements to achieve their growth objectives.
+            </p>
+            
+            <div className="space-y-4 mb-8">
+              <div className="flex items-center">
+                <Star className="w-5 h-5 text-yellow-500 mr-3" />
+                <span className="text-gray-700">GoKapital Certified Broker Partner</span>
+              </div>
+              <div className="flex items-center">
+                <Users className="w-5 h-5 text-teal-primary mr-3" />
+                <span className="text-gray-700">Serving 65,000+ Industry Professionals</span>
+              </div>
+              <div className="flex items-center">
+                <Handshake className="w-5 h-5 text-teal-primary mr-3" />
+                <span className="text-gray-700">AAdvantage Laundry Systems Partner</span>
+              </div>
+              <div className="flex items-center">
+                <Award className="w-5 h-5 text-teal-primary mr-3" />
+                <span className="text-gray-700">A+ BBB Rating & Industry Recognition</span>
+              </div>
+            </div>
+
+            <div className="grid grid-cols-2 gap-6 mb-8">
+              <div className="text-center p-4 bg-teal-light rounded-lg">
+                <div className="text-2xl font-bold text-teal-dark">$12B+</div>
+                <div className="text-sm text-gray-600">Network Funding</div>
+              </div>
+              <div className="text-center p-4 bg-teal-light rounded-lg">
+                <div className="text-2xl font-bold text-teal-dark">24 Hours</div>
+                <div className="text-sm text-gray-600">Response Time</div>
+              </div>
+            </div>
+
+            <div className="flex flex-col sm:flex-row gap-4">
+              <Button 
+                onClick={callPhone}
+                className="bg-teal-primary hover:bg-teal-dark font-semibold"
+              >
+                <Phone className="w-4 h-4 mr-2" />
+                (479) 883-4314
+              </Button>
+              <Button 
+                onClick={sendEmail}
+                variant="outline"
+                className="border-2 border-teal-primary text-teal-primary hover:bg-teal-primary hover:text-white font-semibold"
+              >
+                <Mail className="w-4 h-4 mr-2" />
+                Get Quote
+              </Button>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+  );
+}
