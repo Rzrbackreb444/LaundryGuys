@@ -24,27 +24,27 @@ export interface QualificationResults {
 export function qualifyLead(input: QualificationInput): QualificationResults {
   const programs: QualificationProgram[] = [];
   
-  // Lendio Working Capital (NY/NJ Laundromat Operations)
+  // Lendio Business Loans (All Industries & Types)
   if (input.annualRevenue >= 100000 && input.timeInBusiness >= 6 && input.creditScore >= 500) {
     programs.push({
-      name: 'Laundromat Working Capital',
-      amount: '$5,000 - $500,000',
+      name: 'Lendio Business Loan Marketplace',
+      amount: '$5,000 - $5,000,000',
       approval: '75+ Lenders, 24-Hour Decisions',
       status: 'QUALIFIED',
       requirements: [
         '$100,000 annual revenue minimum',
         '6 months minimum in business',
         '500+ credit score required',
-        'Ideal for lease-based laundromat operations'
+        'Single application, multiple lender offers'
       ],
-      applicationUrl: `https://www.lendio.com/apply?broker=nicholas_kremers&industry=laundromat&region=ny_nj`
+      applicationUrl: `https://www.lendio.com/apply?broker=nicholas_kremers&industry=business`
     });
   }
 
-  // Lendio Equipment Financing (NY/NJ Laundromat Focus)
+  // Lendio Equipment Financing (All Industries)
   if (input.annualRevenue >= 75000 && input.timeInBusiness >= 6 && input.creditScore >= 550) {
     programs.push({
-      name: 'Laundromat Equipment Financing',
+      name: 'Lendio Equipment Financing',
       amount: '$10,000 - $5,000,000',
       approval: '1-3 Days via Dashboard',
       status: 'QUALIFIED',
@@ -52,9 +52,43 @@ export function qualifyLead(input: QualificationInput): QualificationResults {
         '$75,000 annual revenue minimum',
         '6 months minimum in business',
         '550+ FICO score required',
-        'Perfect for lease-based operations (no real estate required)'
+        'Equipment serves as collateral'
       ],
-      applicationUrl: `https://www.lendio.com/apply?broker=nicholas_kremers&program=equipment&region=ny_nj`
+      applicationUrl: `https://www.lendio.com/apply?broker=nicholas_kremers&program=equipment`
+    });
+  }
+
+  // Lendio Commercial Real Estate
+  if (input.annualRevenue >= 200000 && input.timeInBusiness >= 12 && input.creditScore >= 650) {
+    programs.push({
+      name: 'Lendio Commercial Real Estate',
+      amount: '$100,000 - $10,000,000',
+      approval: 'CRE Network via Dashboard',
+      status: 'QUALIFIED',
+      requirements: [
+        '$200,000 annual revenue minimum',
+        '12 months minimum in business',
+        '650+ FICO score required',
+        'Property purchase or refinancing'
+      ],
+      applicationUrl: `https://www.lendio.com/apply?broker=nicholas_kremers&program=commercial_real_estate`
+    });
+  }
+
+  // Lendio Personal Loans (Startup Friendly)
+  if (input.timeInBusiness < 12 && input.creditScore >= 580) {
+    programs.push({
+      name: 'Lendio Personal Loan Options',
+      amount: '$1,000 - $100,000',
+      approval: 'Personal Credit Network',
+      status: 'QUALIFIED',
+      requirements: [
+        'Personal credit score 580+',
+        'No business credit required',
+        'Personal income verification',
+        'Perfect for startup funding'
+      ],
+      applicationUrl: `https://www.lendio.com/apply?broker=nicholas_kremers&program=personal_startup`
     });
   }
 
