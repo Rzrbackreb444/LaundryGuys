@@ -16,8 +16,13 @@ export default function LaundryGuysNavigation() {
     { name: "Location Analysis", href: "/location-analysis", icon: <MapPin className="h-4 w-4" /> },
     { name: "Professional Documents", href: "/professional-documents", icon: <FileText className="h-4 w-4" /> },
     { name: "Expert Consulting", href: "/consulting", icon: <Users className="h-4 w-4" /> },
-    { name: "Equipment", href: "/equipment", icon: <Building2 className="h-4 w-4" /> },
     { name: "Contact", href: "/contact", icon: <Phone className="h-4 w-4" /> }
+  ];
+
+  const externalNavigation = [
+    { name: "Get Funding", url: "https://funding.laundryguys.net", icon: "💰" },
+    { name: "Equipment", url: "https://equipment.laundryguys.net", icon: "🏭" },
+    { name: "AI Services", url: "https://ai.laundryguys.net", icon: "🤖" }
   ];
 
   return (
@@ -59,11 +64,20 @@ export default function LaundryGuysNavigation() {
             </NavigationMenuList>
           </NavigationMenu>
 
-          {/* Platform Badge */}
-          <div className="hidden md:flex items-center gap-4">
-            <Badge variant="outline" className="text-teal-600 border-teal-200">
-              Professional Platform
-            </Badge>
+          {/* External Links */}
+          <div className="hidden md:flex items-center gap-2">
+            {externalNavigation.map((item) => (
+              <Button
+                key={item.name}
+                variant="outline"
+                size="sm"
+                className="text-teal-600 border-teal-200 hover:bg-teal-50"
+                onClick={() => window.open(item.url, '_blank')}
+              >
+                <span className="mr-1">{item.icon}</span>
+                {item.name}
+              </Button>
+            ))}
           </div>
 
           {/* Mobile Menu */}
@@ -94,6 +108,24 @@ export default function LaundryGuysNavigation() {
                     </Button>
                   </Link>
                 ))}
+                
+                <div className="border-t pt-4 mt-4">
+                  <div className="text-xs font-semibold text-gray-500 mb-2">ECOSYSTEM</div>
+                  {externalNavigation.map((item) => (
+                    <Button
+                      key={item.name}
+                      variant="ghost"
+                      className="w-full justify-start flex items-center gap-3 text-teal-600"
+                      onClick={() => {
+                        window.open(item.url, '_blank');
+                        setIsOpen(false);
+                      }}
+                    >
+                      <span>{item.icon}</span>
+                      {item.name}
+                    </Button>
+                  ))}
+                </div>
               </div>
             </SheetContent>
           </Sheet>

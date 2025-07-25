@@ -12,6 +12,14 @@ Preferred communication style: Simple, everyday language.
 
 **Strategic Focus**: Create immersive, depth-driven experiences that actually help people succeed in the laundromat business, not basic tools like everyone else. Position as the authoritative industry platform with "Laundry Guys" brand recognition.
 
+**Subdomain Architecture**:
+- **Main Platform**: laundryguys.net - Core location analysis, consulting, documents
+- **Funding Hub**: funding.laundryguys.net - Commercial financing, GoKapital integration, multi-tier lending
+- **Equipment Marketplace**: equipment.laundryguys.net - AAdvantage Laundry Systems, equipment financing
+- **AI Services**: ai.laundryguys.net - Advanced AI consulting, automated analysis tools
+
+**Integrated Ecosystem**: Each subdomain maintains the Laundry Guys brand but focuses on specific business functions while cross-linking for complete business guidance.
+
 ## System Architecture
 
 The application follows a full-stack TypeScript architecture with the following stack:
