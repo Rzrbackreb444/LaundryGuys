@@ -20,6 +20,7 @@ function Router() {
       <Route path="/professional-documents" component={ProfessionalDocuments} />
       <Route path="/consulting" component={ConsultingMarketplace} />
       <Route path="/equipment" component={EquipmentMarketplace} />
+      <Route path="/subdomains" component={SubdomainLanding} />
       <Route path="/contact" component={Contact} />
       <Route component={NotFound} />
     </Switch>
