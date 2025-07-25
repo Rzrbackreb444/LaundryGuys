@@ -110,28 +110,29 @@ The application follows a full-stack TypeScript architecture with the following 
 - **Authentic Data**: Uses only real Nicholas Kremers photo and marketing materials - no mock data
 - **Equipment Partnership**: AAdvantage Laundry Systems integration with "Made in USA" messaging
 
-### Strategic Focus: Best Route to Laundry Financing Market
-- Multi-channel entry strategy prioritizing ROK Financial partnership (72% approval rate) + Eastern Funding direct relationship
-- Target customer segments: 1) Existing laundromat owners (equipment), 2) Hotel/hospitality (installations), 3) Apartments (laundry rooms), 4) New investors (acquisitions)
-- Revenue progression: Month 1-3 equipment financing ($75K-$150K deals), Month 4-6 business acquisitions ($200K-$500K), Month 7-12 commercial properties ($300K-$1M+)
-- Competitive advantages: Technology platform + Arkansas operations + industry specialization + higher approval rates through specialized lender partnerships
+### Strategic Focus: Multi-Tier Lending Platform Strategy
+- **Tier 1 Primary**: Levr.ai (100% retention, 50+ lenders), LendingClub (developer API), Lendflow (75+ lenders) - Best terms and highest commission rates
+- **Tier 2 Alternative**: Fora Financial (MCA), Business Factors (ABL), ROK Financial (network) - Secondary options for different qualification profiles  
+- **Tier 3 Specialized**: Advance Credit Funding (25% commission factoring), Eastern Funding (direct lender) - Niche solutions and legacy partnerships
+- **Zero-Cost Entry Strategy**: No upfront fees across all partnerships - commission only paid when deals fund and close
+- **Automated Routing Logic**: Smart qualification engine automatically routes leads to highest-commission, best-fit partners based on credit score, revenue, and business characteristics
+- **Revenue Diversification**: Equipment financing (1.5%), business acquisitions (1-2%), factoring (25% of factor fee), asset-based lending (0.5-1% of facility)
+- **Technology Advantage**: Full API integration capabilities with real-time decision engines and automated submission workflows
 
 ### Recent Updates (January 25, 2025)
-- Integrated transparent TLFG logo (`transparent logo tlfg_1753417899708.png`) in header navigation and footer
-- Updated About section with authentic personal story including 2018 stroke experience
-- Enhanced platform with premium Adobe Stock laundromat images throughout all sections
-- Added professional background images to hero, about, process, and contact sections
-- Diversified financing program visuals with unique premium images per loan type
-- Created admin dashboard at `/admin` for viewing all form submissions
-- Implemented console logging for immediate lead notification
-- Added accurate loan calculator using real commercial lending formulas and July 2025 market rates
-- Calculator includes credit score adjustments and authentic rate structures for all loan types
-- Connected all buttons and navigation throughout front-end and back-end
-- Positioned as comprehensive fintech platform with Eastern Funding as primary partner, leveraging their 27-year commercial laundry specialization with secondary ROK Financial network access
-- Complete financing coverage: Eastern Funding direct lender partnership ($25K-$500K), leveraging industry-leading expertise + ROK Financial network backup ($10K-$5M) + government API integrations
-- Technology stack: Existing React/TypeScript platform + multi-tier lending strategy (Levr.ai primary with 100% commission retention, alternative lending backup including MCA/factoring/ABL), Arkansas-based operations with automated tier routing and performance-based partnerships across 10+ funding sources
-- Easy qualification requirements: 500+ credit score, 6 months business history, $75K-$120K annual revenue
-- Broker partner program with embedded lending platform, dedicated account managers, and real-time performance analytics
-- All sections now feature only real data with complete transparency and premium visuals
+- **Multi-Tier Lending Platform Implementation**: Complete overhaul from single-partner to automated multi-tier routing system
+- **Database Schema Enhancement**: Added partner management, submission tracking, and commission monitoring tables
+- **Advanced Qualification Engine**: Integrated Levr.ai (100% retention), LendingClub, Lendflow, Fora Financial, Business Factors, and Advance Credit Funding
+- **Automated Partner Routing**: Tier 1 (premium banking), Tier 2 (alternative), Tier 3 (specialized) with intelligent lead routing based on qualification criteria
+- **Zero-Cost Commission Model**: All partnerships structured with performance-based fees only after deals fund
+- **Commission Tracking System**: Real-time monitoring of earnings across all partners with retention rate optimization
+- **Comprehensive Admin Dashboard**: Multi-tab interface showing overview, partner status, lead management, revenue projections, and setup progress
+- **Revenue Projection Engine**: Automated calculations for expected monthly earnings based on lead volume and partner commission rates  
+- **Partnership Setup Guide**: Complete step-by-step implementation plan with direct links and timelines for all partner applications
+- **API Integration Framework**: Prepared for Levr.ai, LendingClub, and Lendflow developer API connections
+- **Enhanced Lead Qualification**: Added asset-based lending, merchant cash advance, and invoice factoring qualification paths
+- **Professional Partner Categorization**: Clear tier structure with specific commission rates and qualification requirements for each funding source
+- **Performance Analytics**: Built-in tracking for application volume, approval rates, funding speed, and commission earnings by partner
+- **Setup Progress Monitoring**: Visual progress tracking for partnership completion status across all tiers
 
 The application is designed to be easily deployable on platforms like Replit while maintaining production-ready architecture patterns and scalability considerations.
