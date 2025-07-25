@@ -31,30 +31,30 @@ export default function AboutSection() {
           </div>
           <div>
             <h2 className="text-4xl font-bold text-gray-900 mb-6">Nicholas Kremers</h2>
-            <h3 className="text-2xl font-semibold text-teal-primary mb-4">Commercial Loan Broker at GoKapital</h3>
+            <h3 className="text-2xl font-semibold text-teal-primary mb-4">Commercial Financing Specialist</h3>
             <p className="text-lg text-gray-700 mb-6 leading-relaxed">
-              I'm a commercial loan broker at GoKapital who's focused exclusively on helping laundromat owners secure the capital they need—whether it's for new equipment, refinancing high-rate debt, or funding multi-location expansions. With over a decade in the commercial laundry space, I understand the seasonal cycles, equipment lifecycles, and cash-flow nuances that make your business unique.
+              I've spent my life around commercial laundry through my father's lifetime in the industry. After surviving a massive hemorrhagic stroke at 36 that left me in a wheelchair for 2.5 years, I witnessed my son's birth from that wheelchair and decided to fight for the quality life he deserves. Today, I can jog again and am building multiple businesses to secure my family's future.
             </p>
             <p className="text-lg text-gray-700 mb-6 leading-relaxed">
-              After surviving a stroke in 2018, I've doubled down on bringing empathy, patience, and relentless problem-solving to every client interaction. My strong lender relationships and transparent process mean you'll always know where your deal stands and what comes next. Let's partner to find the right financing solution that keeps your machines running and your profits growing.
+              My journey from food stamps to building professional platforms has taught me that resilience and the right financial partnerships can transform lives. I specialize in connecting laundromat owners with financing solutions that work—from personal credit startup funding to commercial real estate acquisitions. My goal is simple: help you access the capital that turns your laundromat dreams into profitable reality.
             </p>
             
             <div className="space-y-4 mb-8">
               <div className="flex items-center">
                 <Star className="w-5 h-5 text-yellow-500 mr-3" />
-                <span className="text-gray-700">GoKapital Certified Broker Partner</span>
+                <span className="text-gray-700">6-Year Stroke Survivor & Entrepreneur</span>
               </div>
               <div className="flex items-center">
                 <Users className="w-5 h-5 text-teal-primary mr-3" />
-                <span className="text-gray-700">Serving 65,000+ Industry Professionals</span>
+                <span className="text-gray-700">65,000+ Facebook Community Members</span>
               </div>
               <div className="flex items-center">
                 <Handshake className="w-5 h-5 text-teal-primary mr-3" />
-                <span className="text-gray-700">AAdvantage Laundry Systems Partner</span>
+                <span className="text-gray-700">Lifetime Commercial Laundry Industry Experience</span>
               </div>
               <div className="flex items-center">
                 <Award className="w-5 h-5 text-teal-primary mr-3" />
-                <span className="text-gray-700">A+ BBB Rating & Industry Recognition</span>
+                <span className="text-gray-700">Personal Credit & Commercial Lending Specialist</span>
               </div>
             </div>
 
