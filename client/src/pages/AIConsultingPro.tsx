@@ -77,12 +77,12 @@ export default function AIConsultingPro() {
       credits: 2500,
       duration: "4-6 weeks", 
       deliverables: 15,
-      description: "Complete market domination strategy with ongoing support",
+      description: "Comprehensive business strategy and ongoing expert support",
       features: [
         "Everything in Professional Package",
         "Multi-Location Portfolio Analysis",
-        "Market Domination Strategy (3-5 year plan)",
-        "Competition Elimination Tactics",
+        "Growth Strategy Planning (3-5 years)",
+        "Competition Analysis & Positioning",
         "Advanced Valuation Modeling",
         "Exit Strategy Planning",
         "Vendor & Supplier Negotiations",
@@ -92,7 +92,7 @@ export default function AIConsultingPro() {
         "Larry Larsen Direct Access",
         "Industry Network Introductions"
       ],
-      ideal: "Serious entrepreneurs building laundromat empires"
+      ideal: "Serious entrepreneurs building multiple laundromat locations"
     }
   ];
 
@@ -204,14 +204,14 @@ export default function AIConsultingPro() {
             <div className="flex items-center space-x-6">
               <img src={transparentLogoPath} alt="TLFG Logo" className="h-16 w-auto" />
               <div>
-                <h1 className="text-4xl font-bold text-white mb-2">AI-Powered Laundromat Consulting</h1>
-                <p className="text-xl text-slate-300">Professional-grade analysis backed by 50+ years of expertise</p>
+                <h1 className="text-4xl font-bold text-white mb-2">Professional Laundromat Consulting</h1>
+                <p className="text-xl text-slate-300">Expert guidance and practical tools backed by 50+ years of industry experience</p>
               </div>
             </div>
             <div className="text-right">
-              <Badge className="bg-amber-500 text-slate-900 font-semibold mb-2">
-                <Crown className="h-4 w-4 mr-2" />
-                Industry Leader
+              <Badge className="bg-blue-500 text-white font-semibold mb-2">
+                <Award className="h-4 w-4 mr-2" />
+                Professional Grade
               </Badge>
               <div className="text-sm text-slate-400">Powered by Larry Larsen's Knowledge</div>
             </div>

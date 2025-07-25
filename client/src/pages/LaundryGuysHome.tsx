@@ -158,17 +158,14 @@ export default function LaundryGuysHome() {
               </div>
               <div>
                 <h1 className="text-xl font-bold text-white">LaundryGuys</h1>
-                <p className="text-xs text-amber-400">Complete Industry Solutions</p>
+                <p className="text-xs text-blue-400">Your Laundromat Success Partner</p>
               </div>
             </div>
             <nav className="hidden md:flex space-x-6">
-              <Link href="/equipment" className="text-slate-300 hover:text-amber-400 transition-colors">Equipment</Link>
-              <Link href="/marketplace" className="text-slate-300 hover:text-amber-400 transition-colors">Marketplace</Link>
-              <Link href="/consulting" className="text-slate-300 hover:text-amber-400 transition-colors">Consulting</Link>
-              <Link href="/ai-consulting" className="text-slate-300 hover:text-purple-400 transition-colors">AI Pro Consulting</Link>
-              <Link href="/ai-location" className="text-slate-300 hover:text-amber-400 transition-colors">AI Location</Link>
-              <Link href="/ai-service" className="text-slate-300 hover:text-amber-400 transition-colors">AI Service</Link>
-              <Link href="/credits" className="text-slate-300 hover:text-amber-400 transition-colors">Credits</Link>
+              <Link href="/usa-market" className="text-slate-300 hover:text-blue-400 transition-colors font-semibold">🇺🇸 USA Market</Link>
+              <Link href="/ai-consulting" className="text-slate-300 hover:text-amber-400 transition-colors">Expert Guidance</Link>
+              <Link href="/equipment" className="text-slate-300 hover:text-slate-200 transition-colors">Equipment</Link>
+              <Link href="/marketplace" className="text-slate-300 hover:text-slate-200 transition-colors">Marketplace</Link>
             </nav>
           </div>
         </div>
@@ -177,16 +174,16 @@ export default function LaundryGuysHome() {
       {/* Hero Section */}
       <section className="py-20 px-4">
         <div className="container mx-auto text-center">
-          <Badge variant="secondary" className="mb-6 bg-amber-500/10 text-amber-400 border-amber-500/20">
-            Industry Domination Platform
+          <Badge variant="secondary" className="mb-6 bg-blue-500/10 text-blue-400 border-blue-500/20">
+            🇺🇸 Serving USA First
           </Badge>
           <h1 className="text-5xl md:text-7xl font-bold text-white mb-6">
-            Own the <span className="text-amber-400">Entire</span><br />
-            Laundromat Industry
+            Start Your <span className="text-amber-400">Laundromat</span><br />
+            Business Right
           </h1>
           <p className="text-xl text-slate-300 mb-8 max-w-3xl mx-auto">
-            The world's first comprehensive A-Z laundromat ecosystem. From AI-powered location analysis to 
-            exit strategies - everything you need to dominate the $13+ billion industry.
+            Professional templates, expert guidance, and practical tools. Everything you need to 
+            successfully enter and thrive in the laundromat business.
           </p>
           
           {/* Stats Grid */}
@@ -203,22 +200,21 @@ export default function LaundryGuysHome() {
           </div>
 
           <div className="flex flex-col sm:flex-row gap-4 justify-center">
-            <div className="flex space-x-4">
-              <Link href="/usa-market">
-                <Button size="lg" className="bg-red-600 hover:bg-red-700 text-white font-semibold">
-                  🇺🇸 USA Market
-                </Button>
-              </Link>
-              <Link href="/global-market">
-                <Button size="lg" className="bg-blue-600 hover:bg-blue-700 text-white font-semibold">
-                  🌍 Global Market
-                </Button>
-              </Link>
-            </div>
-            <Link href="/credits">
-              <Button size="lg" className="bg-amber-500 hover:bg-amber-600 text-slate-900 font-semibold">
-                Get Credits <ArrowRight className="ml-2 h-5 w-5" />
+            <Link href="/onboarding">
+              <Button size="lg" className="bg-blue-600 hover:bg-blue-700 text-white font-semibold text-lg px-8 py-4">
+                🇺🇸 Get Started - Free Setup
               </Button>
+            </Link>
+            <Link href="/usa-market">
+              <Button size="lg" variant="outline" className="border-blue-500 text-blue-400 hover:bg-blue-500 hover:text-white font-semibold text-lg px-8 py-4">
+                Browse USA Marketplace
+              </Button>
+            </Link>
+          </div>
+          
+          <div className="mt-6">
+            <Link href="/global-market" className="text-slate-400 hover:text-slate-300 transition-colors">
+              International markets available here →
             </Link>
           </div>
         </div>

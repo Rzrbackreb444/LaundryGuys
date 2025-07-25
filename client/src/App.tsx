@@ -16,6 +16,7 @@ import CreditsSystem from "@/pages/CreditsSystem";
 import USAMarketplace from "@/pages/USAMarketplace";
 import GlobalMarketplace from "@/pages/GlobalMarketplace";
 import AIConsultingPro from "@/pages/AIConsultingPro";
+import LaundryGuysOnboarding from "@/pages/LaundryGuysOnboarding";
 import LaundryGuysNavigation from "@/components/LaundryGuysNavigation";
 
 function Router() {
@@ -32,6 +33,7 @@ function Router() {
       <Route path="/usa-market" component={USAMarketplace} />
       <Route path="/global-market" component={GlobalMarketplace} />
       <Route path="/ai-consulting" component={AIConsultingPro} />
+      <Route path="/onboarding" component={LaundryGuysOnboarding} />
       <Route path="/admin" component={Admin} />
       <Route component={NotFound} />
     </Switch>
