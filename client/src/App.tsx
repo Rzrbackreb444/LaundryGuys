@@ -20,6 +20,7 @@ import CRMDashboard from "@/pages/CRMDashboard";
 import EquipmentCalculator from "@/pages/EquipmentCalculator";
 import AILocationAnalysis from "@/pages/AILocationAnalysis";
 import ServiceTechAI from "@/pages/ServiceTechAI";
+import ExpertLocationAnalysis from "@/pages/ExpertLocationAnalysis";
 import CompleteBusinessJourney from "@/pages/CompleteBusinessJourney";
 import LaundryGuysNavigation from "@/components/LaundryGuysNavigation";
 
@@ -38,6 +39,7 @@ function Router() {
       <Route path="/subdomains" component={SubdomainServices} />
       <Route path="/everything" component={LaundryEverything} />
       <Route path="/ai-location" component={AILocationAnalysis} />
+      <Route path="/expert-location" component={ExpertLocationAnalysis} />
       <Route path="/servicetech-ai" component={ServiceTechAI} />
       <Route path="/complete-journey" component={CompleteBusinessJourney} />
       <Route path="/contact" component={Contact} />
