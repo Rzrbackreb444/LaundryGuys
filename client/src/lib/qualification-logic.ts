@@ -24,37 +24,37 @@ export interface QualificationResults {
 export function qualifyLead(input: QualificationInput): QualificationResults {
   const programs: QualificationProgram[] = [];
   
-  // Lendio Business Loans (All Industries & Types)
-  if (input.annualRevenue >= 100000 && input.timeInBusiness >= 6 && input.creditScore >= 500) {
+  // GoKapital Business Loans (Laundromat Specialists)
+  if (input.annualRevenue >= 360000 && input.timeInBusiness >= 6 && input.creditScore >= 500) {
     programs.push({
-      name: 'Lendio Business Loan Marketplace',
-      amount: '$5,000 - $5,000,000',
-      approval: '75+ Lenders, 24-Hour Decisions',
+      name: 'GoKapital Working Capital Loan',
+      amount: '$30,000 - $50,000,000',
+      approval: '95% Approval Rate, 24-Hour Decisions',
       status: 'QUALIFIED',
       requirements: [
-        '$100,000 annual revenue minimum',
+        '$30,000 monthly revenue minimum',
         '6 months minimum in business',
-        '500+ credit score required',
-        'Single application, multiple lender offers'
+        'Any credit score accepted',
+        'Cash business expertise'
       ],
-      applicationUrl: `https://www.lendio.com/apply?broker=nicholas_kremers&industry=business`
+      applicationUrl: `https://www.gokapital.com/apply?broker=nicholas_kremers&industry=laundromat`
     });
   }
 
-  // Lendio Equipment Financing (All Industries)
-  if (input.annualRevenue >= 75000 && input.timeInBusiness >= 6 && input.creditScore >= 550) {
+  // GoKapital Equipment Financing (Laundromat Focus)
+  if (input.annualRevenue >= 150000 && input.timeInBusiness >= 6 && input.creditScore >= 500) {
     programs.push({
-      name: 'Lendio Equipment Financing',
-      amount: '$10,000 - $5,000,000',
-      approval: '1-3 Days via Dashboard',
+      name: 'GoKapital Equipment Financing',
+      amount: '$20,000 - $5,000,000',
+      approval: 'Laundromat Equipment Specialist',
       status: 'QUALIFIED',
       requirements: [
-        '$75,000 annual revenue minimum',
+        '$12,500 monthly revenue minimum',
         '6 months minimum in business',
-        '550+ FICO score required',
-        'Equipment serves as collateral'
+        'Any credit score accepted',
+        'Up to 7 years, rates from 7%'
       ],
-      applicationUrl: `https://www.lendio.com/apply?broker=nicholas_kremers&program=equipment`
+      applicationUrl: `https://www.gokapital.com/apply?broker=nicholas_kremers&program=equipment`
     });
   }
 

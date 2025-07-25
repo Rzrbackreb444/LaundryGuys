@@ -121,8 +121,8 @@ The application follows a full-stack TypeScript architecture with the following 
 - Added accurate loan calculator using real commercial lending formulas and July 2025 market rates
 - Calculator includes credit score adjustments and authentic rate structures for all loan types
 - Connected all buttons and navigation throughout front-end and back-end
-- Integrated Lendio as primary lending platform - 75+ lender marketplace with comprehensive API integration and partner dashboard
-- Complete loan coverage through single platform: business loans, equipment financing, SBA loans, commercial real estate, personal loans, startup funding (including specialized NY/NJ lease-based laundromat operations)
+- Integrated GoKapital as primary lending platform - specialized laundromat and cash-business financing with broker program
+- Complete laundromat financing coverage: working capital ($30K-$50M), equipment financing (up to 7 years), SBA loans, lines of credit with 95% approval rates
 - Easy qualification requirements: 500+ credit score, 6 months business history, $75K-$120K annual revenue
 - Broker partner program with embedded lending platform, dedicated account managers, and real-time performance analytics
 - All sections now feature only real data with complete transparency and premium visuals
