@@ -279,12 +279,40 @@ export class DatabaseStorage implements IStorage {
     return await db
       .select()
       .from(crmActivities)
-      .orderBy(desc(crmActivities.createdAt))
-      .limit(50);
+      .orderBy(desc(crmActivities.createdAt));
+  }
+
+  async getCrmActivities(): Promise<CrmActivity[]> {
+    return this.getAllCrmActivities();
+  }
+
+  async deleteCrmLead(leadId: string): Promise<void> {
+    await db.delete(crmLeads).where(eq(crmLeads.id, leadId));
   }
 
   async getUserLocationAnalyses(userId: string): Promise<LocationAnalysis[]> {
     return await db.select().from(locationAnalyses).where(eq(locationAnalyses.userId, userId));
+  }
+
+  // User operations for Replit Auth
+  async getUser(id: string): Promise<User | undefined> {
+    const [user] = await db.select().from(users).where(eq(users.id, id));
+    return user;
+  }
+
+  async upsertUser(userData: UpsertUser): Promise<User> {
+    const [user] = await db
+      .insert(users)
+      .values(userData)
+      .onConflictDoUpdate({
+        target: users.id,
+        set: {
+          ...userData,
+          updatedAt: new Date(),
+        },
+      })
+      .returning();
+    return user;
   }
 }
 

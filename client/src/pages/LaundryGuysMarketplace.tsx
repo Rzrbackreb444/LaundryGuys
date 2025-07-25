@@ -369,14 +369,14 @@ export default function LaundryGuysMarketplace() {
                   <div className="flex items-center justify-between">
                     <div className="flex items-center space-x-3">
                       <div>
-                        <div className="text-sm font-semibold text-white">{listing.seller.name}</div>
+                        <div className="text-sm font-semibold text-white">{listing.broker.name}</div>
                         <div className="flex items-center space-x-2 text-xs text-slate-400">
                           <div className="flex items-center">
                             <Star className="h-3 w-3 text-amber-400 fill-current mr-1" />
-                            {listing.seller.rating}
+                            {listing.broker.rating}
                           </div>
                           <span>•</span>
-                          <span>{listing.seller.sales} sales</span>
+                          <span>{listing.broker.sales} sales</span>
                           <Award className="h-3 w-3 text-amber-400 ml-1" />
                         </div>
                       </div>

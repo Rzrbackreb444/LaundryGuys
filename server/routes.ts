@@ -3,6 +3,8 @@ import { createServer, type Server } from "http";
 import { z } from "zod";
 import { storage } from "./storage";
 import { dualAI } from "./dualAI";
+import { setupAuth, isAuthenticated } from './replitAuth';
+import { QualificationEngine, getCensusData } from './realData';
 
 const insertLeadSchema = z.object({
   firstName: z.string().min(1),
@@ -57,6 +59,20 @@ const locationAnalysisSchema = z.object({
 });
 
 export async function registerRoutes(app: Express): Promise<Server> {
+  // Setup authentication
+  await setupAuth(app);
+
+  // Protected user route
+  app.get('/api/auth/user', isAuthenticated, async (req: any, res) => {
+    try {
+      const userId = req.user.claims.sub;
+      const user = await storage.getUser(userId);
+      res.json(user);
+    } catch (error) {
+      console.error("Error fetching user:", error);
+      res.status(500).json({ message: "Failed to fetch user" });
+    }
+  });
   // Lead management endpoints
   app.get("/api/leads", async (req, res) => {
     try {
@@ -86,7 +102,7 @@ export async function registerRoutes(app: Express): Promise<Server> {
   app.get("/api/leads/:id", async (req, res) => {
     try {
       const id = parseInt(req.params.id);
-      const lead = await storage.getCrmLeadById(id);
+      const lead = await storage.getCrmLeadById(id.toString());
       if (!lead) {
         return res.status(404).json({ message: "Lead not found" });
       }
@@ -101,7 +117,7 @@ export async function registerRoutes(app: Express): Promise<Server> {
     try {
       const id = parseInt(req.params.id);
       const validatedData = insertLeadSchema.partial().parse(req.body);
-      const lead = await storage.updateCrmLead(id, validatedData);
+      const lead = await storage.updateCrmLead(id.toString(), validatedData);
       if (!lead) {
         return res.status(404).json({ message: "Lead not found" });
       }
@@ -228,11 +244,45 @@ export async function registerRoutes(app: Express): Promise<Server> {
     }
   });
 
+  // Real qualification engine with multi-tier lending network
+  app.post("/api/qualify-funding", async (req, res) => {
+    try {
+      const { creditScore, monthlyRevenue, timeInBusiness } = req.body;
+      
+      const qualification = await QualificationEngine.runFullQualification(
+        creditScore,
+        monthlyRevenue,
+        timeInBusiness
+      );
+      
+      res.json(qualification);
+    } catch (error) {
+      console.error("Qualification error:", error);
+      res.status(500).json({ message: "Failed to run qualification" });
+    }
+  });
+
   app.post("/api/ai/analyze-location", async (req, res) => {
     try {
       const validatedData = locationAnalysisSchema.parse(req.body);
-      const result = await dualAI.analyzeLocation(validatedData);
-      res.json(result);
+      
+      // Get real census data
+      const censusData = await getCensusData(
+        validatedData.address,
+        validatedData.city, 
+        validatedData.state,
+        validatedData.zipCode
+      );
+      
+      const result = await dualAI.analyzeLocation({
+        ...validatedData,
+        censusData
+      });
+      
+      res.json({
+        ...result,
+        censusData
+      });
     } catch (error) {
       if (error instanceof z.ZodError) {
         res.status(400).json({ message: "Invalid location analysis request", errors: error.errors });

@@ -120,7 +120,7 @@ export default function QualificationForm() {
         <div className="text-center mb-16">
           <h2 className="text-4xl font-bold text-gray-900 mb-4">Qualify for Up to $5,000,000 Today</h2>
           <p className="text-xl text-gray-600 max-w-3xl mx-auto">
-            Get instantly pre-qualified using our professional screening system based on GoKapital's exact requirements
+            Get instantly pre-qualified using our professional multi-tier lending network with industry-leading partners
           </p>
         </div>
 
@@ -405,7 +405,7 @@ export default function QualificationForm() {
                           onClick={() => openApplication(program.applicationUrl)}
                           className="w-full bg-teal-primary hover:bg-teal-dark"
                         >
-                          {program.status === 'QUALIFIED' ? 'Apply Now - GoKapital Direct' : 'Schedule Consultation'}
+                          {program.status === 'QUALIFIED' ? 'Apply Now - Direct Lender' : 'Schedule Consultation'}
                         </Button>
                       </div>
                     ))}
