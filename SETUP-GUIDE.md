@@ -1,32 +1,32 @@
-# Commercial Laundry Financing Setup Guide
-## Complete Setup for Automated Referral Business
+# GoKapital Commercial Laundry Broker Setup Guide
+## Complete Setup for Automated GoKapital Partnership
 
 ### IMMEDIATE ACTION ITEMS (Today):
 
-#### 1. SBA Lender Match Setup
-- **URL**: https://www.sba.gov/lendermatch
-- **Action**: Test the platform with a sample commercial laundry application
-- **No registration required** - direct marketplace access
-- **Result**: 800+ lenders, automatic matching in 48 hours
+#### 1. GoKapital Broker Registration
+- **URL**: https://www.gokapital.com/broker-program/
+- **Action**: Register as Nicholas Kremers - Commercial Laundry Specialist
+- **Requirements**: Zero upfront costs, no licensing needed
+- **Result**: Access to proprietary CRM, dedicated account manager
 
-#### 2. Lendio Marketplace Access  
-- **URL**: https://www.lendio.com
-- **Action**: Submit commercial laundry test application
-- **Network**: 75+ lenders, $16B+ facilitated
-- **No license required** - direct marketplace participation
+#### 2. GoKapital Application Portal
+- **URL**: https://www.gokapital.com/register-now/
+- **Action**: Complete broker partner onboarding
+- **Benefits**: Up to 6% commissions, A+ BBB rating, full automation
+- **Support**: 24-hour response commitment, training materials
 
-#### 3. Biz2Credit Platform
-- **URL**: https://www.biz2credit.com  
-- **Range**: $25K-$6M commercial loans
-- **Action**: Test application process for commercial laundry equipment
-- **Automated underwriting** - no phone calls required
+#### 3. Platform Integration Setup
+- **CRM Access**: Proprietary GoKapital pipeline management system
+- **Marketing Materials**: Rebrandable materials for commercial laundry focus
+- **Commission Tracking**: Real-time dashboard for deal progress
 
 ### REVENUE TRACKING SETUP:
 
-#### Commission Structure to Expect:
-- **SBA Lender Match**: Referral fees vary by lender (typically $500-$2,000 per deal)
-- **Lendio**: Commission sharing on successful placements
-- **Direct lenders**: 1-3% of funded loan amounts
+#### GoKapital Commission Structure:
+- **Standard Commissions**: 2-6% of funded loan amount
+- **Commercial Laundry Focus**: Higher rates for specialized deals
+- **Payment Schedule**: 1st and 15th of each month via direct deposit
+- **Volume Bonuses**: Increased rates for higher deal flow
 
 #### Documentation Needed:
 - **Tax ID**: Use your SSN for individual referral partner status

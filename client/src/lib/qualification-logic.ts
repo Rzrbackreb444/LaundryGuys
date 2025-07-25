@@ -58,37 +58,20 @@ export function qualifyLead(input: QualificationInput): QualificationResults {
     });
   }
 
-  // SBA Lender Match Direct Access
+  // GoKapital Primary Partner Network
   if (input.annualRevenue >= 75000 && input.timeInBusiness >= 6 && input.creditScore >= 500) {
     programs.push({
-      name: 'SBA Lender Match - Direct Marketplace Access',
-      amount: '$25,000 - $5,000,000',
-      approval: '800+ SBA Lenders - Automated Matching in 48 Hours',
+      name: 'GoKapital Commercial Laundry Network',
+      amount: '$30,000 - $50,000,000',
+      approval: 'Automated Broker Platform - A+ BBB Rating',
       status: 'QUALIFIED',
       requirements: [
         '$75,000 annual revenue minimum',
-        '6 months minimum in business', 
+        '6 months minimum in business',
         '500+ credit score required',
-        'Free government marketplace - equipment, real estate, acquisition, working capital'
+        'Full automation: equipment, real estate, working capital, acquisitions - all commercial laundry operations'
       ],
-      applicationUrl: `https://www.sba.gov/lendermatch?referral=tlfg`
-    });
-  }
-
-  // Lendio Marketplace Access
-  if (input.annualRevenue >= 50000 && input.timeInBusiness >= 3 && input.creditScore >= 500) {
-    programs.push({
-      name: 'Lendio Commercial Marketplace',
-      amount: '$25,000 - $6,000,000',
-      approval: '75+ Lender Network - $16B+ Facilitated Since 2011',
-      status: 'QUALIFIED',
-      requirements: [
-        '$50,000 annual revenue minimum',
-        '3 months minimum in business',
-        '500+ credit score required',
-        'SBA loans, equipment financing, lines of credit, commercial real estate'
-      ],
-      applicationUrl: `https://www.lendio.com/apply?partner=tlfg&industry=laundry`
+      applicationUrl: `https://www.gokapital.com/apply?broker=nicholas_kremers&program=commercial_laundry`
     });
   }
 

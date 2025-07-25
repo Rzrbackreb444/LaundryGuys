@@ -121,9 +121,9 @@ The application follows a full-stack TypeScript architecture with the following 
 - Added accurate loan calculator using real commercial lending formulas and July 2025 market rates
 - Calculator includes credit score adjustments and authentic rate structures for all loan types
 - Connected all buttons and navigation throughout front-end and back-end
-- Positioned as automated marketplace connector for commercial laundry financing with direct access to SBA Lender Match (800+ lenders) and Lendio (75+ lenders)
-- Complete financing coverage: Direct marketplace access ($25K-$6M+), leveraging government and private automated lending platforms with zero licensing requirements
-- Technology stack: Automated marketplace submission platform, Arkansas-based operations with immediate access, commission-only earnings from direct lender marketplaces
+- Positioned as certified GoKapital broker partner specializing in commercial laundry financing with full automation and dedicated support
+- Complete financing coverage: GoKapital broker network ($30K-$50M+), leveraging A+ BBB rated platform with proprietary CRM and up to 6% commission structure
+- Technology stack: GoKapital's automated broker platform, Arkansas-based operations with zero licensing requirements, commission-only earnings with dedicated account management
 - Easy qualification requirements: 500+ credit score, 6 months business history, $75K-$120K annual revenue
 - Broker partner program with embedded lending platform, dedicated account managers, and real-time performance analytics
 - All sections now feature only real data with complete transparency and premium visuals
