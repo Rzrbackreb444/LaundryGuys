@@ -92,20 +92,20 @@ export function qualifyLead(input: QualificationInput): QualificationResults {
     });
   }
 
-  // Lendio SBA Loans
-  if (input.annualRevenue >= 120000 && input.timeInBusiness >= 12 && input.creditScore >= 640) {
+  // Clean Laundry Funding (Laundromat Specialists)
+  if (input.annualRevenue >= 120000 && input.timeInBusiness >= 6 && input.creditScore >= 550) {
     programs.push({
-      name: 'Lendio SBA Loans',
-      amount: '$25,000 - $5,000,000',
-      approval: 'SBA Network via Dashboard',
+      name: 'Clean Laundry Funding Specialist',
+      amount: '$25,000 - $2,000,000',
+      approval: 'Laundromat Industry Expert',
       status: 'QUALIFIED',
       requirements: [
-        '$120,000 annual revenue minimum',
-        '12 months minimum in business',
-        '640+ FICO score required',
-        'SBA qualification requirements'
+        '$10,000 monthly revenue minimum',
+        '6 months minimum in business',
+        '550+ FICO score required',
+        'Laundromat equipment and acquisition specialist'
       ],
-      applicationUrl: `https://www.lendio.com/apply?broker=nicholas_kremers&program=sba`
+      applicationUrl: `https://cleanlaundryfunding.com/apply?broker=nicholas_kremers&industry=laundromat`
     });
   }
 

@@ -141,12 +141,16 @@ export default function FinancingPrograms() {
         <div className="text-center mb-16">
           <h2 className="text-4xl font-bold text-gray-900 mb-4">Professional Financing Solutions</h2>
           <p className="text-xl text-gray-600 max-w-3xl mx-auto">
-            Comprehensive laundromat financing through GoKapital's proven broker program: working capital $30K-$50M, equipment financing up to 7 years, 95% approval rates with up to 6% broker commissions and specialized cash-business expertise
+            Dual-platform laundromat financing: GoKapital's proven broker program with up to 6% commissions plus Clean Laundry Funding's specialized laundromat expertise for equipment, acquisitions, and industry-specific solutions
           </p>
-          <div className="flex justify-center items-center mt-6">
+          <div className="flex justify-center items-center space-x-4 mt-6">
             <div className="flex items-center space-x-2 bg-green-50 px-4 py-2 rounded-full">
               <div className="w-3 h-3 bg-green-600 rounded-full"></div>
-              <span className="text-sm font-medium text-green-800">GoKapital Established Partnership - Up to 6% Commission</span>
+              <span className="text-sm font-medium text-green-800">GoKapital Partnership - Up to 6% Commission</span>
+            </div>
+            <div className="flex items-center space-x-2 bg-blue-50 px-4 py-2 rounded-full">
+              <div className="w-3 h-3 bg-blue-600 rounded-full"></div>
+              <span className="text-sm font-medium text-blue-800">Clean Laundry Funding - Industry Specialist</span>
             </div>
           </div>
         </div>
