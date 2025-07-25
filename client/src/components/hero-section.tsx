@@ -27,7 +27,7 @@ export default function HeroSection() {
                     The Laundromat Financial Group
                   </div>
                   <div className="text-sm text-teal-primary font-medium">
-                    Commercial Financing Specialists
+                    Transparent Financing Consultant - Commission Disclosed
                   </div>
                 </div>
               </div>

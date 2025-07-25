@@ -33,28 +33,28 @@ export default function AboutSection() {
             <h2 className="text-4xl font-bold text-gray-900 mb-6">Nicholas Kremers</h2>
             <h3 className="text-2xl font-semibold text-teal-primary mb-4">Commercial Financing Specialist</h3>
             <p className="text-lg text-gray-700 mb-6 leading-relaxed">
-              I've spent my life around commercial laundry through my father's lifetime in the industry. After surviving a massive hemorrhagic stroke at 36 that left me in a wheelchair for 2.5 years, I witnessed my son's birth from that wheelchair and decided to fight for the quality life he deserves. Today, I can jog again and am building multiple businesses to secure my family's future.
+              On December 3, 2018, at age 36, I suffered a massive hemorrhagic stroke requiring a craniotomy and 50 staples. Doctors said I might never walk again. I spent 2.5 years in a wheelchair, watched my son Nicholas Jr. be born from that wheelchair, and decided to fight for the quality life he deserved. Today, I can jog and am building multiple businesses to secure my family's future.
             </p>
             <p className="text-lg text-gray-700 mb-6 leading-relaxed">
-              My journey from food stamps to building professional platforms has taught me that resilience and the right financial partnerships can transform lives. I specialize in connecting laundromat owners with financing solutions that work—from personal credit startup funding to commercial real estate acquisitions. My goal is simple: help you access the capital that turns your laundromat dreams into profitable reality.
+              My journey from stroke survivor on food stamps to entrepreneur has taught me that access to capital can transform lives. As a transparent consultant, I connect laundromat owners with the financing partners I work with—ROK Financial, Preferred Funding Group, and AAdvantage Laundry Systems. I earn commissions when deals fund, but my goal is simple: help you access the capital that turns your laundromat dreams into profitable reality.
             </p>
             
             <div className="space-y-4 mb-8">
               <div className="flex items-center">
                 <Star className="w-5 h-5 text-yellow-500 mr-3" />
-                <span className="text-gray-700">6-Year Stroke Survivor & Entrepreneur</span>
+                <span className="text-gray-700">Massive Stroke Survivor - Wheelchair to Entrepreneur</span>
               </div>
               <div className="flex items-center">
                 <Users className="w-5 h-5 text-teal-primary mr-3" />
-                <span className="text-gray-700">65,000+ Facebook Community Members</span>
+                <span className="text-gray-700">65,000+ Facebook Community Leader</span>
               </div>
               <div className="flex items-center">
                 <Handshake className="w-5 h-5 text-teal-primary mr-3" />
-                <span className="text-gray-700">Lifetime Commercial Laundry Industry Experience</span>
+                <span className="text-gray-700">Transparent Consultant - Commission Disclosed</span>
               </div>
               <div className="flex items-center">
                 <Award className="w-5 h-5 text-teal-primary mr-3" />
-                <span className="text-gray-700">Personal Credit & Commercial Lending Specialist</span>
+                <span className="text-gray-700">ROK Financial • Preferred Funding • AAdvantage Partner</span>
               </div>
             </div>
 

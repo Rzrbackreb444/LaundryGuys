@@ -4,7 +4,7 @@ import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import { Label } from "@/components/ui/label";
 import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from "@/components/ui/select";
-import { Calculator, DollarSign, TrendingUp, Clock } from "lucide-react";
+import { Calculator, DollarSign, TrendingUp, Clock, ExternalLink, Shield } from "lucide-react";
 
 interface LoanCalculation {
   monthlyPayment: number;
@@ -12,6 +12,12 @@ interface LoanCalculation {
   totalPayment: number;
   interestRate: number;
   term: number;
+  recommendedPartner: {
+    name: string;
+    reason: string;
+    applicationUrl: string;
+    commission: string;
+  };
 }
 
 export default function LoanCalculator() {
@@ -45,6 +51,46 @@ export default function LoanCalculator() {
     return Math.max(rate, 6.0); // GoKapital minimum rate floor
   };
 
+  const getRecommendedPartner = (type: string, credit: number, amount: number) => {
+    // ROK Financial - Business financing for established businesses
+    if (type === 'equipment' && credit >= 500 && amount >= 50000) {
+      return {
+        name: 'ROK Financial Partner Network',
+        reason: 'Best for established businesses with equipment financing needs',
+        applicationUrl: 'https://go.mypartner.io/business-financing/?ref=001Qk00000KW1FBIA1',
+        commission: 'Performance-based commission when your loan funds'
+      };
+    }
+    
+    // Preferred Funding Group - Personal credit startup funding
+    if ((type === 'startup' || credit < 600) && amount <= 250000) {
+      return {
+        name: 'Preferred Funding Group',
+        reason: 'Perfect for startup funding using personal credit (no business history required)',
+        applicationUrl: 'https://preferredfundinggroup.wufoo.com/forms/z84eu6p0dp3x12/',
+        commission: 'Commission earned when your personal credit application funds'
+      };
+    }
+    
+    // AAdvantage Laundry Systems - Equipment focus
+    if (type === 'equipment') {
+      return {
+        name: 'AAdvantage Laundry Systems',
+        reason: 'Made in USA equipment with integrated financing solutions',
+        applicationUrl: 'https://go.laundry.equipment/laundromat-fb-group-aadvantage-laundry?fbclid=IwY2xjawLLP8BleHRuA2FlbQIxMABicmlkETF1VW1taGZaV051M0JWODNkAR5QCEhZz33mlS6TBQu7yoUErBTsOfd-T3ELcGqgaPBqYQbnxdgakR0DeXxJjA_aem_zHpZDphH7ErGrN_a4hin4Q',
+        commission: 'Equipment sales commission + financing commission when deal completes'
+      };
+    }
+    
+    // Default to ROK Financial for other scenarios
+    return {
+      name: 'ROK Financial Partner Network',
+      reason: 'Comprehensive business financing solutions',
+      applicationUrl: 'https://go.mypartner.io/business-financing/?ref=001Qk00000KW1FBIA1',
+      commission: 'Performance-based commission when your loan funds'
+    };
+  };
+
   const calculateLoan = () => {
     const principal = parseFloat(loanAmount);
     const creditNum = parseInt(creditScore);
@@ -62,13 +108,15 @@ export default function LoanCalculator() {
 
     const totalPayment = monthlyPayment * termMonths;
     const totalInterest = totalPayment - principal;
+    const recommendedPartner = getRecommendedPartner(loanType, creditNum, principal);
 
     setCalculation({
       monthlyPayment,
       totalInterest,
       totalPayment,
       interestRate: annualRate,
-      term: termMonths
+      term: termMonths,
+      recommendedPartner
     });
   };
 
@@ -223,10 +271,40 @@ export default function LoanCalculator() {
                   </div>
                 </div>
 
+                {/* Recommended Partner Section */}
+                <div className="bg-white border-2 border-teal-200 rounded-xl p-6">
+                  <h3 className="text-lg font-bold text-gray-900 mb-4 flex items-center">
+                    <Shield className="w-5 h-5 mr-2 text-teal-primary" />
+                    Recommended Financing Partner
+                  </h3>
+                  
+                  <div className="space-y-4">
+                    <div className="bg-teal-light p-4 rounded-lg">
+                      <h4 className="font-bold text-teal-dark text-lg mb-2">
+                        {calculation.recommendedPartner.name}
+                      </h4>
+                      <p className="text-gray-700 mb-3">
+                        {calculation.recommendedPartner.reason}
+                      </p>
+                      <p className="text-sm text-gray-600 font-medium">
+                        <strong>Transparency:</strong> {calculation.recommendedPartner.commission}
+                      </p>
+                    </div>
+                    
+                    <Button 
+                      onClick={() => window.open(calculation.recommendedPartner.applicationUrl, '_blank')}
+                      className="bg-teal-primary hover:bg-teal-dark font-semibold w-full"
+                    >
+                      <ExternalLink className="w-5 h-5 mr-2" />
+                      Apply with {calculation.recommendedPartner.name}
+                    </Button>
+                  </div>
+                </div>
+
                 <div className="bg-yellow-50 border border-yellow-200 rounded-lg p-4">
                   <p className="text-sm text-yellow-800">
-                    <strong>Note:</strong> Rates shown are estimates based on GoKapital's 2025 rate structures and your credit profile. 
-                    Equipment: 6%-35%, SBA: 3%-14%, Working Capital: 6%-30%. Actual rates subject to underwriting approval.
+                    <strong>Professional Calculator:</strong> Payment estimates based on current market rates and your profile. 
+                    As your consultant, I earn commissions only when deals fund successfully. No upfront fees ever.
                   </p>
                 </div>
 
