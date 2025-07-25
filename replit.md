@@ -121,10 +121,10 @@ The application follows a full-stack TypeScript architecture with the following 
 - Added accurate loan calculator using real commercial lending formulas and July 2025 market rates
 - Calculator includes credit score adjustments and authentic rate structures for all loan types
 - Connected all buttons and navigation throughout front-end and back-end
-- Integrated Levr.ai as primary lending platform - 50+ lender network with AI-powered matching
-- Comprehensive loan coverage: personal loans, business loans, equipment, SBA, commercial real estate, acquisitions
-- Real-time deal tracking dashboard with automated submissions and CRM integration
-- White-label agency platform with 100% commission retention and pre-signed lender agreements
+- Integrated high-commission laundromat-focused lending platforms: Lead Stack Media (90% commission), Credibly (laundromat specialist), Lendio marketplace
+- Easy qualification requirements: 500+ credit score, 6 months business history, $15K monthly revenue
+- Specialized laundromat financing expertise with same-day funding capabilities
+- High-commission affiliate structure with weekly payments and real-time tracking dashboards
 - All sections now feature only real data with complete transparency and premium visuals
 
 The application is designed to be easily deployable on platforms like Replit while maintaining production-ready architecture patterns and scalability considerations.

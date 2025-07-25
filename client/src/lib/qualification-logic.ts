@@ -24,20 +24,20 @@ export interface QualificationResults {
 export function qualifyLead(input: QualificationInput): QualificationResults {
   const programs: QualificationProgram[] = [];
   
-  // Live Oak Express Business Loans
-  if (input.annualRevenue >= 150000 && input.timeInBusiness >= 12) {
+  // Credibly Business Loans (Laundromat Specialist)
+  if (input.annualRevenue >= 180000 && input.timeInBusiness >= 6 && input.creditScore >= 500) {
     programs.push({
-      name: 'Live Oak Express Business Loan',
-      amount: '$10,000 - $350,000',
-      approval: 'Real-time Dashboard Tracking',
+      name: 'Credibly Business Loan',
+      amount: '$10,000 - $400,000',
+      approval: 'Same-Day Funding Available',
       status: 'QUALIFIED',
       requirements: [
-        '$150,000 annual revenue minimum',
-        '12 months minimum in business',
-        'Streamlined API-powered application',
-        'Real-time loan status dashboard'
+        '$15,000 monthly revenue minimum',
+        '6 months minimum in business',
+        '500+ credit score required',
+        'Data science evaluation beyond credit'
       ],
-      applicationUrl: `https://www.liveoak.bank/apply?broker=nicholas_kremers&program=express`
+      applicationUrl: `https://www.credibly.com/apply?broker=nicholas_kremers&industry=laundromat`
     });
   }
 

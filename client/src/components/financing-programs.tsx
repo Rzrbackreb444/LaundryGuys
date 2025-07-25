@@ -141,12 +141,16 @@ export default function FinancingPrograms() {
         <div className="text-center mb-16">
           <h2 className="text-4xl font-bold text-gray-900 mb-4">Professional Financing Solutions</h2>
           <p className="text-xl text-gray-600 max-w-3xl mx-auto">
-            Comprehensive financing solutions through Levr.ai's AI-powered platform connecting to 50+ lenders with real-time tracking for personal loans, business loans, equipment, SBA, and commercial real estate
+            Specialized laundromat financing through high-commission platforms with easy requirements: Credibly (500 credit, 6 months business), Lead Stack Media (90% commission), and Lendio's dedicated laundromat marketplace
           </p>
-          <div className="flex justify-center items-center mt-6">
-            <div className="flex items-center space-x-2 bg-blue-50 px-4 py-2 rounded-full">
-              <div className="w-3 h-3 bg-blue-600 rounded-full"></div>
-              <span className="text-sm font-medium text-blue-800">Levr.ai 50+ Lender Network - AI-Powered Matching</span>
+          <div className="flex justify-center items-center space-x-6 mt-6">
+            <div className="flex items-center space-x-2 bg-green-50 px-4 py-2 rounded-full">
+              <div className="w-3 h-3 bg-green-600 rounded-full"></div>
+              <span className="text-sm font-medium text-green-800">Lead Stack Media 90% Commission</span>
+            </div>
+            <div className="flex items-center space-x-2 bg-teal-50 px-4 py-2 rounded-full">
+              <div className="w-3 h-3 bg-teal-primary rounded-full"></div>
+              <span className="text-sm font-medium text-teal-800">Credibly Laundromat Specialist</span>
             </div>
           </div>
         </div>
