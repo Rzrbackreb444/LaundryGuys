@@ -1,6 +1,5 @@
 import { Button } from "@/components/ui/button";
-import { Phone, Calculator, Star } from "lucide-react";
-import tlfgLogo from "@assets/transparent logo tlfg_1753417899708.png";
+import { Phone, Calculator, Star, Zap } from "lucide-react";
 import modernLaundromatImg from "@assets/the laundromat modern design_1753409385390.png";
 
 export default function HeroSection() {
@@ -19,11 +18,19 @@ export default function HeroSection() {
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
           <div className="flex justify-between items-center py-6">
             <div className="flex items-center space-x-3">
-              <img 
-                src={tlfgLogo} 
-                alt="The Laundromat Financial Group" 
-                className="h-16 w-auto object-contain max-w-[300px]"
-              />
+              <div className="flex items-center space-x-3">
+                <div className="w-12 h-12 bg-teal-primary rounded-full flex items-center justify-center">
+                  <Zap className="w-7 h-7 text-white" />
+                </div>
+                <div>
+                  <div className="text-xl font-bold text-gray-900 leading-none">
+                    The Laundromat Financial Group
+                  </div>
+                  <div className="text-sm text-teal-primary font-medium">
+                    Commercial Financing Specialists
+                  </div>
+                </div>
+              </div>
             </div>
             <div className="hidden md:flex items-center space-x-8">
               <button 

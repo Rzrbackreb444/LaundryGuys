@@ -1,5 +1,4 @@
-import { Facebook, Linkedin, Twitter } from "lucide-react";
-import tlfgLogo from "@assets/transparent logo tlfg_1753417899708.png";
+import { Facebook, Linkedin, Twitter, Zap } from "lucide-react";
 
 export default function Footer() {
   const currentYear = new Date().getFullYear();
@@ -10,11 +9,19 @@ export default function Footer() {
         <div className="grid md:grid-cols-4 gap-8">
           <div>
             <div className="mb-4">
-              <img 
-                src={tlfgLogo} 
-                alt="The Laundromat Financial Group" 
-                className="h-12 w-auto object-contain mb-4 max-w-[180px]"
-              />
+              <div className="flex items-center space-x-3 mb-4">
+                <div className="w-10 h-10 bg-teal-primary rounded-full flex items-center justify-center">
+                  <Zap className="w-6 h-6 text-white" />
+                </div>
+                <div>
+                  <div className="text-lg font-bold text-white leading-none">
+                    The Laundromat Financial Group
+                  </div>
+                  <div className="text-sm text-teal-pale">
+                    Commercial Financing Specialists
+                  </div>
+                </div>
+              </div>
             </div>
             <p className="text-gray-400 text-sm mb-4">
               Professional commercial financing consultant specializing in laundromat and related industries. All form submissions are stored securely and forwarded directly to Nicholas Kremers for immediate review.
