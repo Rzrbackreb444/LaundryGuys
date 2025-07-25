@@ -53,51 +53,51 @@ export function qualifyLead(input: QualificationInput): QualificationResults {
   
   // STARTUP FUNDING - PRIMARY FOCUS (97K Combined Facebook Groups)
   
-  // ROK Financial - Primary Personal Credit Partner (Proven 72% Approval Rate)
-  if (input.creditScore >= 550 && (input.personalIncome || 0) >= 40000) {
+  // ROK Financial Partner Network - Business Financing
+  if (input.annualRevenue >= 50000 && input.timeInBusiness >= 6 && input.creditScore >= 500) {
     programs.push({
-      name: 'ROK Financial - Personal Credit Startup Funding',
-      amount: '$25,000 - $150,000',
-      approval: 'Proven 72% Approval Rate - No Business History Required',
+      name: 'ROK Financial Partner Network - Business Financing',
+      amount: '$25,000 - $2,000,000',
+      approval: 'Established Business Financing Solutions',
       status: 'QUALIFIED',
       tier: 1,
-      partnerType: 'personal_credit',
+      partnerType: 'bank',
       routingPriority: 1,
-      commissionRate: '1.5-3% ($750-$4,500 per deal)',
-      fundingSpeed: '5-10 days',
-      maxAmount: 150000,
-      loanPurpose: ['startup', 'equipment', 'working_capital'],
+      commissionRate: 'Performance-based commission',
+      fundingSpeed: '7-14 days',
+      maxAmount: 2000000,
+      loanPurpose: ['working_capital', 'equipment', 'expansion'],
       requirements: [
-        '550+ personal credit score',
-        '$40,000+ personal income',
-        'Debt-to-income under 40%',
-        'Perfect for first-time laundromat owners'
+        '$50,000+ annual revenue',
+        '6+ months in business',
+        '500+ credit score',
+        'Business financing solutions'
       ],
-      applicationUrl: `https://rokfinancial.com/apply?ref=tlfg`
+      applicationUrl: `https://go.mypartner.io/business-financing/?ref=001Qk00000KW1FBIA1`
     });
   }
 
-  // Preferred Funding Group - Premium Personal Credit (Higher Amounts)
-  if (input.creditScore >= 600 && (input.personalIncome || 0) >= 50000) {
+  // Preferred Funding Group - Personal Credit Startup Funding
+  if (input.creditScore >= 550 && (input.personalIncome || 0) >= 40000) {
     programs.push({
-      name: 'Preferred Funding Group - Premium Personal Credit',
-      amount: '$50,000 - $250,000',
-      approval: 'Higher Amounts, No Business History Required',
+      name: 'Preferred Funding Group - Personal Credit Startup',
+      amount: '$25,000 - $250,000',
+      approval: 'Personal Credit, No Business History Required',
       status: 'QUALIFIED',
       tier: 1,
       partnerType: 'personal_credit',
       routingPriority: 2,
-      commissionRate: '2-4% ($2,000-$10,000 per deal)',
-      fundingSpeed: '3-7 days',
+      commissionRate: 'Commission-based',
+      fundingSpeed: '5-10 days',
       maxAmount: 250000,
       loanPurpose: ['startup', 'equipment'],
       requirements: [
-        '600+ personal credit score',
-        '$50,000+ personal income',
-        'Higher loan amounts available',
-        'Premium equipment packages'
+        '550+ personal credit score',
+        '$40,000+ personal income',
+        'Perfect for startup laundromats',
+        'No business history required'
       ],
-      applicationUrl: `https://preferredfunding.com/apply?broker=tlfg`
+      applicationUrl: `https://preferredfundinggroup.wufoo.com/forms/z84eu6p0dp3x12/`
     });
   }
 
@@ -179,27 +179,27 @@ export function qualifyLead(input: QualificationInput): QualificationResults {
 
   // EQUIPMENT FINANCING ($25K - $500K)
   
-  // Eastern Funding - Strategic Commercial Partner (27 Years Laundry Specialization)
-  if (input.creditScore >= 500 && input.annualRevenue >= 75000) {
+  // AAdvantage Laundry Systems - Equipment Financing Partner
+  if (input.loanPurpose === 'equipment' || input.loanPurpose === 'startup') {
     programs.push({
-      name: 'Eastern Funding - Commercial Laundry Specialist',
-      amount: '$25,000 - $500,000',
-      approval: '27 Years Industry Expertise - Equipment & Business Loans',
+      name: 'AAdvantage Laundry Systems - Equipment Financing',
+      amount: '$50,000 - $1,000,000+',
+      approval: 'Made in USA Equipment + Financing Solutions',
       status: 'QUALIFIED',
       tier: 1,
       partnerType: 'bank',
       routingPriority: 3,
-      commissionRate: '1.5-3% ($750-$15,000 per deal)',
-      fundingSpeed: '24-48 hours XPRESS-APP',
-      maxAmount: 500000,
-      loanPurpose: ['equipment', 'expansion', 'working_capital'],
+      commissionRate: 'Equipment + financing commission',
+      fundingSpeed: 'Quote to approval process',
+      maxAmount: 1000000,
+      loanPurpose: ['equipment', 'startup', 'expansion'],
       requirements: [
-        '500+ credit score',
-        '$75,000+ annual revenue for business loans',
-        'Industry-specific expertise',
-        'Fastest approval in commercial laundry'
+        'Equipment purchase focus',
+        'Made in USA commercial laundry equipment',
+        'Comprehensive financing solutions',
+        'Facebook group exclusive partnership'
       ],
-      applicationUrl: `https://easternfunding.com/xpress-app?ref=tlfg`
+      applicationUrl: `https://go.laundry.equipment/laundromat-fb-group-aadvantage-laundry?fbclid=IwY2xjawLLP8BleHRuA2FlbQIxMABicmlkETF1VW1taGZaV051M0JWODNkAR5QCEhZz33mlS6TBQu7yoUErBTsOfd-T3ELcGqgaPBqYQbnxdgakR0DeXxJjA_aem_zHpZDphH7ErGrN_a4hin4Q`
     });
   }
 
