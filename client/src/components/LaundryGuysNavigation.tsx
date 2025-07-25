@@ -19,7 +19,7 @@ export default function LaundryGuysNavigation() {
                 variant={location === "/" ? "default" : "ghost"}
                 className={location === "/" ? "bg-amber-500 text-slate-900" : "text-slate-300 hover:text-amber-400"}
               >
-                TLFG Finance
+                TLFG
               </Button>
             </Link>
             <Link href="/laundryguys">
@@ -29,6 +29,33 @@ export default function LaundryGuysNavigation() {
                 className={location === "/laundryguys" ? "bg-amber-500 text-slate-900" : "text-slate-300 hover:text-amber-400"}
               >
                 LaundryGuys
+              </Button>
+            </Link>
+            <Link href="/equipment">
+              <Button 
+                size="sm" 
+                variant={location === "/equipment" ? "default" : "ghost"}
+                className={location === "/equipment" ? "bg-amber-500 text-slate-900" : "text-slate-300 hover:text-amber-400"}
+              >
+                Equipment
+              </Button>
+            </Link>
+            <Link href="/marketplace">
+              <Button 
+                size="sm" 
+                variant={location === "/marketplace" ? "default" : "ghost"}
+                className={location === "/marketplace" ? "bg-amber-500 text-slate-900" : "text-slate-300 hover:text-amber-400"}
+              >
+                Marketplace
+              </Button>
+            </Link>
+            <Link href="/consulting">
+              <Button 
+                size="sm" 
+                variant={location === "/consulting" ? "default" : "ghost"}
+                className={location === "/consulting" ? "bg-amber-500 text-slate-900" : "text-slate-300 hover:text-amber-400"}
+              >
+                Consulting
               </Button>
             </Link>
           </div>

@@ -7,6 +7,9 @@ import NotFound from "@/pages/not-found";
 import Home from "@/pages/home";
 import Admin from "@/pages/admin";
 import LaundryGuysHome from "@/pages/LaundryGuysHome";
+import EquipmentMarketplace from "@/pages/EquipmentMarketplace";
+import LaundryGuysMarketplace from "@/pages/LaundryGuysMarketplace";
+import ConsultingMarketplace from "@/pages/ConsultingMarketplace";
 import LaundryGuysNavigation from "@/components/LaundryGuysNavigation";
 
 function Router() {
@@ -14,6 +17,9 @@ function Router() {
     <Switch>
       <Route path="/" component={Home} />
       <Route path="/laundryguys" component={LaundryGuysHome} />
+      <Route path="/equipment" component={EquipmentMarketplace} />
+      <Route path="/marketplace" component={LaundryGuysMarketplace} />
+      <Route path="/consulting" component={ConsultingMarketplace} />
       <Route path="/admin" component={Admin} />
       <Route component={NotFound} />
     </Switch>

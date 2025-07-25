@@ -162,10 +162,10 @@ export default function LaundryGuysHome() {
               </div>
             </div>
             <nav className="hidden md:flex space-x-6">
-              <Link href="#services" className="text-slate-300 hover:text-amber-400 transition-colors">Services</Link>
-              <Link href="#platform" className="text-slate-300 hover:text-amber-400 transition-colors">Platform</Link>
+              <Link href="/equipment" className="text-slate-300 hover:text-amber-400 transition-colors">Equipment</Link>
+              <Link href="/marketplace" className="text-slate-300 hover:text-amber-400 transition-colors">Marketplace</Link>
+              <Link href="/consulting" className="text-slate-300 hover:text-amber-400 transition-colors">Consulting</Link>
               <Link href="#about" className="text-slate-300 hover:text-amber-400 transition-colors">About</Link>
-              <Link href="#contact" className="text-slate-300 hover:text-amber-400 transition-colors">Contact</Link>
             </nav>
           </div>
         </div>
