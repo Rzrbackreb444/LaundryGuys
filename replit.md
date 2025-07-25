@@ -121,9 +121,9 @@ The application follows a full-stack TypeScript architecture with the following 
 - Added accurate loan calculator using real commercial lending formulas and July 2025 market rates
 - Calculator includes credit score adjustments and authentic rate structures for all loan types
 - Connected all buttons and navigation throughout front-end and back-end
-- Positioned as comprehensive fintech platform combining original GoKapital broker partnership with expanded partner networks and free government APIs
-- Complete financing coverage: Multi-network approach ($25K-$5M+), leveraging GoKapital's 75+ lenders + National Business Capital's network + SBA's 800+ lenders + LendingClub platform
-- Technology stack: Existing React/TypeScript platform + broker network integrations + free government APIs, Arkansas-based operations with multiple commission streams from diversified lender relationships
+- Positioned as comprehensive fintech platform with ROK Financial as primary partner, combining their 75+ lender network with direct lender relationships and government APIs
+- Complete financing coverage: ROK Financial partnership ($10K-$5M), leveraging their 72% approval rate + equipment financing specialization + Eastern Funding direct relationship + SBA network access
+- Technology stack: Existing React/TypeScript platform + ROK Financial partner portal integration + direct lender APIs, Arkansas-based operations optimized for commercial laundry equipment financing with high-conversion commission model
 - Easy qualification requirements: 500+ credit score, 6 months business history, $75K-$120K annual revenue
 - Broker partner program with embedded lending platform, dedicated account managers, and real-time performance analytics
 - All sections now feature only real data with complete transparency and premium visuals

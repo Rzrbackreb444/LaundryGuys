@@ -73,12 +73,13 @@ Your platform captures leads → Partner networks fund deals → You earn commis
 
 ### HYBRID APPROACH (Best of Both):
 
-#### Your Platform + Partner Networks:
+#### Your Platform + ROK Financial Partnership:
 - **Your qualification engine** pre-filters quality leads
-- **GoKapital broker program** provides 75+ lenders (up to 6% commission)
-- **National Business Capital** adds another 75+ lenders automatically  
-- **SBA APIs** provide government lender access (800+ lenders)
-- **LendingClub API** adds fintech lending options
+- **ROK Financial partner program** provides 75+ lending partners with aggressive commission structure
+- **72% approval rate** (vs 13.5% traditional banks) - much higher conversion  
+- **Bad credit accepted** - broader customer base than other networks
+- **Equipment financing specialist** - perfect match for commercial laundry
+- **2-5 day funding** - faster than most competitors
 
 #### Revenue Multiplication:
 Instead of single lender relationships, your leads go to:

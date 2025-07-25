@@ -58,7 +58,24 @@ export function qualifyLead(input: QualificationInput): QualificationResults {
     });
   }
 
-  // Eastern Funding Direct Lender
+  // ROK Financial Partner Network (Primary)
+  if (input.annualRevenue >= 60000 && input.timeInBusiness >= 6 && input.creditScore >= 500) {
+    programs.push({
+      name: 'ROK Financial Partner Network',
+      amount: '$10,000 - $5,000,000',
+      approval: '72% Approval Rate - 75+ Lending Partners',
+      status: 'QUALIFIED',
+      requirements: [
+        '$60,000 annual revenue minimum',
+        '6 months minimum in business',
+        'Bad credit accepted - no minimum FICO',
+        'Equipment financing specialist - 2-5 day funding, up to 7-year terms'
+      ],
+      applicationUrl: `https://www.rok.biz/?partner=tlfg_commercial_laundry`
+    });
+  }
+
+  // Eastern Funding Direct Lender (Secondary)
   if (input.annualRevenue >= 75000 && input.timeInBusiness >= 6 && input.creditScore >= 500) {
     programs.push({
       name: 'Eastern Funding XPRESS-APP Direct',
@@ -72,23 +89,6 @@ export function qualifyLead(input: QualificationInput): QualificationResults {
         'Direct lender specializing in commercial laundry - 24-hour automated approvals'
       ],
       applicationUrl: `https://www.easternfunding.com/xpress-app/?referral=tlfg`
-    });
-  }
-
-  // Laundrylux Direct Financing
-  if (input.annualRevenue >= 50000 && input.timeInBusiness >= 3 && input.creditScore >= 500) {
-    programs.push({
-      name: 'Laundrylux In-House Financing Direct',
-      amount: '$25,000 - $1,000,000',
-      approval: '24-Hour Private Lender - In-House Financing',
-      status: 'QUALIFIED',
-      requirements: [
-        '$50,000 annual revenue minimum',
-        '3 months minimum in business',
-        '500+ credit score required',
-        'Private in-house financing - laundry specialist since 1955, up to 10-year terms'
-      ],
-      applicationUrl: `https://laundrylux.com/services/laundry-equipment-financing/?partner=tlfg`
     });
   }
 
