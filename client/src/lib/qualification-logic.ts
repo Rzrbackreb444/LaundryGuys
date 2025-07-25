@@ -51,43 +51,19 @@ export interface QualificationResults {
 export function qualifyLead(input: QualificationInput): QualificationResults {
   const programs: QualificationProgram[] = [];
   
-  // PERSONAL CREDIT PROGRAMS (STARTUP FUNDING) - Highest Volume from Facebook Group
+  // STARTUP FUNDING - PRIMARY FOCUS (97K Combined Facebook Groups)
   
-  // Preferred Funding Group - Personal Credit Startup Specialists
-  if (input.creditScore >= 600 && (input.personalIncome || 0) >= 50000 && input.loanPurpose === 'startup') {
+  // ROK Financial - Primary Personal Credit Partner (Proven 72% Approval Rate)
+  if (input.creditScore >= 550 && (input.personalIncome || 0) >= 40000) {
     programs.push({
-      name: 'Preferred Funding Group - Personal Credit Startup',
-      amount: '$50,000 - $250,000',
-      approval: 'Personal Credit, No Business History Required',
+      name: 'ROK Financial - Personal Credit Startup Funding',
+      amount: '$25,000 - $150,000',
+      approval: 'Proven 72% Approval Rate - No Business History Required',
       status: 'QUALIFIED',
       tier: 1,
       partnerType: 'personal_credit',
       routingPriority: 1,
-      commissionRate: '2-4%',
-      fundingSpeed: '3-7 days',
-      maxAmount: 250000,
-      loanPurpose: ['startup', 'equipment'],
-      requirements: [
-        '600+ personal credit score',
-        '$50,000+ personal income',
-        'No business history required',
-        'Equipment purchase plans'
-      ],
-      applicationUrl: `https://preferredfunding.com/apply?broker=tlfg`
-    });
-  }
-
-  // ROK Financial - Alternative Personal Credit
-  if (input.creditScore >= 550 && (input.personalIncome || 0) >= 40000 && input.loanPurpose === 'startup') {
-    programs.push({
-      name: 'ROK Financial - Alternative Personal Credit',
-      amount: '$25,000 - $150,000',
-      approval: 'Lower Credit Requirements, 72% Approval Rate',
-      status: 'QUALIFIED',
-      tier: 1,
-      partnerType: 'personal_credit',
-      routingPriority: 2,
-      commissionRate: '1.5-3%',
+      commissionRate: '1.5-3% ($750-$4,500 per deal)',
       fundingSpeed: '5-10 days',
       maxAmount: 150000,
       loanPurpose: ['startup', 'equipment', 'working_capital'],
@@ -95,13 +71,37 @@ export function qualifyLead(input: QualificationInput): QualificationResults {
         '550+ personal credit score',
         '$40,000+ personal income',
         'Debt-to-income under 40%',
-        'Equipment financing focus'
+        'Perfect for first-time laundromat owners'
       ],
       applicationUrl: `https://rokfinancial.com/apply?ref=tlfg`
     });
   }
 
-  // COMMERCIAL REAL ESTATE ($1M - $3M) - Highest Commission Deals
+  // Preferred Funding Group - Premium Personal Credit (Higher Amounts)
+  if (input.creditScore >= 600 && (input.personalIncome || 0) >= 50000) {
+    programs.push({
+      name: 'Preferred Funding Group - Premium Personal Credit',
+      amount: '$50,000 - $250,000',
+      approval: 'Higher Amounts, No Business History Required',
+      status: 'QUALIFIED',
+      tier: 1,
+      partnerType: 'personal_credit',
+      routingPriority: 2,
+      commissionRate: '2-4% ($2,000-$10,000 per deal)',
+      fundingSpeed: '3-7 days',
+      maxAmount: 250000,
+      loanPurpose: ['startup', 'equipment'],
+      requirements: [
+        '600+ personal credit score',
+        '$50,000+ personal income',
+        'Higher loan amounts available',
+        'Premium equipment packages'
+      ],
+      applicationUrl: `https://preferredfunding.com/apply?broker=tlfg`
+    });
+  }
+
+  // COMMERCIAL REAL ESTATE ($500K - $3M) - Premium Commission Deals
   
   // Eastern Funding Commercial Real Estate Division
   if (input.loanPurpose === 'commercial_real_estate' && (input.propertyValue || 0) >= 500000 && input.creditScore >= 650) {
@@ -179,25 +179,25 @@ export function qualifyLead(input: QualificationInput): QualificationResults {
 
   // EQUIPMENT FINANCING ($25K - $500K)
   
-  // Eastern Funding Equipment Division (Core Specialization)
-  if (input.loanPurpose === 'equipment' && input.creditScore >= 500) {
+  // Eastern Funding - Strategic Commercial Partner (27 Years Laundry Specialization)
+  if (input.creditScore >= 500 && input.annualRevenue >= 75000) {
     programs.push({
-      name: 'Eastern Funding - Equipment Financing',
+      name: 'Eastern Funding - Commercial Laundry Specialist',
       amount: '$25,000 - $500,000',
-      approval: '27 Years Commercial Laundry Expertise',
+      approval: '27 Years Industry Expertise - Equipment & Business Loans',
       status: 'QUALIFIED',
       tier: 1,
       partnerType: 'bank',
-      routingPriority: 6,
-      commissionRate: '1.5-3%',
-      fundingSpeed: '24-48 hours',
+      routingPriority: 3,
+      commissionRate: '1.5-3% ($750-$15,000 per deal)',
+      fundingSpeed: '24-48 hours XPRESS-APP',
       maxAmount: 500000,
-      loanPurpose: ['equipment'],
+      loanPurpose: ['equipment', 'expansion', 'working_capital'],
       requirements: [
         '500+ credit score',
-        'Equipment specifications',
-        'Vendor quotes required',
-        'Commercial laundry focus'
+        '$75,000+ annual revenue for business loans',
+        'Industry-specific expertise',
+        'Fastest approval in commercial laundry'
       ],
       applicationUrl: `https://easternfunding.com/xpress-app?ref=tlfg`
     });
