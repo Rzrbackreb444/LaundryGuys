@@ -86,7 +86,7 @@ ${request.text}`
       }]
     });
     
-    return response.content[0].text;
+    return response.content[0].type === 'text' ? response.content[0].text : '';
   } else {
     const response = await openai.chat.completions.create({
       model: 'gpt-4o',
@@ -125,7 +125,7 @@ Return as structured JSON with numerical scores and detailed explanations.`;
       messages: [{ role: 'user', content: prompt }]
     });
     
-    return response.content[0].text;
+    return response.content[0].type === 'text' ? response.content[0].text : '';
   } else {
     const response = await openai.chat.completions.create({
       model: 'gpt-4o',
@@ -171,7 +171,7 @@ Return as structured JSON for easy parsing.`;
       messages: [{ role: 'user', content: prompt }]
     });
     
-    return response.content[0].text;
+    return response.content[0].type === 'text' ? response.content[0].text : '';
   }
 }
 
@@ -189,10 +189,13 @@ export async function dualAIVerification(prompt: string, requestType: string) {
     })
   ]);
 
+  const anthropicText = anthropicResult.content[0].type === 'text' ? anthropicResult.content[0].text : '';
+  const openaiText = openaiResult.choices[0].message.content || '';
+  
   return {
-    anthropic: anthropicResult.content[0].text,
-    openai: openaiResult.choices[0].message.content,
-    consensus: anthropicResult.content[0].text === openaiResult.choices[0].message.content
+    anthropic: anthropicText,
+    openai: openaiText,
+    consensus: anthropicText === openaiText
   };
 }
 

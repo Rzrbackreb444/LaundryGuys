@@ -15,6 +15,7 @@ import AIServiceTech from "@/pages/AIServiceTech";
 import CreditsSystem from "@/pages/CreditsSystem";
 import USAMarketplace from "@/pages/USAMarketplace";
 import GlobalMarketplace from "@/pages/GlobalMarketplace";
+import AIConsultingPro from "@/pages/AIConsultingPro";
 import LaundryGuysNavigation from "@/components/LaundryGuysNavigation";
 
 function Router() {
@@ -30,6 +31,7 @@ function Router() {
       <Route path="/credits" component={CreditsSystem} />
       <Route path="/usa-market" component={USAMarketplace} />
       <Route path="/global-market" component={GlobalMarketplace} />
+      <Route path="/ai-consulting" component={AIConsultingPro} />
       <Route path="/admin" component={Admin} />
       <Route component={NotFound} />
     </Switch>

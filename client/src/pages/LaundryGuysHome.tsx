@@ -165,6 +165,7 @@ export default function LaundryGuysHome() {
               <Link href="/equipment" className="text-slate-300 hover:text-amber-400 transition-colors">Equipment</Link>
               <Link href="/marketplace" className="text-slate-300 hover:text-amber-400 transition-colors">Marketplace</Link>
               <Link href="/consulting" className="text-slate-300 hover:text-amber-400 transition-colors">Consulting</Link>
+              <Link href="/ai-consulting" className="text-slate-300 hover:text-purple-400 transition-colors">AI Pro Consulting</Link>
               <Link href="/ai-location" className="text-slate-300 hover:text-amber-400 transition-colors">AI Location</Link>
               <Link href="/ai-service" className="text-slate-300 hover:text-amber-400 transition-colors">AI Service</Link>
               <Link href="/credits" className="text-slate-300 hover:text-amber-400 transition-colors">Credits</Link>

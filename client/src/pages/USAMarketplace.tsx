@@ -47,13 +47,13 @@ export default function USAMarketplace() {
       title: "High-Volume Laundromat - Downtown Phoenix",
       location: "Phoenix, AZ",
       state: "Arizona",
-      price: 485000,
+      price: 750000,
       description: "Established 15 years, prime downtown location with consistent foot traffic. Recently renovated with new Speed Queen equipment.",
       images: ["phoenix1.jpg", "phoenix2.jpg"],
       specs: {
         washers: 28,
         dryers: 24,
-        monthlyRevenue: 34500,
+        monthlyRevenue: 52000,
         squareFeet: 3200,
         yearEstablished: 2009
       },
@@ -77,7 +77,7 @@ export default function USAMarketplace() {
       title: "Complete Laundromat Equipment Package - Chicago",
       location: "Chicago, IL",
       state: "Illinois", 
-      price: 125000,
+      price: 185000,
       description: "20 washers, 16 dryers, all less than 3 years old. Perfect for new location or equipment upgrade.",
       images: ["chicago1.jpg", "chicago2.jpg"],
       specs: {
@@ -107,7 +107,7 @@ export default function USAMarketplace() {
       title: "Coin Laundromat with Wash-Dry-Fold Service",
       location: "Austin, TX",
       state: "Texas",
-      price: 320000,
+      price: 420000,
       description: "Established coin-op with growing wash-dry-fold service. Great opportunity in rapidly expanding market.",
       images: ["austin1.jpg", "austin2.jpg"],
       specs: {
@@ -137,7 +137,7 @@ export default function USAMarketplace() {
       title: "Prime Corner Location - Former Laundromat",
       location: "Miami, FL",
       state: "Florida",
-      price: 850000,
+      price: 1200000,
       description: "Corner location with excellent visibility and parking. Fully equipped for immediate laundromat operation.",
       images: ["miami1.jpg", "miami2.jpg"],
       specs: {
@@ -308,7 +308,7 @@ export default function USAMarketplace() {
               </Card>
               <Card className="bg-slate-800/50 border-slate-700/50">
                 <CardContent className="p-4 text-center">
-                  <div className="text-2xl font-bold text-purple-400 mb-1">$425K</div>
+                  <div className="text-2xl font-bold text-purple-400 mb-1">$650K</div>
                   <div className="text-sm text-slate-400">Avg Price</div>
                 </CardContent>
               </Card>
