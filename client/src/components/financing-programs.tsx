@@ -3,6 +3,10 @@ import { Button } from "@/components/ui/button";
 import { Badge } from "@/components/ui/badge";
 import { CheckCircle, CreditCard, Home, Building, TrendingUp, DollarSign } from "lucide-react";
 import laundromatInteriorImg from "@assets/laundromat image_1753409499457.png";
+import modernLaundryImg from "@assets/AdobeStock_711286802_1753409301421.jpeg";
+import laundromatStockImg from "@assets/AdobeStock_824530835_1753409312356.jpeg";
+import commercialLaundryImg from "@assets/AdobeStock_641331151_1753409473385.jpeg";
+import laundromatFloorImg from "@assets/AdobeStock_790549884_1753409307807.jpeg";
 
 export default function FinancingPrograms() {
   const openGoKapitalApplication = (program: string) => {
@@ -20,7 +24,7 @@ export default function FinancingPrograms() {
       icon: TrendingUp,
       amount: "$20K - $5M",
       approval: "24 Hours",
-      backgroundImage: laundromatInteriorImg,
+      backgroundImage: modernLaundryImg,
       requirements: [
         "$360,000 annual revenue ($30K monthly minimum)",
         "1 year minimum in business",
@@ -37,7 +41,7 @@ export default function FinancingPrograms() {
       icon: Building,
       amount: "$20K - $5M",
       approval: "1-2 Days",
-      backgroundImage: laundromatInteriorImg,
+      backgroundImage: laundromatStockImg,
       requirements: [
         "$360,000 annual revenue ($30K monthly minimum)",
         "1 year minimum in business",
@@ -54,7 +58,7 @@ export default function FinancingPrograms() {
       icon: DollarSign,
       amount: "$30K - $150K",
       approval: "Up to 10 Years",
-      backgroundImage: laundromatInteriorImg,
+      backgroundImage: commercialLaundryImg,
       requirements: [
         "$240,000 annual revenue ($20K monthly minimum)",
         "2 years minimum in business",
@@ -71,7 +75,7 @@ export default function FinancingPrograms() {
       icon: TrendingUp,
       amount: "$20K - $500K",
       approval: "1-5 Years",
-      backgroundImage: laundromatInteriorImg,
+      backgroundImage: laundromatFloorImg,
       requirements: [
         "$50,000+ annual income (taxes or paystubs)",
         "680+ Experian FICO score",

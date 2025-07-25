@@ -1,6 +1,7 @@
 import { Button } from "@/components/ui/button";
 import { Star, Users, Handshake, Award, Phone, Mail } from "lucide-react";
 import nickImage from "@assets/Nick_1753417952693.jpg";
+import modernLaundryBg from "@assets/AdobeStock_507641449_1753409325547.jpeg";
 
 export default function AboutSection() {
   const callPhone = () => {
@@ -12,8 +13,14 @@ export default function AboutSection() {
   };
 
   return (
-    <section id="about" className="py-20 bg-white">
-      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+    <section id="about" className="py-20 relative">
+      <div 
+        className="absolute inset-0 bg-cover bg-center bg-no-repeat"
+        style={{
+          backgroundImage: `linear-gradient(rgba(255, 255, 255, 0.95), rgba(255, 255, 255, 0.95)), url(${modernLaundryBg})`
+        }}
+      />
+      <div className="relative z-10 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
         <div className="grid lg:grid-cols-2 gap-12 items-center">
           <div>
             <img 
@@ -29,7 +36,7 @@ export default function AboutSection() {
               I'm a commercial loan broker at GoKapital who's focused exclusively on helping laundromat owners secure the capital they need—whether it's for new equipment, refinancing high-rate debt, or funding multi-location expansions. With over a decade in the commercial laundry space, I understand the seasonal cycles, equipment lifecycles, and cash-flow nuances that make your business unique.
             </p>
             <p className="text-lg text-gray-700 mb-6 leading-relaxed">
-              After surviving a stroke in 2021, I've doubled down on bringing empathy, patience, and relentless problem-solving to every client interaction. My strong lender relationships and transparent process mean you'll always know where your deal stands and what comes next. Let's partner to find the right financing solution that keeps your machines running and your profits growing.
+              After surviving a stroke in 2018, I've doubled down on bringing empathy, patience, and relentless problem-solving to every client interaction. My strong lender relationships and transparent process mean you'll always know where your deal stands and what comes next. Let's partner to find the right financing solution that keeps your machines running and your profits growing.
             </p>
             
             <div className="space-y-4 mb-8">

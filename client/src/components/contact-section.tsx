@@ -11,6 +11,7 @@ import { Textarea } from "@/components/ui/textarea";
 import { Phone, Mail, Globe } from "lucide-react";
 import { apiRequest } from "@/lib/queryClient";
 import { useToast } from "@/hooks/use-toast";
+import bigDexterImg from "@assets/big dexter laundromat_1753409319243.jpg";
 
 const consultationSchema = z.object({
   firstName: z.string().min(1, "First name is required"),
@@ -76,8 +77,14 @@ export default function ContactSection() {
   };
 
   return (
-    <section id="contact" className="py-20 bg-teal-primary text-white">
-      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+    <section id="contact" className="py-20 relative text-white">
+      <div 
+        className="absolute inset-0 bg-cover bg-center bg-no-repeat"
+        style={{
+          backgroundImage: `linear-gradient(rgba(20, 184, 166, 0.9), rgba(13, 148, 136, 0.9)), url(${bigDexterImg})`
+        }}
+      />
+      <div className="relative z-10 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
         <div className="grid lg:grid-cols-2 gap-12 items-center">
           <div>
             <h2 className="text-4xl font-bold mb-6">Ready to Secure Your Financing?</h2>

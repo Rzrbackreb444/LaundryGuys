@@ -1,3 +1,5 @@
+import laundromatCornerImg from "@assets/dexter laundromat corner shot_1753409335579.jpg";
+
 export default function ProcessSection() {
   const steps = [
     {
@@ -18,8 +20,14 @@ export default function ProcessSection() {
   ];
 
   return (
-    <section className="py-20 bg-gray-50">
-      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+    <section className="py-20 relative">
+      <div 
+        className="absolute inset-0 bg-cover bg-center bg-no-repeat"
+        style={{
+          backgroundImage: `linear-gradient(rgba(249, 250, 251, 0.95), rgba(249, 250, 251, 0.95)), url(${laundromatCornerImg})`
+        }}
+      />
+      <div className="relative z-10 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
         <div className="text-center mb-16">
           <h2 className="text-4xl font-bold text-gray-900 mb-4">Simple 3-Step Process</h2>
           <p className="text-xl text-gray-600 max-w-3xl mx-auto">

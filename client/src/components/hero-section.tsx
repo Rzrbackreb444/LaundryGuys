@@ -2,6 +2,7 @@ import { Button } from "@/components/ui/button";
 import { Phone, Calculator, Star } from "lucide-react";
 import modernLaundromatImg from "@assets/the laundromat modern design_1753409385390.png";
 import tlfgLogo from "@assets/transparent logo tlfg_1753417899708.png";
+import premiumLaundromatImg from "@assets/AdobeStock_328444813_1753409408488.jpeg";
 
 export default function HeroSection() {
   const scrollToQualification = () => {
@@ -47,7 +48,7 @@ export default function HeroSection() {
         <div 
           className="absolute inset-0 bg-cover bg-center bg-no-repeat"
           style={{
-            backgroundImage: `linear-gradient(rgba(20, 184, 166, 0.85), rgba(13, 148, 136, 0.85)), url(${modernLaundromatImg})`
+            backgroundImage: `linear-gradient(rgba(20, 184, 166, 0.85), rgba(13, 148, 136, 0.85)), url(${premiumLaundromatImg})`
           }}
         />
         <div className="relative z-10 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 text-center text-white">
