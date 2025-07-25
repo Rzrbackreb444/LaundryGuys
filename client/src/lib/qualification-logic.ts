@@ -58,20 +58,20 @@ export function qualifyLead(input: QualificationInput): QualificationResults {
     });
   }
 
-  // TLFG Direct Lending Platform (Free to Start)
+  // TLFG Direct Lending (Own Capital)
   if (input.annualRevenue >= 75000 && input.timeInBusiness >= 6 && input.creditScore >= 500) {
     programs.push({
-      name: 'TLFG Direct Lending Platform',
+      name: 'TLFG Direct Lending',
       amount: '$25,000 - $2,000,000',
-      approval: 'Automated AI Underwriting, 24-Hour Decisions',
+      approval: 'Frappe-Powered Automated Underwriting, Same-Day Decisions',
       status: 'QUALIFIED',
       requirements: [
         '$75,000 annual revenue minimum',
         '6 months minimum in business',
         '500+ credit score required',
-        'Free to start - commission only on funded deals'
+        'Direct lending - competitive rates, fast approval'
       ],
-      applicationUrl: `https://tlfg.com/apply?program=direct_lending&automated=true`
+      applicationUrl: `https://tlfg.com/apply?program=direct_lending&frappe=true`
     });
   }
 

@@ -121,8 +121,9 @@ The application follows a full-stack TypeScript architecture with the following 
 - Added accurate loan calculator using real commercial lending formulas and July 2025 market rates
 - Calculator includes credit score adjustments and authentic rate structures for all loan types
 - Connected all buttons and navigation throughout front-end and back-end
-- Positioned as independent direct lender (The Laundromat Financial Group) with strategic partnerships: GoKapital (established broker partnership), Clean Laundry Funding network (laundromat specialists)
-- Complete financing coverage: TLFG Direct Lending ($25K-$2M, free-to-start), GoKapital working capital ($30K-$50M), Clean Laundry equipment/acquisitions ($25K-$2M)
+- Positioned as independent direct lender (The Laundromat Financial Group) using own capital with Frappe Lending technology platform
+- Complete financing coverage: TLFG Direct Lending ($25K-$2M, proprietary platform), strategic partnerships for larger deals
+- Technology stack: Frappe Lending (open source) for automated underwriting, loan management, and portfolio tracking
 - Easy qualification requirements: 500+ credit score, 6 months business history, $75K-$120K annual revenue
 - Broker partner program with embedded lending platform, dedicated account managers, and real-time performance analytics
 - All sections now feature only real data with complete transparency and premium visuals
