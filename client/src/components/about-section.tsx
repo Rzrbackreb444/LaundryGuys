@@ -36,7 +36,7 @@ export default function AboutSection() {
               On December 3, 2018, at age 36, I suffered a massive hemorrhagic stroke requiring a craniotomy and 50 staples. Doctors said I might never walk again. I spent 2.5 years in a wheelchair, watched my son Nicholas Jr. be born from that wheelchair, and decided to fight for the quality life he deserved. Today, I can jog and am building multiple businesses to secure my family's future.
             </p>
             <p className="text-lg text-gray-700 mb-6 leading-relaxed">
-              My journey from stroke survivor on food stamps to entrepreneur has taught me that access to capital can transform lives. As a transparent consultant, I connect laundromat owners with the financing partners I work with—ROK Financial, Preferred Funding Group, and AAdvantage Laundry Systems. I earn commissions when deals fund, but my goal is simple: help you access the capital that turns your laundromat dreams into profitable reality.
+              My journey from stroke survivor on food stamps to entrepreneur has taught me that access to capital can transform lives. Through The Laundromat Financial Group, I connect laundromat owners with established financing partners including ROK Financial, Preferred Funding Group, and AAdvantage Laundry Systems. My goal is simple: help you access the capital that turns your laundromat dreams into profitable reality through professional consultation and industry expertise.
             </p>
             
             <div className="space-y-4 mb-8">
@@ -50,7 +50,7 @@ export default function AboutSection() {
               </div>
               <div className="flex items-center">
                 <Handshake className="w-5 h-5 text-teal-primary mr-3" />
-                <span className="text-gray-700">Transparent Consultant - Commission Disclosed</span>
+                <span className="text-gray-700">Professional Financing Consultant</span>
               </div>
               <div className="flex items-center">
                 <Award className="w-5 h-5 text-teal-primary mr-3" />

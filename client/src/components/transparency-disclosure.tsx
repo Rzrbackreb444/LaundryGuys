@@ -7,9 +7,9 @@ export default function TransparencyDisclosure() {
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
         <div className="text-center mb-12">
           <Shield className="w-16 h-16 text-teal-primary mx-auto mb-4" />
-          <h2 className="text-3xl font-bold text-gray-900 mb-4">Complete Transparency</h2>
+          <h2 className="text-3xl font-bold text-gray-900 mb-4">Our Trusted Partners</h2>
           <p className="text-xl text-gray-600 max-w-3xl mx-auto">
-            As a consultant, I believe in complete honesty about how I earn income from helping you access financing.
+            We work with established financing partners to provide you with the best funding solutions for your business needs.
           </p>
         </div>
 
@@ -23,7 +23,7 @@ export default function TransparencyDisclosure() {
             </CardHeader>
             <CardContent>
               <p className="text-gray-700 mb-4">
-                I earn a performance-based commission when your business financing application funds through ROK Financial's partner network.
+                Comprehensive business financing solutions through an extensive network of commercial lenders and financial institutions.
               </p>
               <div className="bg-teal-light p-3 rounded">
                 <p className="text-sm text-teal-dark font-medium">
@@ -42,7 +42,7 @@ export default function TransparencyDisclosure() {
             </CardHeader>
             <CardContent>
               <p className="text-gray-700 mb-4">
-                I earn a commission when your personal credit startup funding application funds through Preferred Funding Group.
+                Personal credit financing solutions designed specifically for startup entrepreneurs and new business ventures.
               </p>
               <div className="bg-teal-light p-3 rounded">
                 <p className="text-sm text-teal-dark font-medium">
@@ -61,7 +61,7 @@ export default function TransparencyDisclosure() {
             </CardHeader>
             <CardContent>
               <p className="text-gray-700 mb-4">
-                I earn commissions on both equipment sales and financing when you purchase through AAdvantage Laundry Systems.
+                Premium Made in USA commercial laundry equipment with integrated financing solutions for complete buildouts.
               </p>
               <div className="bg-teal-light p-3 rounded">
                 <p className="text-sm text-teal-dark font-medium">
@@ -73,32 +73,33 @@ export default function TransparencyDisclosure() {
         </div>
 
         <div className="bg-white rounded-lg p-8 shadow-lg border-l-4 border-teal-primary">
-          <h3 className="text-2xl font-bold text-gray-900 mb-4">My Commitment to You</h3>
+          <h3 className="text-2xl font-bold text-gray-900 mb-4">Our Professional Standards</h3>
           <div className="grid md:grid-cols-2 gap-6">
             <div>
-              <h4 className="font-semibold text-gray-900 mb-2">No Hidden Fees</h4>
-              <p className="text-gray-700">You never pay me directly. My compensation comes only from successful deals with my partner lenders.</p>
+              <h4 className="font-semibold text-gray-900 mb-2">No Upfront Costs</h4>
+              <p className="text-gray-700">Our consultation services are provided at no cost to you. We're compensated by our lending partners upon successful funding.</p>
             </div>
             <div>
-              <h4 className="font-semibold text-gray-900 mb-2">Best Fit Matching</h4>
-              <p className="text-gray-700">I recommend the financing option that best fits your situation, not the one that pays me the most.</p>
+              <h4 className="font-semibold text-gray-900 mb-2">Optimal Matching</h4>
+              <p className="text-gray-700">We analyze your specific situation to recommend the financing solution that best aligns with your business needs and qualifications.</p>
             </div>
             <div>
-              <h4 className="font-semibold text-gray-900 mb-2">Complete Disclosure</h4>
-              <p className="text-gray-700">I tell you exactly which partners I work with and how I'm compensated for successful referrals.</p>
+              <h4 className="font-semibold text-gray-900 mb-2">Established Network</h4>
+              <p className="text-gray-700">We maintain relationships with multiple financing partners to ensure you have access to competitive options and terms.</p>
             </div>
             <div>
-              <h4 className="font-semibold text-gray-900 mb-2">Your Success First</h4>
-              <p className="text-gray-700">My reputation depends on helping you succeed. I only earn when you get funded at terms that work for your business.</p>
+              <h4 className="font-semibold text-gray-900 mb-2">Success-Driven Approach</h4>
+              <p className="text-gray-700">Our business model aligns with your success. We focus on securing funding that supports your long-term business growth.</p>
             </div>
           </div>
         </div>
 
         <div className="text-center mt-12">
           <p className="text-lg text-gray-700 max-w-4xl mx-auto">
-            <strong>Bottom Line:</strong> I'm a stroke survivor who spent 2.5 years in a wheelchair building back my life. 
-            I understand struggle, and I believe access to capital can transform lives. I earn commissions when I successfully 
-            connect you with funding, but my goal is your success—because that's what builds lasting business relationships.
+            <strong>Our Mission:</strong> Having overcome significant personal challenges including stroke recovery, 
+            we understand the importance of accessing capital to build and grow successful businesses. Our expertise 
+            in commercial laundry financing comes from decades of industry experience and a commitment to helping 
+            entrepreneurs achieve their goals through strategic financial partnerships.
           </p>
         </div>
       </div>

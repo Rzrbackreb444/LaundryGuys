@@ -58,7 +58,7 @@ export default function LoanCalculator() {
         name: 'ROK Financial Partner Network',
         reason: 'Best for established businesses with equipment financing needs',
         applicationUrl: 'https://go.mypartner.io/business-financing/?ref=001Qk00000KW1FBIA1',
-        commission: 'Performance-based commission when your loan funds'
+        commission: 'Established partnership with competitive terms'
       };
     }
     
@@ -68,7 +68,7 @@ export default function LoanCalculator() {
         name: 'Preferred Funding Group',
         reason: 'Perfect for startup funding using personal credit (no business history required)',
         applicationUrl: 'https://preferredfundinggroup.wufoo.com/forms/z84eu6p0dp3x12/',
-        commission: 'Commission earned when your personal credit application funds'
+        commission: 'Specialized personal credit solutions for startups'
       };
     }
     
@@ -78,7 +78,7 @@ export default function LoanCalculator() {
         name: 'AAdvantage Laundry Systems',
         reason: 'Made in USA equipment with integrated financing solutions',
         applicationUrl: 'https://go.laundry.equipment/laundromat-fb-group-aadvantage-laundry?fbclid=IwY2xjawLLP8BleHRuA2FlbQIxMABicmlkETF1VW1taGZaV051M0JWODNkAR5QCEhZz33mlS6TBQu7yoUErBTsOfd-T3ELcGqgaPBqYQbnxdgakR0DeXxJjA_aem_zHpZDphH7ErGrN_a4hin4Q',
-        commission: 'Equipment sales commission + financing commission when deal completes'
+        commission: 'Equipment and financing solutions with Made in USA quality'
       };
     }
     
@@ -87,7 +87,7 @@ export default function LoanCalculator() {
       name: 'ROK Financial Partner Network',
       reason: 'Comprehensive business financing solutions',
       applicationUrl: 'https://go.mypartner.io/business-financing/?ref=001Qk00000KW1FBIA1',
-      commission: 'Performance-based commission when your loan funds'
+      commission: 'Comprehensive business financing through established network'
     };
   };
 
@@ -287,7 +287,7 @@ export default function LoanCalculator() {
                         {calculation.recommendedPartner.reason}
                       </p>
                       <p className="text-sm text-gray-600 font-medium">
-                        <strong>Transparency:</strong> {calculation.recommendedPartner.commission}
+                        <strong>Partnership:</strong> Established relationship providing competitive terms and efficient processing
                       </p>
                     </div>
                     
@@ -303,8 +303,8 @@ export default function LoanCalculator() {
 
                 <div className="bg-yellow-50 border border-yellow-200 rounded-lg p-4">
                   <p className="text-sm text-yellow-800">
-                    <strong>Lifetime Industry Expertise:</strong> Payment estimates from decades in commercial laundry financing. 
-                    As your consultant, I earn commissions only when deals fund successfully. No upfront fees ever.
+                    <strong>Professional Estimates:</strong> Payment calculations based on current market rates and lending criteria. 
+                    Our consultation services are provided at no cost - we're compensated by lending partners upon successful funding.
                   </p>
                 </div>
 
