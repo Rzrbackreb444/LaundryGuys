@@ -17,7 +17,7 @@ export default function Footer() {
               />
             </div>
             <p className="text-gray-400 text-sm mb-4">
-              Professional commercial financing consultant specializing in laundromat and related industries.
+              Professional commercial financing consultant specializing in laundromat and related industries. All form submissions are stored securely and forwarded directly to Nicholas Kremers for immediate review.
             </p>
             <div className="flex space-x-4">
               <a 

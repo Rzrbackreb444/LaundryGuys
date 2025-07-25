@@ -119,10 +119,13 @@ export default function EquipmentSection() {
               <CardHeader>
                 <CardTitle className="flex items-center text-xl">
                   <Wrench className="w-6 h-6 text-teal-primary mr-3" />
-                  Equipment Categories
+                  All Equipment Brands Financed
                 </CardTitle>
               </CardHeader>
               <CardContent>
+                <p className="text-sm text-gray-600 mb-4">
+                  We provide financing for all commercial laundry equipment brands and manufacturers.
+                </p>
                 <div className="grid grid-cols-2 gap-3">
                   {equipmentTypes.map((type, index) => (
                     <div key={index} className="flex items-center text-sm">
@@ -130,6 +133,11 @@ export default function EquipmentSection() {
                       <span className="text-gray-700">{type}</span>
                     </div>
                   ))}
+                </div>
+                <div className="mt-4 p-3 bg-blue-50 rounded-lg border border-blue-200">
+                  <p className="text-xs text-blue-800">
+                    <strong>Dexter Equipment Special:</strong> Direct financing partnership available for Dexter laundry equipment with expedited processing.
+                  </p>
                 </div>
               </CardContent>
             </Card>

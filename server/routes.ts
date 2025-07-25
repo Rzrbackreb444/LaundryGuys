@@ -27,6 +27,10 @@ export async function registerRoutes(app: Express): Promise<Server> {
         isQualified: qualificationResults.programs.length > 0,
       });
       
+      // Log qualification for notification
+      const qualStatus = qualificationResults.programs.length > 0 ? 'QUALIFIED' : 'REVIEW NEEDED';
+      console.log(`NEW QUALIFICATION: ${lead.contactName} (${lead.email}) - ${qualStatus} - Programs: ${qualificationResults.programs.map(p => p.name).join(', ')}`);
+      
       res.json({
         lead: updatedLead,
         qualification: qualificationResults,
@@ -70,6 +74,9 @@ export async function registerRoutes(app: Express): Promise<Server> {
     try {
       const validatedData = insertConsultationRequestSchema.parse(req.body);
       const request = await storage.createConsultationRequest(validatedData);
+      
+      // Log submission for notification
+      console.log(`NEW CONSULTATION REQUEST: ${request.firstName} ${request.lastName} (${request.email}) - ${request.financingNeed}`);
       
       res.json({
         message: "Consultation request submitted successfully",

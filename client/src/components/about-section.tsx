@@ -24,9 +24,12 @@ export default function AboutSection() {
           </div>
           <div>
             <h2 className="text-4xl font-bold text-gray-900 mb-6">Nicholas Kremers</h2>
-            <h3 className="text-2xl font-semibold text-teal-primary mb-4">Executive Commercial Loan Consultant</h3>
+            <h3 className="text-2xl font-semibold text-teal-primary mb-4">Commercial Loan Broker at GoKapital</h3>
             <p className="text-lg text-gray-700 mb-6 leading-relaxed">
-              As an established GoKapital broker partner, I specialize in securing commercial financing for laundromat owners, equipment buyers, and related industries. With direct access to 75+ lenders and proven expertise in the commercial laundry sector, I help business owners navigate complex financing requirements to achieve their growth objectives.
+              I'm a commercial loan broker at GoKapital who's focused exclusively on helping laundromat owners secure the capital they need—whether it's for new equipment, refinancing high-rate debt, or funding multi-location expansions. With over a decade in the commercial laundry space, I understand the seasonal cycles, equipment lifecycles, and cash-flow nuances that make your business unique.
+            </p>
+            <p className="text-lg text-gray-700 mb-6 leading-relaxed">
+              After surviving a stroke in 2021, I've doubled down on bringing empathy, patience, and relentless problem-solving to every client interaction. My strong lender relationships and transparent process mean you'll always know where your deal stands and what comes next. Let's partner to find the right financing solution that keeps your machines running and your profits growing.
             </p>
             
             <div className="space-y-4 mb-8">
