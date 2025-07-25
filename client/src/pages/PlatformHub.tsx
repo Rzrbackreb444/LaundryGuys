@@ -175,22 +175,22 @@ export default function PlatformHub() {
       revenue: "$300K avg sale × 2% × 5 deals = $30,000"
     },
     {
-      id: "support",
-      title: "Support Hub",
-      subtitle: "Ongoing Business Success",
-      description: "Comprehensive support system including community, training, and ongoing business optimization",
-      icon: <Phone className="h-8 w-8" />,
+      id: "crm",
+      title: "CRM Hub",
+      subtitle: "Customer Relationship Management",
+      description: "Complete lead tracking, pipeline management, and client communication system built specifically for laundromat consultants",
+      icon: <Users className="h-8 w-8" />,
       color: "bg-pink-500",
-      route: "/support",
+      route: "/crm",
       features: [
-        "Owner community access",
-        "Monthly training calls",
-        "Business optimization",
-        "Troubleshooting support",
-        "Industry updates"
+        "Lead scoring and qualification",
+        "Pipeline management",
+        "Communication tracking",
+        "Revenue forecasting",
+        "Client relationship management"
       ],
-      pricing: "$99/month membership",
-      revenue: "$99 × 300 members = $29,700"
+      pricing: "Integrated Platform",
+      revenue: "Enhanced conversion rates"
     }
   ];
 

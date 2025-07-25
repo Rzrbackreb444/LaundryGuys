@@ -188,6 +188,54 @@ export const insertDocumentAccess = createInsertSchema(documentAccess);
 
 // Select types
 export type User = typeof users.$inferSelect;
+
+// CRM Lead Management
+export const crmLeads = pgTable("crm_leads", {
+  id: varchar("id").primaryKey().default(sql`gen_random_uuid()`),
+  name: varchar("name").notNull(),
+  email: varchar("email").notNull(),
+  phone: varchar("phone"),
+  company: varchar("company"),
+  location: varchar("location"),
+  stage: varchar("stage").notNull().default("initial_contact"),
+  status: varchar("status").notNull().default("cold"), // hot, warm, cold
+  value: varchar("value"), // estimated deal value
+  probability: integer("probability").default(25), // percentage
+  source: varchar("source"), // location_analysis, website, referral, etc
+  lastContact: timestamp("last_contact").defaultNow(),
+  notes: text("notes"),
+  createdAt: timestamp("created_at").defaultNow(),
+  updatedAt: timestamp("updated_at").defaultNow(),
+});
+
+export const insertCrmLead = createInsertSchema(crmLeads).omit({
+  id: true,
+  createdAt: true,
+  updatedAt: true,
+});
+
+export type CrmLead = typeof crmLeads.$inferSelect;
+export type InsertCrmLead = z.infer<typeof insertCrmLead>;
+
+// CRM Activities
+export const crmActivities = pgTable("crm_activities", {
+  id: varchar("id").primaryKey().default(sql`gen_random_uuid()`),
+  leadId: varchar("lead_id").references(() => crmLeads.id),
+  activityType: varchar("activity_type").notNull(), // call, email, meeting, note
+  subject: varchar("subject").notNull(),
+  description: text("description"),
+  completed: boolean("completed").default(false),
+  scheduledFor: timestamp("scheduled_for"),
+  createdAt: timestamp("created_at").defaultNow(),
+});
+
+export const insertCrmActivity = createInsertSchema(crmActivities).omit({
+  id: true,
+  createdAt: true,
+});
+
+export type CrmActivity = typeof crmActivities.$inferSelect;
+export type InsertCrmActivity = z.infer<typeof insertCrmActivity>;
 export type BusinessProject = typeof businessProjects.$inferSelect;
 export type LocationAnalysis = typeof locationAnalyses.$inferSelect;
 export type EquipmentConfiguration = typeof equipmentConfigurations.$inferSelect;
