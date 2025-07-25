@@ -34,12 +34,12 @@
 | **Approval Authority** | Direct lending authority | Dependent on partner lenders |
 | **Partner Program** | Referral partnerships available | Broker network program |
 
-### Eastern Funding vs GoKapital:
+### Eastern Funding vs General Marketplace Platforms:
 
-| Factor | Eastern Funding | GoKapital |
-|--------|----------------|-----------|
+| Factor | Eastern Funding | General Platforms |
+|--------|----------------|------------------|
 | **Industry Specialization** | Commercial laundry only | General business lending |
-| **Commission** | Industry-standard referral fees | Up to 6% disclosed |
+| **Commission** | Industry-standard referral fees | Variable commission rates |
 | **Decision Making** | Direct lender decisions | Broker network dependent |
 | **Experience** | 27 years laundry focus | General business lending |
 | **Market Position** | Industry leader | General marketplace |

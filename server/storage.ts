@@ -77,6 +77,7 @@ export interface IStorage {
   getCrmLeads(): Promise<CrmLead[]>;
   updateCrmLead(leadId: string, updates: Partial<InsertCrmLead>): Promise<CrmLead>;
   getCrmLeadById(leadId: string): Promise<CrmLead | undefined>;
+  deleteCrmLead(leadId: string): Promise<void>;
   
   // CRM Activity operations
   createCrmActivity(activity: InsertCrmActivity): Promise<CrmActivity>;

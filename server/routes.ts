@@ -19,14 +19,11 @@ const insertLeadSchema = z.object({
 });
 
 const consultationSchema = z.object({
-  firstName: z.string().min(1),
-  lastName: z.string().min(1),
-  email: z.string().email(),
-  phone: z.string().min(10),
-  businessStage: z.string().min(1),
-  specificNeeds: z.string().min(1),
-  timeline: z.string().min(1),
-  budget: z.string().min(1)
+  userId: z.string().min(1),
+  consultationType: z.string().min(1),
+  status: z.string().optional(),
+  budget: z.string().optional(),
+  description: z.string().optional()
 });
 
 const activitySchema = z.object({
@@ -63,7 +60,7 @@ export async function registerRoutes(app: Express): Promise<Server> {
   // Lead management endpoints
   app.get("/api/leads", async (req, res) => {
     try {
-      const leads = await storage.getAllLeads();
+      const leads = await storage.getCrmLeads();
       res.json(leads);
     } catch (error) {
       console.error("Error fetching leads:", error);
@@ -74,7 +71,7 @@ export async function registerRoutes(app: Express): Promise<Server> {
   app.post("/api/leads", async (req, res) => {
     try {
       const validatedData = insertLeadSchema.parse(req.body);
-      const lead = await storage.createLead(validatedData);
+      const lead = await storage.createCrmLead(validatedData);
       res.status(201).json(lead);
     } catch (error) {
       if (error instanceof z.ZodError) {
@@ -89,7 +86,7 @@ export async function registerRoutes(app: Express): Promise<Server> {
   app.get("/api/leads/:id", async (req, res) => {
     try {
       const id = parseInt(req.params.id);
-      const lead = await storage.getLeadById(id);
+      const lead = await storage.getCrmLeadById(id);
       if (!lead) {
         return res.status(404).json({ message: "Lead not found" });
       }
@@ -104,7 +101,7 @@ export async function registerRoutes(app: Express): Promise<Server> {
     try {
       const id = parseInt(req.params.id);
       const validatedData = insertLeadSchema.partial().parse(req.body);
-      const lead = await storage.updateLead(id, validatedData);
+      const lead = await storage.updateCrmLead(id, validatedData);
       if (!lead) {
         return res.status(404).json({ message: "Lead not found" });
       }
@@ -122,10 +119,7 @@ export async function registerRoutes(app: Express): Promise<Server> {
   app.delete("/api/leads/:id", async (req, res) => {
     try {
       const id = parseInt(req.params.id);
-      const success = await storage.deleteLead(id);
-      if (!success) {
-        return res.status(404).json({ message: "Lead not found" });
-      }
+      await storage.deleteCrmLead(id.toString());
       res.status(204).send();
     } catch (error) {
       console.error("Error deleting lead:", error);
@@ -136,7 +130,7 @@ export async function registerRoutes(app: Express): Promise<Server> {
   // Activity management endpoints
   app.get("/api/activities", async (req, res) => {
     try {
-      const activities = await storage.getAllActivities();
+      const activities = await storage.getCrmActivities();
       res.json(activities);
     } catch (error) {
       console.error("Error fetching activities:", error);
@@ -147,7 +141,7 @@ export async function registerRoutes(app: Express): Promise<Server> {
   app.post("/api/activities", async (req, res) => {
     try {
       const validatedData = activitySchema.parse(req.body);
-      const activity = await storage.createActivity(validatedData);
+      const activity = await storage.createCrmActivity(validatedData);
       res.status(201).json(activity);
     } catch (error) {
       if (error instanceof z.ZodError) {
@@ -162,7 +156,7 @@ export async function registerRoutes(app: Express): Promise<Server> {
   app.get("/api/activities/lead/:leadId", async (req, res) => {
     try {
       const leadId = parseInt(req.params.leadId);
-      const activities = await storage.getActivitiesByLeadId(leadId);
+      const activities = await storage.getCrmActivities();
       res.json(activities);
     } catch (error) {
       console.error("Error fetching activities:", error);
