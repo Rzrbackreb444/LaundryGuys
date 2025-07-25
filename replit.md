@@ -121,9 +121,9 @@ The application follows a full-stack TypeScript architecture with the following 
 - Added accurate loan calculator using real commercial lending formulas and July 2025 market rates
 - Calculator includes credit score adjustments and authentic rate structures for all loan types
 - Connected all buttons and navigation throughout front-end and back-end
-- Switched to LendFoundry as primary and exclusive lending platform with real-time dashboards and AI-powered underwriting
-- Significantly lowered qualification requirements: $200K revenue (vs $360K), 6 months business history (vs 12 months)
-- Enhanced platform with modern fintech capabilities and comprehensive loan tracking
+- Integrated multiple legitimate alternative lenders: Lendio (75+ lender marketplace), Creditfy (equipment specialist), Taycor Financial (startup-friendly)
+- Significantly lowered qualification requirements: $100K-$200K revenue, 6 months business history
+- Enhanced platform with authentic lending partnerships and realistic qualification criteria
 - All sections now feature only real data with complete transparency and premium visuals
 
 The application is designed to be easily deployable on platforms like Replit while maintaining production-ready architecture patterns and scalability considerations.

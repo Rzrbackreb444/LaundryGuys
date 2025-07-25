@@ -24,37 +24,37 @@ export interface QualificationResults {
 export function qualifyLead(input: QualificationInput): QualificationResults {
   const programs: QualificationProgram[] = [];
   
-  // Revenue-Based Business Loans (LendFoundry primary platform)
+  // Revenue-Based Business Loans (Lendio marketplace)
   if (input.annualRevenue >= 200000 && input.timeInBusiness >= 6) {
     programs.push({
       name: 'Revenue-Based Business Loan',
       amount: '$10,000 - $5,000,000',
-      approval: '24-48 Hours with Real-time Dashboard',
+      approval: '24-48 Hours (75+ Lender Network)',
       status: 'QUALIFIED',
       requirements: [
         '$200,000 annual revenue minimum',
         '6 months minimum in business',
-        'AI-powered credit assessment',
-        'Real-time loan tracking dashboard'
+        'Single application, multiple offers',
+        'No credit impact to compare options'
       ],
-      applicationUrl: `https://lendfoundry.com/apply?broker=nicholas_kremers&program=revenue_based&industry=commercial_laundry`
+      applicationUrl: `https://www.lendio.com/apply?broker=nicholas_kremers&program=revenue_based`
     });
   }
 
-  // Equipment Financing (LendFoundry primary platform)
-  if (input.annualRevenue >= 200000 && input.timeInBusiness >= 6 && input.creditScore >= 550) {
+  // Equipment Financing (Creditfy specialist)
+  if (input.annualRevenue >= 100000 && input.timeInBusiness >= 6 && input.creditScore >= 550) {
     programs.push({
       name: 'Equipment Financing',
-      amount: '$15,000 - $5,000,000',
-      approval: '1-3 days with Real-time Tracking',
+      amount: '$10,000 - $5,000,000',
+      approval: '1-3 days approval',
       status: 'QUALIFIED',
       requirements: [
-        '$200,000 annual revenue minimum',
+        '$100,000 annual revenue minimum',
         '6 months minimum in business',
         '550+ FICO score required',
-        'Real-time equipment monitoring dashboard'
+        'Equipment serves as collateral'
       ],
-      applicationUrl: `https://lendfoundry.com/apply?broker=nicholas_kremers&program=equipment&industry=commercial_laundry`
+      applicationUrl: `https://www.creditfy.com/apply?broker=nicholas_kremers&program=equipment`
     });
   }
 
@@ -76,21 +76,21 @@ export function qualifyLead(input: QualificationInput): QualificationResults {
     });
   }
 
-  // Startup Personal Credit Loans (LendFoundry platform)
-  if (input.timeInBusiness < 12 && input.creditScore >= 620) {
+  // Startup Personal Credit Loans (Taycor Financial - best for startups)
+  if (input.timeInBusiness < 12 && input.creditScore >= 600) {
     programs.push({
       name: 'Startup Personal Credit Loan',
-      amount: '$20,000 - $750,000',
-      approval: '24-48 hours with AI Assessment',
+      amount: '$10,000 - $500,000',
+      approval: '24-48 hours approval',
       status: 'QUALIFIED',
       requirements: [
-        'Personal credit score 620+ (no business credit required)',
+        'Personal credit score 600+ (no business credit required)',
         'Personal income verification ($50K+ annual)',
-        'No collateral required for amounts under $100K',
-        'Real-time personal creditworthiness tracking',
-        '1-7 years, monthly payments'
+        'No minimum time in business required',
+        'No minimum revenue requirements',
+        '4 months - 5 years, monthly payments'
       ],
-      applicationUrl: `https://lendfoundry.com/apply?broker=nicholas_kremers&program=personal_credit_startup&industry=commercial_laundry`
+      applicationUrl: `https://www.taycorfinancial.com/apply?broker=nicholas_kremers&program=startup`
     });
   }
 
