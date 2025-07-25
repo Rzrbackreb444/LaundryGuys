@@ -58,20 +58,20 @@ export function qualifyLead(input: QualificationInput): QualificationResults {
     });
   }
 
-  // TLFG Direct Lending (Own Capital)
+  // TLFG Member Funding Network
   if (input.annualRevenue >= 75000 && input.timeInBusiness >= 6 && input.creditScore >= 500) {
     programs.push({
-      name: 'TLFG Direct Lending',
-      amount: '$25,000 - $2,000,000',
-      approval: 'Frappe-Powered Automated Underwriting, Same-Day Decisions',
+      name: 'TLFG Member Funding Network',
+      amount: '$25,000 - $50,000,000',
+      approval: 'SBA Lender Match + Private Network, 800+ Lenders',
       status: 'QUALIFIED',
       requirements: [
         '$75,000 annual revenue minimum',
         '6 months minimum in business',
         '500+ credit score required',
-        'Direct lending - competitive rates, fast approval'
+        'Free platform access - nationwide funding network'
       ],
-      applicationUrl: `https://tlfg.com/apply?program=direct_lending&frappe=true`
+      applicationUrl: `https://tlfg.com/apply?program=member_network&nationwide=true`
     });
   }
 

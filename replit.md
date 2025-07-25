@@ -121,9 +121,9 @@ The application follows a full-stack TypeScript architecture with the following 
 - Added accurate loan calculator using real commercial lending formulas and July 2025 market rates
 - Calculator includes credit score adjustments and authentic rate structures for all loan types
 - Connected all buttons and navigation throughout front-end and back-end
-- Positioned as marketplace platform connecting borrowers with direct lenders through TLFG network, managed via Frappe Lending technology
-- Complete financing coverage: Private lender marketplace ($25K-$50M+), automated via Frappe platform for loan origination, management, and tracking
-- Technology stack: Frappe Lending (open source) for marketplace operations, direct lender connections via Private Lender Link, LendingWise, and institutional networks
+- Positioned as member funding network using free SBA Lender Match platform (800+ lenders) plus private connections for nationwide funding access
+- Complete financing coverage: TLFG Member Network ($25K-$50M+), leveraging SBA Lender Match, Private Lender Link, and institutional partnerships
+- Technology stack: Frappe Lending (open source) for member management, SBA Lender Match for free lender connections, Arkansas-based operations with no licensing requirements
 - Easy qualification requirements: 500+ credit score, 6 months business history, $75K-$120K annual revenue
 - Broker partner program with embedded lending platform, dedicated account managers, and real-time performance analytics
 - All sections now feature only real data with complete transparency and premium visuals
