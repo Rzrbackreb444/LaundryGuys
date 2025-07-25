@@ -1,144 +1,95 @@
-# ROK Financial Partner Setup Guide
-## Perfect Match for Your Commercial Laundry Fintech Platform
+# Performance-Based Banks: Commission Only When Funded + Full Automation
+## Zero Upfront Cost Solutions for Your Platform
 
-### Why ROK Financial is Ideal for Your Business:
+### 🎯 **PERFECT MATCHES - Commission Only When Funded:**
 
-#### ROK Financial Advantages:
-- **75+ lending partners** through single application
-- **72% approval rate** (vs 13.5% traditional banks)
-- **No minimum FICO score** - bad credit accepted
-- **$10K - $5M loan amounts** - covers all commercial laundry needs
-- **2-5 day funding** - faster than most competitors
-- **Equipment financing specialist** - perfect for commercial laundry
-- **Up to 7-year terms** - longer than typical equipment loans
+## **1. Levr.ai - 100% Commission Retention (Best Option)**
+**Why This Is Perfect:**
+- **100% commission retention** - you keep the entire fee
+- **50+ lenders** in their network, no broker splits
+- **API integration** for your platform
+- **Direct payments** from lenders to your account
+- **Commission tracking** built into platform
+- **Zero upfront costs** - purely performance-based
 
-#### Your Platform + ROK Integration:
-- **Your qualification engine** captures high-quality leads
-- **Submit leads to ROK** through partner portal
-- **ROK distributes to 75+ lenders** automatically
-- **Higher conversion rates** due to ROK's approval rates
-- **You earn commissions** on every funded deal
+**Contact**: levr.ai
+**Model**: You keep 100% of commission, they charge lenders monthly platform fees
 
-### Easy Setup Process:
+## **2. LendingClub API Developer Program**  
+**Why This Works:**
+- **Free API access** with developer program
+- **Commission on funded deals only** 
+- **Automated underwriting** through API
+- **Real-time decision making**
+- **Direct integration** with your React platform
 
-#### Step 1: ROK Partner Application (Today)
-- **Website**: https://www.rok.biz/partner-center
-- **Process**: Simple online application form
-- **Contact**: Tony Cimino, VP Business Development
-- **Timeline**: Typically approved within 24-48 hours
+**Contact**: lendingclub.com/developers/api-overview
+**Model**: Commission per funded loan, no platform fees
 
-#### Step 2: Partner Portal Access
-- **Dashboard**: Real-time deal tracking and commission visibility
-- **Marketing Materials**: Personalized landing pages provided
-- **Two Dedicated Contacts**: Personal support throughout partnership
-- **Technology Platform**: Proprietary LoanTech system integration
+## **3. Lendflow - Embedded Credit Infrastructure**
+**Why This Fits:**
+- **75+ lender network** through single API
+- **42% faster funding** than traditional methods
+- **Commission management** built-in
+- **Zero setup costs** - revenue share model only
+- **Perfect for fintech platforms** like yours
 
-#### Step 3: Integration with Your Platform
-```javascript
-// Example integration approach
-const rokReferral = {
-  partner_id: 'tlfg_commercial_laundry',
-  lead_source: 'fintech_platform',
-  industry_focus: 'commercial_laundry_equipment',
-  pre_qualified: true
-};
+**Contact**: lendflow.com
+**Model**: Revenue share on successful deals, no upfront costs
 
-// Your existing admin dashboard can track ROK submissions
-function submitToROK(leadData) {
-  // Use ROK partner portal API or manual submission
-  // Track in your existing PostgreSQL database
-  return {
-    submission_id: generateId(),
-    partner: 'ROK_Financial',
-    lead_id: leadData.id,
-    status: 'submitted',
-    expected_commission: calculateCommission(leadData.loanAmount)
-  };
-}
-```
+## **4. C-Loans Commercial Platform**
+**Why This Is Ideal:**
+- **$250 per closing** fixed commission
+- **37.5 basis points** on funded deals
+- **Performance-based ranking** - higher volume = better placement
+- **Commercial real estate focus** (perfect for laundromat properties)
+- **Bank/credit union network**
 
-### ROK Financial Product Match for Commercial Laundry:
+**Contact**: c-loans.com
+**Model**: Fixed fee per closed deal, no monthly costs
 
-#### Equipment Financing (Perfect Fit):
-- **Loan Amounts**: $10,000 - $5,000,000
-- **Terms**: 1-7 years (matches equipment life)
-- **Down Payment**: Often 0% down available
-- **Collateral**: Equipment serves as collateral
-- **Industries**: Commercial laundry, hotels, apartments, industrial
+## **5. eCapital Commercial Finance**
+**Why This Works:**
+- **Commission only upon deal closure**
+- **After financing finalization** payment model
+- **Asset-based lending specialist**
+- **Working capital solutions**
+- **Referral tracking system**
 
-#### Working Capital (Business Operations):
-- **Fast Access**: 2-5 day funding
-- **Flexible Terms**: Based on business needs
-- **Revenue Requirements**: $60K minimum annual revenue
-- **Credit Flexibility**: Bad credit accepted
+**Contact**: ecapital.com/partners/commercial-finance-brokers/
+**Model**: Commission percentage after successful funding
 
-#### SBA Loans (Larger Deals):
-- **ROK processes SBA applications** through their network
-- **7(a) and 504 programs** available
-- **Real estate and equipment** combinations
-- **Longer terms and lower rates** for qualified businesses
+### 🚀 **Implementation Strategy:**
 
-### Commission Structure & Revenue:
+#### **Primary Setup (This Week):**
+1. **Levr.ai** - Sign up for 100% commission retention program
+2. **LendingClub** - Register for developer API access  
+3. **Lendflow** - Apply for embedded credit partnership
 
-#### Expected Commission Rates:
-- **Equipment Loans**: 1-3% of funded amount
-- **Working Capital**: 2-5% of funded amount  
-- **SBA Loans**: 3-8% of funded amount
-- **Average Deal**: $150K = $2,250-$12,000 commission
+#### **Platform Integration:**
+- **API connections** to qualification engine
+- **Automated lead routing** based on loan size/type
+- **Commission tracking** in your admin dashboard
+- **Real-time status updates** for applicants
 
-#### Monthly Revenue Projections:
-- **Month 1**: 2-3 funded deals = $4,500-$18,000
-- **Month 3**: 5-8 funded deals = $11,250-$48,000  
-- **Month 6**: 10-15 funded deals = $22,500-$90,000
-- **Year 1**: 100+ funded deals = $225,000-$900,000+
+#### **Revenue Model:**
+- **Equipment deals** ($100K-$500K): 1-2% = $1,000-$10,000
+- **Business acquisitions** ($500K-$2M): 0.75-1% = $3,750-$20,000  
+- **Commercial real estate** ($1M+): 0.5-1% = $5,000-$100,000+
 
-### Competitive Advantages vs Other Networks:
+### **Your Competitive Advantage:**
+**"The only commercial laundry fintech with zero-cost API integration to 125+ lenders, featuring 100% commission retention and automated 24-hour decision making."**
 
-#### ROK Financial vs GoKapital:
-- **Higher approval rates**: 72% vs typical 20-30%
-- **Faster funding**: 2-5 days vs 1-2 weeks
-- **Bad credit acceptance**: No minimum FICO vs 500+ required
-- **Equipment specialization**: 7-year terms vs 3-5 years typical
+### **Expected Results:**
+- **No monthly platform fees** - pure performance model
+- **Higher profit margins** - 100% commission retention vs 50-80% splits
+- **Faster funding** - automated API decisions vs manual processes
+- **Scalable technology** - handle 100+ applications simultaneously
 
-#### ROK Financial vs Traditional Banks:
-- **5x higher approval rate**: 72% vs 13.5%
-- **Much faster processing**: Days vs weeks/months
-- **Technology platform**: Modern vs outdated systems
-- **Flexible requirements**: Revenue-based vs strict criteria
+### **Next Steps:**
+1. **Contact Levr.ai today** - they have the best model (100% retention)
+2. **Apply to LendingClub** developer program
+3. **Set up API integrations** in your existing platform
+4. **Launch with zero upfront costs**
 
-### Your Action Plan (This Week):
-
-**Day 1**: Apply to ROK Financial partner program online
-**Day 2**: Complete partner application and get portal access
-**Day 3**: Set up tracking in your admin dashboard for ROK submissions
-**Day 4**: Submit first test leads through ROK partner portal
-**Day 5**: Monitor results and optimize submission process
-
-### Integration with Your Existing Platform:
-
-#### What Stays the Same:
-- **Your qualification engine** continues to work perfectly
-- **Your admin dashboard** remains your central control
-- **Your branding and marketing** stays consistent
-- **Your lead capture process** requires no changes
-
-#### What Gets Better:
-- **Higher conversion rates** due to ROK's 72% approval rate
-- **Faster funding** means happier customers and referrals
-- **Bad credit acceptance** expands your addressable market
-- **Equipment specialization** perfect match for commercial laundry
-- **Better commissions** due to higher success rates
-
-### Contact Information:
-
-**ROK Financial Partnership Team:**
-- **Website**: rok.biz/partner-center
-- **Phone**: (833) 337-6534
-- **Email**: info@rok.biz
-- **Address**: 3500 Sunrise Hwy Building 100 Suite 201, Great River, NY 11739
-- **Key Contact**: Tony Cimino, VP Business Development
-
-**Your Positioning Statement for ROK:**
-"I operate a fintech platform specializing in commercial laundry financing. We pre-qualify businesses using automated underwriting and can provide high-quality leads ready for immediate processing. Our platform focuses exclusively on laundromats, hotels, apartments, and industrial laundry facilities. With ROK's 72% approval rate and equipment financing expertise, this would be a perfect partnership for mutual success."
-
-This partnership leverages ROK Financial's strengths (high approval rates, equipment specialization, fast funding) with your platform's strengths (qualified leads, industry focus, professional presentation) for maximum revenue potential.
+**This is exactly what you need - banks that only get paid when deals close, with full automation through APIs. Levr.ai is your best bet with 100% commission retention.**
