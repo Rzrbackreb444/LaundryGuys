@@ -151,7 +151,7 @@ export default function AddLeadForm({ onClose }: AddLeadFormProps) {
               <div className="space-y-2">
                 <Label htmlFor="stage" className="text-slate-300">Stage</Label>
                 <Select
-                  value={form.watch("stage")}
+                  value={form.watch("stage") || "initial_contact"}
                   onValueChange={(value) => form.setValue("stage", value)}
                 >
                   <SelectTrigger className="bg-slate-700 border-slate-600 text-white">
@@ -170,7 +170,7 @@ export default function AddLeadForm({ onClose }: AddLeadFormProps) {
               <div className="space-y-2">
                 <Label htmlFor="status" className="text-slate-300">Status</Label>
                 <Select
-                  value={form.watch("status")}
+                  value={form.watch("status") || "cold"}
                   onValueChange={(value) => form.setValue("status", value)}
                 >
                   <SelectTrigger className="bg-slate-700 border-slate-600 text-white">
@@ -187,7 +187,7 @@ export default function AddLeadForm({ onClose }: AddLeadFormProps) {
               <div className="space-y-2">
                 <Label htmlFor="source" className="text-slate-300">Source</Label>
                 <Select
-                  value={form.watch("source")}
+                  value={form.watch("source") || "website"}
                   onValueChange={(value) => form.setValue("source", value)}
                 >
                   <SelectTrigger className="bg-slate-700 border-slate-600 text-white">
