@@ -58,20 +58,20 @@ export function qualifyLead(input: QualificationInput): QualificationResults {
     });
   }
 
-  // Levr.ai Automated Platform (Business Loans)
-  if (input.annualRevenue >= 100000 && input.timeInBusiness >= 6 && input.creditScore >= 500) {
+  // TLFG Direct Lending Platform (Free to Start)
+  if (input.annualRevenue >= 75000 && input.timeInBusiness >= 6 && input.creditScore >= 500) {
     programs.push({
-      name: 'Levr.ai Automated Lending',
-      amount: '$100,000 - $50,000,000',
-      approval: '50+ Lenders, AI Matching, Autopilot',
+      name: 'TLFG Direct Lending Platform',
+      amount: '$25,000 - $2,000,000',
+      approval: 'Automated AI Underwriting, 24-Hour Decisions',
       status: 'QUALIFIED',
       requirements: [
-        '$100,000 annual revenue minimum',
+        '$75,000 annual revenue minimum',
         '6 months minimum in business',
         '500+ credit score required',
-        '100% commission retention, automated workflows'
+        'Free to start - commission only on funded deals'
       ],
-      applicationUrl: `https://levr.ai/apply?broker=nicholas_kremers&automated=true`
+      applicationUrl: `https://tlfg.com/apply?program=direct_lending&automated=true`
     });
   }
 
