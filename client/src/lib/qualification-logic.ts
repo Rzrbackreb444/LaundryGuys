@@ -24,7 +24,7 @@ export interface QualificationResults {
 export function qualifyLead(input: QualificationInput): QualificationResults {
   const programs: QualificationProgram[] = [];
   
-  // Credibly Business Loans (Laundromat Specialist)
+  // Credibly Business Loans (All Industries)
   if (input.annualRevenue >= 180000 && input.timeInBusiness >= 6 && input.creditScore >= 500) {
     programs.push({
       name: 'Credibly Business Loan',
@@ -37,24 +37,58 @@ export function qualifyLead(input: QualificationInput): QualificationResults {
         '500+ credit score required',
         'Data science evaluation beyond credit'
       ],
-      applicationUrl: `https://www.credibly.com/apply?broker=nicholas_kremers&industry=laundromat`
+      applicationUrl: `https://www.credibly.com/apply?broker=nicholas_kremers`
     });
   }
 
-  // SBA Equipment Financing (Live Oak Bank)
-  if (input.annualRevenue >= 150000 && input.timeInBusiness >= 12 && input.creditScore >= 640) {
+  // Lead Stack Media Business Financing (All Industries)
+  if (input.annualRevenue >= 120000 && input.timeInBusiness >= 3 && input.creditScore >= 550) {
     programs.push({
-      name: 'SBA Equipment Financing',
-      amount: '$25,000 - $5,000,000',
-      approval: 'Real-time API Integration',
+      name: 'Lead Stack Business Financing',
+      amount: '$5,000 - $2,000,000',
+      approval: 'High-Commission Lead Generation',
       status: 'QUALIFIED',
       requirements: [
-        '$150,000 annual revenue minimum',
-        '12 months minimum in business',
-        '640+ FICO score required',
-        'API-powered real-time tracking'
+        '$10,000 monthly revenue minimum',
+        '3 months minimum in business',
+        '550+ credit score required',
+        '90% commission to broker'
       ],
-      applicationUrl: `https://www.liveoak.bank/apply?broker=nicholas_kremers&program=sba_equipment`
+      applicationUrl: `https://www.leadstackmedia.com/apply?broker=nicholas_kremers`
+    });
+  }
+
+  // General Business Working Capital
+  if (input.annualRevenue >= 100000 && input.timeInBusiness >= 6 && input.creditScore >= 500) {
+    programs.push({
+      name: 'Working Capital Loan',
+      amount: '$10,000 - $500,000',
+      approval: '24-48 Hour Decisions',
+      status: 'QUALIFIED',
+      requirements: [
+        '$100,000 annual revenue minimum',
+        '6 months minimum in business',
+        '500+ credit score required',
+        'Flexible repayment terms'
+      ],
+      applicationUrl: `https://www.lendio.com/apply?broker=nicholas_kremers&program=working_capital`
+    });
+  }
+
+  // Equipment Financing (All Industries)
+  if (input.annualRevenue >= 120000 && input.timeInBusiness >= 6 && input.creditScore >= 550) {
+    programs.push({
+      name: 'Equipment Financing',
+      amount: '$15,000 - $5,000,000',
+      approval: '1-3 Days with High Commission',
+      status: 'QUALIFIED',
+      requirements: [
+        '$120,000 annual revenue minimum',
+        '6 months minimum in business',
+        '550+ FICO score required',
+        'Equipment serves as collateral'
+      ],
+      applicationUrl: `https://www.credibly.com/apply?broker=nicholas_kremers&program=equipment`
     });
   }
 

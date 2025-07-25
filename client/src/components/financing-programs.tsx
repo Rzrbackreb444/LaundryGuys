@@ -141,7 +141,7 @@ export default function FinancingPrograms() {
         <div className="text-center mb-16">
           <h2 className="text-4xl font-bold text-gray-900 mb-4">Professional Financing Solutions</h2>
           <p className="text-xl text-gray-600 max-w-3xl mx-auto">
-            Specialized laundromat financing through high-commission platforms with easy requirements: Credibly (500 credit, 6 months business), Lead Stack Media (90% commission), and Lendio's dedicated laundromat marketplace
+            Complete business and laundromat financing through high-commission platforms with easy requirements: Credibly (500 credit, 6 months business), Lead Stack Media (90% commission), covering equipment, working capital, expansion, and commercial real estate
           </p>
           <div className="flex justify-center items-center space-x-6 mt-6">
             <div className="flex items-center space-x-2 bg-green-50 px-4 py-2 rounded-full">
