@@ -1,97 +1,20 @@
-import { sql } from "drizzle-orm";
-import { pgTable, text, varchar, integer, timestamp, boolean, decimal, jsonb, index } from "drizzle-orm/pg-core";
+import { sql } from 'drizzle-orm';
+import {
+  index,
+  jsonb,
+  pgTable,
+  timestamp,
+  varchar,
+  text,
+  integer,
+  decimal,
+  boolean,
+  uuid,
+} from "drizzle-orm/pg-core";
 import { createInsertSchema } from "drizzle-zod";
 import { z } from "zod";
 
-// User authentication and management
-export const users = pgTable("users", {
-  id: varchar("id").primaryKey().default(sql`gen_random_uuid()`),
-  email: varchar("email").unique().notNull(),
-  stripeCustomerId: varchar("stripe_customer_id"),
-  subscriptionStatus: varchar("subscription_status").default("inactive"), // active, inactive, cancelled
-  subscriptionTier: varchar("subscription_tier"), // starter, professional, enterprise
-  creditsRemaining: integer("credits_remaining").default(0),
-  createdAt: timestamp("created_at").defaultNow(),
-  updatedAt: timestamp("updated_at").defaultNow(),
-});
-
-// Location analysis requests
-export const locationAnalyses = pgTable("location_analyses", {
-  id: varchar("id").primaryKey().default(sql`gen_random_uuid()`),
-  userId: varchar("user_id").references(() => users.id),
-  address: text("address").notNull(),
-  city: text("city").notNull(),
-  state: text("state").notNull(),
-  zipCode: text("zip_code").notNull(),
-  status: varchar("status").default("pending"), // pending, processing, completed, failed
-  
-  // Analysis results
-  populationDensity: integer("population_density"),
-  medianIncome: integer("median_income"),
-  rentalPercentage: decimal("rental_percentage", { precision: 5, scale: 2 }),
-  competitorCount: integer("competitor_count"),
-  overallScore: integer("overall_score"), // 0-100
-  recommendation: text("recommendation"),
-  analysisData: jsonb("analysis_data"), // Full demographic data
-  
-  creditsUsed: integer("credits_used").default(25),
-  createdAt: timestamp("created_at").defaultNow(),
-});
-
-// Stripe payment tracking
-export const payments = pgTable("payments", {
-  id: varchar("id").primaryKey().default(sql`gen_random_uuid()`),
-  userId: varchar("user_id").references(() => users.id),
-  stripePaymentId: varchar("stripe_payment_id"),
-  amount: integer("amount"), // in cents
-  creditsAdded: integer("credits_added"),
-  status: varchar("status"), // succeeded, failed, pending
-  createdAt: timestamp("created_at").defaultNow(),
-});
-
-// Simple contact form for general inquiries
-export const contactRequests = pgTable("contact_requests", {
-  id: varchar("id").primaryKey().default(sql`gen_random_uuid()`),
-  name: text("name").notNull(),
-  email: text("email").notNull(),
-  subject: text("subject").notNull(),
-  message: text("message").notNull(),
-  createdAt: timestamp("created_at").defaultNow(),
-});
-
-// Funding applications (for multi-tier lending network integration)
-export const fundingApplications = pgTable("funding_applications", {
-  id: varchar("id").primaryKey().default(sql`gen_random_uuid()`),
-  userId: varchar("user_id").references(() => users.id),
-  businessName: text("business_name").notNull(),
-  requestedAmount: integer("requested_amount").notNull(),
-  businessRevenue: integer("business_revenue"),
-  creditScore: integer("credit_score"),
-  businessType: varchar("business_type").default("laundromat"),
-  timeInBusiness: integer("time_in_business"),
-  status: varchar("status").default("pending"), // pending, approved, rejected, funded
-  partnerRecommended: varchar("partner_recommended"), // Levr, LendingClub, Lendflow, etc
-  applicationData: jsonb("application_data"),
-  createdAt: timestamp("created_at").defaultNow(),
-});
-
-// Marketplace inquiries (equipment, businesses for sale)
-export const marketplaceInquiries = pgTable("marketplace_inquiries", {
-  id: varchar("id").primaryKey().default(sql`gen_random_uuid()`),
-  userId: varchar("user_id").references(() => users.id),
-  inquiryType: varchar("inquiry_type").notNull(), // equipment, business-for-sale, consulting
-  contactName: text("contact_name").notNull(),
-  contactEmail: text("contact_email").notNull(),
-  contactPhone: text("contact_phone"),
-  message: text("message"),
-  budget: integer("budget"),
-  timeline: varchar("timeline"),
-  location: text("location"),
-  status: varchar("status").default("new"),
-  createdAt: timestamp("created_at").defaultNow(),
-});
-
-// Session storage for authentication
+// Session storage table (required for authentication)
 export const sessions = pgTable(
   "sessions",
   {
@@ -102,57 +25,184 @@ export const sessions = pgTable(
   (table) => [index("IDX_session_expire").on(table.expire)],
 );
 
-// Schema exports
-export const insertUserSchema = createInsertSchema(users).omit({
-  id: true,
-  createdAt: true,
-  updatedAt: true,
+// User storage table
+export const users = pgTable("users", {
+  id: uuid("id").primaryKey().default(sql`gen_random_uuid()`),
+  email: varchar("email", { length: 255 }).unique(),
+  firstName: varchar("first_name", { length: 100 }),
+  lastName: varchar("last_name", { length: 100 }),
+  profileImageUrl: text("profile_image_url"),
+  businessName: varchar("business_name", { length: 200 }),
+  phone: varchar("phone", { length: 20 }),
+  createdAt: timestamp("created_at").defaultNow(),
+  updatedAt: timestamp("updated_at").defaultNow(),
 });
 
-export const insertLocationAnalysisSchema = createInsertSchema(locationAnalyses).omit({
-  id: true,
-  userId: true,
-  status: true,
-  populationDensity: true,
-  medianIncome: true,
-  rentalPercentage: true,
-  competitorCount: true,
-  overallScore: true,
-  recommendation: true,
-  analysisData: true,
-  creditsUsed: true,
-  createdAt: true,
+// Business projects table - central to the platform
+export const businessProjects = pgTable("business_projects", {
+  id: uuid("id").primaryKey().default(sql`gen_random_uuid()`),
+  userId: uuid("user_id").references(() => users.id).notNull(),
+  name: varchar("name", { length: 200 }).notNull(),
+  type: varchar("type", { length: 50 }).notNull(), // 'location_analysis', 'funding', 'equipment', etc.
+  status: varchar("status", { length: 50 }).notNull().default('in_progress'), // 'in_progress', 'completed', 'on_hold'
+  progress: integer("progress").default(0), // 0-100
+  priority: varchar("priority", { length: 20 }).default('medium'), // 'low', 'medium', 'high'
+  dueDate: timestamp("due_date"),
+  data: jsonb("data"), // Flexible storage for project-specific data
+  createdAt: timestamp("created_at").defaultNow(),
+  updatedAt: timestamp("updated_at").defaultNow(),
 });
 
-export const insertPaymentSchema = createInsertSchema(payments).omit({
-  id: true,
-  createdAt: true,
+// Location analysis table
+export const locationAnalyses = pgTable("location_analyses", {
+  id: uuid("id").primaryKey().default(sql`gen_random_uuid()`),
+  userId: uuid("user_id").references(() => users.id).notNull(),
+  projectId: uuid("project_id").references(() => businessProjects.id),
+  address: text("address").notNull(),
+  city: varchar("city", { length: 100 }).notNull(),
+  state: varchar("state", { length: 50 }).notNull(),
+  zipCode: varchar("zip_code", { length: 10 }).notNull(),
+  
+  // Demographic data
+  population: integer("population"),
+  medianIncome: decimal("median_income", { precision: 10, scale: 2 }),
+  rentedHouseholds: decimal("rented_households", { precision: 5, scale: 2 }),
+  competitorCount: integer("competitor_count"),
+  
+  // Scoring
+  overallScore: decimal("overall_score", { precision: 3, scale: 1 }),
+  populationScore: decimal("population_score", { precision: 3, scale: 1 }),
+  incomeScore: decimal("income_score", { precision: 3, scale: 1 }),
+  competitionScore: decimal("competition_score", { precision: 3, scale: 1 }),
+  
+  // Results
+  recommendation: varchar("recommendation", { length: 50 }), // 'excellent', 'good', 'fair', 'poor'
+  monthlyRevenueEstimate: decimal("monthly_revenue_estimate", { precision: 10, scale: 2 }),
+  
+  createdAt: timestamp("created_at").defaultNow(),
+  updatedAt: timestamp("updated_at").defaultNow(),
 });
 
-export const insertContactRequestSchema = createInsertSchema(contactRequests).omit({
-  id: true,
-  createdAt: true,
+// Equipment configurations
+export const equipmentConfigurations = pgTable("equipment_configurations", {
+  id: uuid("id").primaryKey().default(sql`gen_random_uuid()`),
+  userId: uuid("user_id").references(() => users.id).notNull(),
+  projectId: uuid("project_id").references(() => businessProjects.id),
+  
+  // Configuration details
+  storeSize: integer("store_size").notNull(),
+  washerCount: integer("washer_count").notNull(),
+  dryerCount: integer("dryer_count").notNull(),
+  equipmentTier: varchar("equipment_tier", { length: 20 }).notNull(), // 'standard', 'premium'
+  
+  // Calculated costs
+  washerCost: decimal("washer_cost", { precision: 10, scale: 2 }),
+  dryerCost: decimal("dryer_cost", { precision: 10, scale: 2 }),
+  installationCost: decimal("installation_cost", { precision: 10, scale: 2 }),
+  utilityCost: decimal("utility_cost", { precision: 10, scale: 2 }),
+  totalCost: decimal("total_cost", { precision: 10, scale: 2 }),
+  
+  // ROI calculations
+  monthlyRevenue: decimal("monthly_revenue", { precision: 10, scale: 2 }),
+  annualRevenue: decimal("annual_revenue", { precision: 10, scale: 2 }),
+  netIncome: decimal("net_income", { precision: 10, scale: 2 }),
+  roi: decimal("roi", { precision: 5, scale: 2 }),
+  paybackMonths: decimal("payback_months", { precision: 5, scale: 1 }),
+  
+  createdAt: timestamp("created_at").defaultNow(),
+  updatedAt: timestamp("updated_at").defaultNow(),
 });
 
+// Funding applications
+export const fundingApplications = pgTable("funding_applications", {
+  id: uuid("id").primaryKey().default(sql`gen_random_uuid()`),
+  userId: uuid("user_id").references(() => users.id).notNull(),
+  projectId: uuid("project_id").references(() => businessProjects.id),
+  
+  // Application details
+  lenderType: varchar("lender_type", { length: 50 }).notNull(), // 'levr', 'lendingclub', 'lendflow', etc.
+  loanAmount: decimal("loan_amount", { precision: 12, scale: 2 }).notNull(),
+  loanPurpose: varchar("loan_purpose", { length: 100 }).notNull(),
+  businessRevenue: decimal("business_revenue", { precision: 12, scale: 2 }),
+  creditScore: integer("credit_score"),
+  
+  // Application status
+  status: varchar("status", { length: 50 }).default('draft'), // 'draft', 'submitted', 'approved', 'denied'
+  submittedAt: timestamp("submitted_at"),
+  responseDate: timestamp("response_date"),
+  
+  // Terms if approved
+  approvedAmount: decimal("approved_amount", { precision: 12, scale: 2 }),
+  interestRate: decimal("interest_rate", { precision: 5, scale: 3 }),
+  termMonths: integer("term_months"),
+  
+  createdAt: timestamp("created_at").defaultNow(),
+  updatedAt: timestamp("updated_at").defaultNow(),
+});
+
+// Consultation requests
+export const consultationRequests = pgTable("consultation_requests", {
+  id: uuid("id").primaryKey().default(sql`gen_random_uuid()`),
+  userId: uuid("user_id").references(() => users.id).notNull(),
+  
+  // Request details
+  consultationType: varchar("consultation_type", { length: 50 }).notNull(), // 'business_plan', 'site_selection', 'operations', etc.
+  urgency: varchar("urgency", { length: 20 }).default('medium'), // 'low', 'medium', 'high'
+  budget: varchar("budget", { length: 50 }), // '$2500-5000', '$5000-10000', etc.
+  
+  // Contact preferences
+  preferredContact: varchar("preferred_contact", { length: 20 }).default('email'), // 'email', 'phone', 'video'
+  availableHours: varchar("available_hours", { length: 100 }),
+  
+  // Request details
+  description: text("description"),
+  specificQuestions: text("specific_questions"),
+  
+  // Status
+  status: varchar("status", { length: 50 }).default('pending'), // 'pending', 'scheduled', 'completed'
+  scheduledDate: timestamp("scheduled_date"),
+  
+  createdAt: timestamp("created_at").defaultNow(),
+  updatedAt: timestamp("updated_at").defaultNow(),
+});
+
+// Document library access
+export const documentAccess = pgTable("document_access", {
+  id: uuid("id").primaryKey().default(sql`gen_random_uuid()`),
+  userId: uuid("user_id").references(() => users.id).notNull(),
+  documentId: varchar("document_id", { length: 100 }).notNull(), // Internal document identifier
+  accessType: varchar("access_type", { length: 20 }).notNull(), // 'purchased', 'included', 'preview'
+  purchasePrice: decimal("purchase_price", { precision: 8, scale: 2 }),
+  accessedAt: timestamp("accessed_at").defaultNow(),
+  createdAt: timestamp("created_at").defaultNow(),
+});
+
+// Insert schemas
+export const insertUser = createInsertSchema(users);
+export const insertBusinessProject = createInsertSchema(businessProjects);
+export const insertLocationAnalysis = createInsertSchema(locationAnalyses);
+export const insertEquipmentConfiguration = createInsertSchema(equipmentConfigurations);
+export const insertFundingApplication = createInsertSchema(fundingApplications);
+export const insertConsultationRequest = createInsertSchema(consultationRequests);
+export const insertDocumentAccess = createInsertSchema(documentAccess);
+
+// Select types
 export type User = typeof users.$inferSelect;
-export type InsertUser = z.infer<typeof insertUserSchema>;
+export type BusinessProject = typeof businessProjects.$inferSelect;
 export type LocationAnalysis = typeof locationAnalyses.$inferSelect;
-export type InsertLocationAnalysis = z.infer<typeof insertLocationAnalysisSchema>;
-export type Payment = typeof payments.$inferSelect;
-export type InsertPayment = z.infer<typeof insertPaymentSchema>;
-export type ContactRequest = typeof contactRequests.$inferSelect;
-export type InsertContactRequest = z.infer<typeof insertContactRequestSchema>;
-
-export const insertFundingApplicationSchema = createInsertSchema(fundingApplications).omit({
-  id: true,
-  createdAt: true,
-});
+export type EquipmentConfiguration = typeof equipmentConfigurations.$inferSelect;
 export type FundingApplication = typeof fundingApplications.$inferSelect;
-export type InsertFundingApplication = z.infer<typeof insertFundingApplicationSchema>;
+export type ConsultationRequest = typeof consultationRequests.$inferSelect;
+export type DocumentAccess = typeof documentAccess.$inferSelect;
 
-export const insertMarketplaceInquirySchema = createInsertSchema(marketplaceInquiries).omit({
-  id: true,
-  createdAt: true,
-});
-export type MarketplaceInquiry = typeof marketplaceInquiries.$inferSelect;
-export type InsertMarketplaceInquiry = z.infer<typeof insertMarketplaceInquirySchema>;
+// Insert types
+export type InsertUser = z.infer<typeof insertUser>;
+export type InsertBusinessProject = z.infer<typeof insertBusinessProject>;
+export type InsertLocationAnalysis = z.infer<typeof insertLocationAnalysis>;
+export type InsertEquipmentConfiguration = z.infer<typeof insertEquipmentConfiguration>;
+export type InsertFundingApplication = z.infer<typeof insertFundingApplication>;
+export type InsertConsultationRequest = z.infer<typeof insertConsultationRequest>;
+export type InsertDocumentAccess = z.infer<typeof insertDocumentAccess>;
+
+// For authentication compatibility
+export type UpsertUser = typeof users.$inferInsert;

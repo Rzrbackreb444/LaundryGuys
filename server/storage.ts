@@ -1,155 +1,214 @@
-import { 
+import {
   users,
+  businessProjects,
   locationAnalyses,
-  payments,
-  contactRequests,
-  type User, 
-  type InsertUser,
-  type LocationAnalysis, 
+  equipmentConfigurations,
+  fundingApplications,
+  consultationRequests,
+  documentAccess,
+  type User,
+  type BusinessProject,
+  type LocationAnalysis,
+  type EquipmentConfiguration,
+  type FundingApplication,
+  type ConsultationRequest,
+  type DocumentAccess,
+  type UpsertUser,
+  type InsertBusinessProject,
   type InsertLocationAnalysis,
-  type Payment,
-  type InsertPayment,
-  type ContactRequest,
-  type InsertContactRequest
+  type InsertEquipmentConfiguration,
+  type InsertFundingApplication,
+  type InsertConsultationRequest,
+  type InsertDocumentAccess,
 } from "@shared/schema";
-import { randomUUID } from "crypto";
+import { db } from "./db";
+import { eq, desc, and } from "drizzle-orm";
 
+// Interface for storage operations
 export interface IStorage {
-  // User management
-  createUser(user: InsertUser): Promise<User>;
-  getUserById(id: string): Promise<User | undefined>;
-  getUserByEmail(email: string): Promise<User | undefined>;
-  updateUserCredits(id: string, credits: number): Promise<User>;
+  // User operations (required for authentication)
+  getUser(id: string): Promise<User | undefined>;
+  upsertUser(user: UpsertUser): Promise<User>;
   
-  // Location analysis
-  createLocationAnalysis(analysis: any): Promise<LocationAnalysis>;
-  getLocationAnalysesByUser(userId: string): Promise<LocationAnalysis[]>;
-  getLocationAnalysisById(id: string): Promise<LocationAnalysis | undefined>;
+  // Business project operations
+  getUserProjects(userId: string): Promise<BusinessProject[]>;
+  createProject(project: InsertBusinessProject): Promise<BusinessProject>;
+  updateProjectProgress(projectId: string, progress: number, status?: string): Promise<BusinessProject>;
   
-  // Payment tracking
-  createPayment(payment: InsertPayment): Promise<Payment>;
-  getPaymentsByUser(userId: string): Promise<Payment[]>;
+  // Location analysis operations
+  createLocationAnalysis(analysis: InsertLocationAnalysis): Promise<LocationAnalysis>;
+  getUserLocationAnalyses(userId: string): Promise<LocationAnalysis[]>;
   
-  // Contact requests
-  createContactRequest(request: any): Promise<ContactRequest>;
-  getContactRequests(): Promise<ContactRequest[]>;
+  // Equipment configuration operations
+  createEquipmentConfiguration(config: InsertEquipmentConfiguration): Promise<EquipmentConfiguration>;
+  getUserEquipmentConfigurations(userId: string): Promise<EquipmentConfiguration[]>;
+  
+  // Funding application operations
+  createFundingApplication(application: InsertFundingApplication): Promise<FundingApplication>;
+  getUserFundingApplications(userId: string): Promise<FundingApplication[]>;
+  updateFundingApplicationStatus(applicationId: string, status: string, responseData?: any): Promise<FundingApplication>;
+  
+  // Consultation request operations
+  createConsultationRequest(request: InsertConsultationRequest): Promise<ConsultationRequest>;
+  getUserConsultationRequests(userId: string): Promise<ConsultationRequest[]>;
+  
+  // Document access operations
+  createDocumentAccess(access: InsertDocumentAccess): Promise<DocumentAccess>;
+  getUserDocumentAccess(userId: string): Promise<DocumentAccess[]>;
 }
 
-export class MemStorage implements IStorage {
-  private users: Map<string, User>;
-  private locationAnalyses: Map<string, LocationAnalysis>;
-  private payments: Map<string, Payment>;
-  private contactRequests: Map<string, ContactRequest>;
-
-  constructor() {
-    this.users = new Map();
-    this.locationAnalyses = new Map();
-    this.payments = new Map();
-    this.contactRequests = new Map();
-  }
-
-  // User management
-  async createUser(userData: InsertUser): Promise<User> {
-    const user: User = {
-      id: randomUUID(),
-      ...userData,
-      stripeCustomerId: null,
-      subscriptionStatus: "inactive",
-      subscriptionTier: null,
-      creditsRemaining: 0,
-      createdAt: new Date(),
-      updatedAt: new Date(),
-    };
-    this.users.set(user.id, user);
+export class DatabaseStorage implements IStorage {
+  // User operations
+  async getUser(id: string): Promise<User | undefined> {
+    const [user] = await db.select().from(users).where(eq(users.id, id));
     return user;
   }
 
-  async getUserById(id: string): Promise<User | undefined> {
-    return this.users.get(id);
+  async upsertUser(userData: UpsertUser): Promise<User> {
+    const [user] = await db
+      .insert(users)
+      .values(userData)
+      .onConflictDoUpdate({
+        target: users.id,
+        set: {
+          ...userData,
+          updatedAt: new Date(),
+        },
+      })
+      .returning();
+    return user;
   }
 
-  async getUserByEmail(email: string): Promise<User | undefined> {
-    return Array.from(this.users.values()).find(user => user.email === email);
+  // Business project operations
+  async getUserProjects(userId: string): Promise<BusinessProject[]> {
+    return await db
+      .select()
+      .from(businessProjects)
+      .where(eq(businessProjects.userId, userId))
+      .orderBy(desc(businessProjects.updatedAt));
   }
 
-  async updateUserCredits(id: string, credits: number): Promise<User> {
-    const user = this.users.get(id);
-    if (!user) throw new Error("User not found");
+  async createProject(project: InsertBusinessProject): Promise<BusinessProject> {
+    const [newProject] = await db
+      .insert(businessProjects)
+      .values(project)
+      .returning();
+    return newProject;
+  }
+
+  async updateProjectProgress(projectId: string, progress: number, status?: string): Promise<BusinessProject> {
+    const updateData: any = { progress, updatedAt: new Date() };
+    if (status) updateData.status = status;
     
-    const updatedUser = { ...user, creditsRemaining: credits, updatedAt: new Date() };
-    this.users.set(id, updatedUser);
-    return updatedUser;
+    const [project] = await db
+      .update(businessProjects)
+      .set(updateData)
+      .where(eq(businessProjects.id, projectId))
+      .returning();
+    return project;
   }
 
-  // Location analysis
-  async createLocationAnalysis(analysisData: any): Promise<LocationAnalysis> {
-    const analysis: LocationAnalysis = {
-      id: analysisData.id || randomUUID(),
-      userId: analysisData.userId,
-      address: analysisData.address,
-      city: analysisData.city,
-      state: analysisData.state,
-      zipCode: analysisData.zipCode,
-      status: analysisData.status || "pending",
-      populationDensity: analysisData.populationDensity,
-      medianIncome: analysisData.medianIncome,
-      rentalPercentage: analysisData.rentalPercentage?.toString(),
-      competitorCount: analysisData.competitorCount,
-      overallScore: analysisData.overallScore,
-      recommendation: analysisData.recommendation,
-      analysisData: analysisData.analysisData,
-      creditsUsed: analysisData.creditsUsed || 25,
-      createdAt: analysisData.createdAt || new Date(),
-    };
-    this.locationAnalyses.set(analysis.id, analysis);
-    return analysis;
+  // Location analysis operations
+  async createLocationAnalysis(analysis: InsertLocationAnalysis): Promise<LocationAnalysis> {
+    const [newAnalysis] = await db
+      .insert(locationAnalyses)
+      .values(analysis)
+      .returning();
+    return newAnalysis;
   }
 
-  async getLocationAnalysesByUser(userId: string): Promise<LocationAnalysis[]> {
-    return Array.from(this.locationAnalyses.values())
-      .filter(analysis => analysis.userId === userId)
-      .sort((a, b) => new Date(b.createdAt).getTime() - new Date(a.createdAt).getTime());
+  async getUserLocationAnalyses(userId: string): Promise<LocationAnalysis[]> {
+    return await db
+      .select()
+      .from(locationAnalyses)
+      .where(eq(locationAnalyses.userId, userId))
+      .orderBy(desc(locationAnalyses.createdAt));
   }
 
-  async getLocationAnalysisById(id: string): Promise<LocationAnalysis | undefined> {
-    return this.locationAnalyses.get(id);
+  // Equipment configuration operations
+  async createEquipmentConfiguration(config: InsertEquipmentConfiguration): Promise<EquipmentConfiguration> {
+    const [newConfig] = await db
+      .insert(equipmentConfigurations)
+      .values(config)
+      .returning();
+    return newConfig;
   }
 
-  // Payment tracking
-  async createPayment(paymentData: InsertPayment): Promise<Payment> {
-    const payment: Payment = {
-      id: randomUUID(),
-      ...paymentData,
-      createdAt: new Date(),
-    };
-    this.payments.set(payment.id, payment);
-    return payment;
+  async getUserEquipmentConfigurations(userId: string): Promise<EquipmentConfiguration[]> {
+    return await db
+      .select()
+      .from(equipmentConfigurations)
+      .where(eq(equipmentConfigurations.userId, userId))
+      .orderBy(desc(equipmentConfigurations.createdAt));
   }
 
-  async getPaymentsByUser(userId: string): Promise<Payment[]> {
-    return Array.from(this.payments.values())
-      .filter(payment => payment.userId === userId)
-      .sort((a, b) => new Date(b.createdAt).getTime() - new Date(a.createdAt).getTime());
+  // Funding application operations
+  async createFundingApplication(application: InsertFundingApplication): Promise<FundingApplication> {
+    const [newApplication] = await db
+      .insert(fundingApplications)
+      .values(application)
+      .returning();
+    return newApplication;
   }
 
-  // Contact requests
-  async createContactRequest(requestData: any): Promise<ContactRequest> {
-    const request: ContactRequest = {
-      id: requestData.id || randomUUID(),
-      name: requestData.name,
-      email: requestData.email,
-      subject: requestData.subject,
-      message: requestData.message,
-      createdAt: requestData.createdAt || new Date(),
-    };
-    this.contactRequests.set(request.id, request);
-    return request;
+  async getUserFundingApplications(userId: string): Promise<FundingApplication[]> {
+    return await db
+      .select()
+      .from(fundingApplications)
+      .where(eq(fundingApplications.userId, userId))
+      .orderBy(desc(fundingApplications.createdAt));
   }
 
-  async getContactRequests(): Promise<ContactRequest[]> {
-    return Array.from(this.contactRequests.values())
-      .sort((a, b) => new Date(b.createdAt).getTime() - new Date(a.createdAt).getTime());
+  async updateFundingApplicationStatus(applicationId: string, status: string, responseData?: any): Promise<FundingApplication> {
+    const updateData: any = { status, updatedAt: new Date() };
+    if (responseData) {
+      updateData.responseDate = new Date();
+      if (responseData.approvedAmount) updateData.approvedAmount = responseData.approvedAmount;
+      if (responseData.interestRate) updateData.interestRate = responseData.interestRate;
+      if (responseData.termMonths) updateData.termMonths = responseData.termMonths;
+    }
+    
+    const [application] = await db
+      .update(fundingApplications)
+      .set(updateData)
+      .where(eq(fundingApplications.id, applicationId))
+      .returning();
+    return application;
+  }
+
+  // Consultation request operations
+  async createConsultationRequest(request: InsertConsultationRequest): Promise<ConsultationRequest> {
+    const [newRequest] = await db
+      .insert(consultationRequests)
+      .values(request)
+      .returning();
+    return newRequest;
+  }
+
+  async getUserConsultationRequests(userId: string): Promise<ConsultationRequest[]> {
+    return await db
+      .select()
+      .from(consultationRequests)
+      .where(eq(consultationRequests.userId, userId))
+      .orderBy(desc(consultationRequests.createdAt));
+  }
+
+  // Document access operations
+  async createDocumentAccess(access: InsertDocumentAccess): Promise<DocumentAccess> {
+    const [newAccess] = await db
+      .insert(documentAccess)
+      .values(access)
+      .returning();
+    return newAccess;
+  }
+
+  async getUserDocumentAccess(userId: string): Promise<DocumentAccess[]> {
+    return await db
+      .select()
+      .from(documentAccess)
+      .where(eq(documentAccess.userId, userId))
+      .orderBy(desc(documentAccess.createdAt));
   }
 }
 
-export const storage = new MemStorage();
+export const storage = new DatabaseStorage();
