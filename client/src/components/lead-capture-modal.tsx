@@ -79,8 +79,8 @@ export default function LeadCaptureModal({
     onClose();
   };
 
-  const handleCallNow = () => {
-    window.location.href = 'tel:+14798834314';
+  const handleEmailContact = () => {
+    window.location.href = 'mailto:thelaundromatfb@gmail.com?subject=Financing Inquiry';
   };
 
   if (isSubmitted) {
