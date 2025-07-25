@@ -28,24 +28,21 @@ export function useAttributionTracking() {
   };
 }
 
-// Component to display autopilot system benefits
-export function AutopilotSystemBenefits() {
+// Component to display financing benefits
+export function FinancingAdvantages() {
   return (
-    <div className="bg-gradient-to-r from-green-50 to-teal-50 border border-green-200 rounded-lg p-4 my-6">
-      <h4 className="font-semibold text-green-800 mb-2">🚀 Autopilot Financing System</h4>
-      <div className="text-sm text-green-700 space-y-2">
+    <div className="bg-gradient-to-r from-blue-50 to-teal-50 border border-blue-200 rounded-lg p-4 my-6">
+      <h4 className="font-semibold text-blue-800 mb-2">Professional Financing Network</h4>
+      <div className="text-sm text-blue-700 space-y-2">
         <p>
-          <strong>Smart Application Routing:</strong>
+          <strong>Optimized Application Process:</strong>
         </p>
         <ul className="list-disc list-inside space-y-1 ml-2">
-          <li>Automated partner selection based on your qualifications</li>
-          <li>Priority consideration through established relationships</li>
-          <li>Application tracking prevents duplicate submissions</li>
-          <li>Optimal terms through strategic partnerships</li>
+          <li>Partner selection based on your qualifications</li>
+          <li>Streamlined processing through established relationships</li>
+          <li>Professional application coordination</li>
+          <li>Access to competitive terms and rates</li>
         </ul>
-        <p className="font-medium text-teal-700">
-          ⚡ <strong>Zero-Touch Process:</strong> Complete automation from application to funding
-        </p>
       </div>
     </div>
   );

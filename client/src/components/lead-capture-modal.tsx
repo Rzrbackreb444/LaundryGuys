@@ -101,7 +101,7 @@ export default function LeadCaptureModal({
             
             <div className="bg-teal-light p-4 rounded-lg">
               <p className="text-sm text-teal-dark">
-                <strong>Autopilot System Active:</strong> Your application is now tracked and attributed. Our system ensures you receive priority consideration and optimal terms through our established partnership network.
+                Your application has been prepared for priority processing with our preferred partner.
               </p>
             </div>
 
@@ -258,9 +258,9 @@ export default function LeadCaptureModal({
             />
           </div>
 
-          <div className="bg-green-50 border border-green-200 rounded-lg p-4">
-            <p className="text-sm text-green-800">
-              <strong>Autopilot Advantage:</strong> This information ensures optimal partner routing and attribution tracking. Your application receives priority consideration through our established partnerships.
+          <div className="bg-blue-50 border border-blue-200 rounded-lg p-4">
+            <p className="text-sm text-blue-800">
+              <strong>Secure Processing:</strong> Your information is used to match you with the best financing partner for your specific needs.
             </p>
           </div>
 

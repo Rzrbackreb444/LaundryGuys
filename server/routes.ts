@@ -25,16 +25,15 @@ export async function registerRoutes(app: Express): Promise<Server> {
       // Store lead in our system first
       const lead = await storage.createLead(leadData);
       
-      // Log lead for passive monitoring (no action required)
-      console.log(`💰 AUTOPILOT REVENUE: ${leadData.fullName || leadData.contactName}`);
-      console.log(`   💳 Amount: ${leadData.loanAmount || leadData.requestedAmount}`);
-      console.log(`   🎯 Partner: ${leadData.recommendedPartner || 'TBD'}`);
-      console.log(`   📧 Contact: ${leadData.email}`);
+      // Log lead capture
+      console.log(`New Application: ${leadData.fullName || leadData.contactName}`);
+      console.log(`Amount: ${leadData.loanAmount || leadData.requestedAmount}`);
+      console.log(`Partner: ${leadData.recommendedPartner || 'TBD'}`);
       
       res.json({
         success: true,
         trackingId: trackingId,
-        message: "Application optimized and ready for partner routing"
+        message: "Application prepared successfully"
       });
     } catch (error) {
       console.error("Error capturing lead:", error);

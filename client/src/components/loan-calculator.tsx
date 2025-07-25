@@ -6,7 +6,7 @@ import { Label } from "@/components/ui/label";
 import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from "@/components/ui/select";
 import { Calculator, DollarSign, TrendingUp, Clock, ExternalLink, Shield } from "lucide-react";
 import LeadCaptureModal from "./lead-capture-modal";
-import { AutopilotSystemBenefits, useAttributionTracking } from "./attribution-system";
+import { FinancingAdvantages, useAttributionTracking } from "./attribution-system";
 
 interface LoanCalculation {
   monthlyPayment: number;
@@ -305,14 +305,14 @@ export default function LoanCalculator() {
                   </div>
                 </div>
 
-                <div className="bg-yellow-50 border border-yellow-200 rounded-lg p-4">
-                  <p className="text-sm text-yellow-800">
+                <div className="bg-gray-50 border border-gray-200 rounded-lg p-4">
+                  <p className="text-sm text-gray-700">
                     <strong>Professional Estimates:</strong> Payment calculations based on current market rates and lending criteria. 
-                    Our consultation services are provided at no cost - we're compensated by lending partners upon successful funding.
+                    Consultation services provided at no cost to qualified applicants.
                   </p>
                 </div>
 
-                <AutopilotSystemBenefits />
+                <FinancingAdvantages />
 
                 <div className="text-center space-y-4">
                   <Button 

@@ -85,7 +85,7 @@ export default function HeroSection() {
             <span className="text-yellow-300">Financing Experts</span>
           </h1>
           <p className="text-xl md:text-2xl mb-8 max-w-3xl mx-auto leading-relaxed">
-            Automated financing solutions that leverage strategic partnerships and decades of industry expertise to transform laundromat opportunities into profitable enterprises - completely hands-free.
+            Strategic financing solutions that leverage established partnerships and decades of industry expertise to transform laundromat opportunities into profitable enterprises.
           </p>
           
           {/* Hero Stats Cards */}
