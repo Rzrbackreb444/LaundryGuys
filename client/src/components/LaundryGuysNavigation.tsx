@@ -58,6 +58,24 @@ export default function LaundryGuysNavigation() {
                 Consulting
               </Button>
             </Link>
+            <Link href="/ai-location">
+              <Button 
+                size="sm" 
+                variant={location === "/ai-location" ? "default" : "ghost"}
+                className={location === "/ai-location" ? "bg-amber-500 text-slate-900" : "text-slate-300 hover:text-amber-400"}
+              >
+                AI Location
+              </Button>
+            </Link>
+            <Link href="/ai-service">
+              <Button 
+                size="sm" 
+                variant={location === "/ai-service" ? "default" : "ghost"}
+                className={location === "/ai-service" ? "bg-amber-500 text-slate-900" : "text-slate-300 hover:text-amber-400"}
+              >
+                AI Service
+              </Button>
+            </Link>
           </div>
         </div>
       </div>
