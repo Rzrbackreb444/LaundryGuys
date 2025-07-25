@@ -76,6 +76,37 @@ export default function LaundryGuysNavigation() {
                 AI Service
               </Button>
             </Link>
+            <Link href="/credits">
+              <Button 
+                size="sm" 
+                variant={location === "/credits" ? "default" : "ghost"}
+                className={location === "/credits" ? "bg-amber-500 text-slate-900" : "text-slate-300 hover:text-amber-400"}
+              >
+                Credits
+              </Button>
+            </Link>
+          </div>
+          
+          {/* Marketplace Split */}
+          <div className="flex items-center space-x-2">
+            <Link href="/usa-market">
+              <Button 
+                size="sm" 
+                variant={location === "/usa-market" ? "default" : "outline"}
+                className={location === "/usa-market" ? "bg-red-600 text-white" : "border-slate-600 text-slate-300 hover:bg-slate-700"}
+              >
+                🇺🇸 USA Market
+              </Button>
+            </Link>
+            <Link href="/global-market">
+              <Button 
+                size="sm" 
+                variant={location === "/global-market" ? "default" : "outline"}
+                className={location === "/global-market" ? "bg-blue-600 text-white" : "border-slate-600 text-slate-300 hover:bg-slate-700"}
+              >
+                🌍 Global Market
+              </Button>
+            </Link>
           </div>
         </div>
       </div>

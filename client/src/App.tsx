@@ -12,18 +12,24 @@ import LaundryGuysMarketplace from "@/pages/LaundryGuysMarketplace";
 import ConsultingMarketplace from "@/pages/ConsultingMarketplace";
 import AILocationAnalysis from "@/pages/AILocationAnalysis";
 import AIServiceTech from "@/pages/AIServiceTech";
+import CreditsSystem from "@/pages/CreditsSystem";
+import USAMarketplace from "@/pages/USAMarketplace";
+import GlobalMarketplace from "@/pages/GlobalMarketplace";
 import LaundryGuysNavigation from "@/components/LaundryGuysNavigation";
 
 function Router() {
   return (
     <Switch>
-      <Route path="/" component={Home} />
-      <Route path="/laundryguys" component={LaundryGuysHome} />
+      <Route path="/" component={LaundryGuysHome} />
+      <Route path="/finance" component={Home} />
       <Route path="/equipment" component={EquipmentMarketplace} />
       <Route path="/marketplace" component={LaundryGuysMarketplace} />
       <Route path="/consulting" component={ConsultingMarketplace} />
       <Route path="/ai-location" component={AILocationAnalysis} />
       <Route path="/ai-service" component={AIServiceTech} />
+      <Route path="/credits" component={CreditsSystem} />
+      <Route path="/usa-market" component={USAMarketplace} />
+      <Route path="/global-market" component={GlobalMarketplace} />
       <Route path="/admin" component={Admin} />
       <Route component={NotFound} />
     </Switch>

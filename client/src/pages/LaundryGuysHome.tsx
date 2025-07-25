@@ -167,6 +167,7 @@ export default function LaundryGuysHome() {
               <Link href="/consulting" className="text-slate-300 hover:text-amber-400 transition-colors">Consulting</Link>
               <Link href="/ai-location" className="text-slate-300 hover:text-amber-400 transition-colors">AI Location</Link>
               <Link href="/ai-service" className="text-slate-300 hover:text-amber-400 transition-colors">AI Service</Link>
+              <Link href="/credits" className="text-slate-300 hover:text-amber-400 transition-colors">Credits</Link>
             </nav>
           </div>
         </div>
@@ -201,12 +202,23 @@ export default function LaundryGuysHome() {
           </div>
 
           <div className="flex flex-col sm:flex-row gap-4 justify-center">
-            <Button size="lg" className="bg-amber-500 hover:bg-amber-600 text-slate-900 font-semibold">
-              Start Your Empire <ArrowRight className="ml-2 h-5 w-5" />
-            </Button>
-            <Button size="lg" variant="outline" className="border-slate-600 text-slate-300 hover:bg-slate-800">
-              Watch Demo
-            </Button>
+            <div className="flex space-x-4">
+              <Link href="/usa-market">
+                <Button size="lg" className="bg-red-600 hover:bg-red-700 text-white font-semibold">
+                  🇺🇸 USA Market
+                </Button>
+              </Link>
+              <Link href="/global-market">
+                <Button size="lg" className="bg-blue-600 hover:bg-blue-700 text-white font-semibold">
+                  🌍 Global Market
+                </Button>
+              </Link>
+            </div>
+            <Link href="/credits">
+              <Button size="lg" className="bg-amber-500 hover:bg-amber-600 text-slate-900 font-semibold">
+                Get Credits <ArrowRight className="ml-2 h-5 w-5" />
+              </Button>
+            </Link>
           </div>
         </div>
       </section>
