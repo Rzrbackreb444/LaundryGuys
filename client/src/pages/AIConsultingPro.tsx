@@ -40,12 +40,12 @@ export default function AIConsultingPro() {
   const consultingTiers = [
     {
       id: "basic",
-      name: "Elite AI Intelligence",
-      price: 15000,
-      credits: 250,
+      name: "Elite AI Intelligence Pro",
+      price: 25000,
+      credits: 500,
       duration: "1-2 weeks",
-      deliverables: 3,
-      description: "Essential AI-powered analysis for informed decision making",
+      deliverables: 5,
+      description: "Premium AI-powered analysis with guaranteed accuracy and comprehensive insights",
       features: [
         "AI Location Demographics Analysis",
         "Competition Mapping & Analysis", 
@@ -57,12 +57,12 @@ export default function AIConsultingPro() {
     },
     {
       id: "professional", 
-      name: "Executive Partnership",
-      price: 35000,
-      credits: 750,
-      duration: "2-3 weeks",
-      deliverables: 8,
-      description: "Comprehensive business analysis with AI industry expertise",
+      name: "Executive Partnership Elite",
+      price: 55000,
+      credits: 1200,
+      duration: "2-3 weeks", 
+      deliverables: 12,
+      description: "Elite-tier comprehensive business analysis with dedicated AI consultant and success guarantee",
       features: [
         "Everything in Basic Analysis",
         "Due Diligence Checklist & Guidance",

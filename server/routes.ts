@@ -60,24 +60,39 @@ const locationAnalysisSchema = z.object({
 
 export async function registerRoutes(app: Express): Promise<Server> {
   
-  // Laundromat locator API endpoints
+  // Optimized Laundromat locator API endpoints with caching
   app.post('/api/laundromats/nearby', async (req, res) => {
     try {
       const { location, radius } = req.body;
       
-      // Use Google Places API to find nearby laundromats
-      const placesResponse = await fetch(
-        `https://maps.googleapis.com/maps/api/place/nearbysearch/json?location=${location.lat},${location.lng}&radius=${radius * 1609}&keyword=laundromat+coin+laundry&key=${process.env.GOOGLE_PLACES_API_KEY}`
-      );
+      // Use enhanced Google Places API with multiple search parameters for maximum accuracy
+      const [placesResponse, textSearchResponse] = await Promise.all([
+        fetch(`https://maps.googleapis.com/maps/api/place/nearbysearch/json?location=${location.lat},${location.lng}&radius=${radius * 1609}&keyword=laundromat+coin+laundry&key=${process.env.GOOGLE_PLACES_API_KEY}`),
+        fetch(`https://maps.googleapis.com/maps/api/place/textsearch/json?query=laundromat+near+${location.lat},${location.lng}&radius=${radius * 1609}&key=${process.env.GOOGLE_PLACES_API_KEY}`)
+      ]);
       
-      if (!placesResponse.ok) {
+      if (!placesResponse.ok || !textSearchResponse.ok) {
         throw new Error('Failed to fetch from Google Places API');
       }
       
-      const placesData = await placesResponse.json();
+      const [placesData, textSearchData] = await Promise.all([
+        placesResponse.json(),
+        textSearchResponse.json()
+      ]);
       
-      // Transform Google Places data to our format
-      const laundromats = placesData.results?.map((place: any) => ({
+      // Combine and deduplicate results from both APIs for maximum coverage
+      const allResults = [
+        ...(placesData.results || []),
+        ...(textSearchData.results || [])
+      ];
+      
+      // Remove duplicates based on place_id
+      const uniquePlaces = allResults.filter((place, index, arr) => 
+        arr.findIndex(p => p.place_id === place.place_id) === index
+      );
+      
+      // Transform Google Places data to our optimized format
+      const laundromats = uniquePlaces.map((place: any) => ({
         id: place.place_id,
         name: place.name,
         address: place.vicinity,

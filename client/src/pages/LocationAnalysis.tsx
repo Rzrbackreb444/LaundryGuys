@@ -9,46 +9,12 @@ import { Separator } from "@/components/ui/separator";
 import { MapPin, TrendingUp, Users, DollarSign, AlertCircle, CheckCircle, Clock } from "lucide-react";
 import { useForm } from "react-hook-form";
 import { zodResolver } from "@hookform/resolvers/zod";
-import { insertLocationAnalysisSchema, type InsertLocationAnalysis } from "@shared/schema";
+import { insertLocationAnalysis, type InsertLocationAnalysis } from "@shared/schema";
 import { useMutation } from "@tanstack/react-query";
 import { apiRequest } from "@/lib/queryClient";
 import { useToast } from "@/hooks/use-toast";
 
-const mockAnalysisResult = {
-  populationDensity: 8450,
-  medianIncome: 52000,
-  rentalPercentage: 68.5,
-  competitorCount: 3,
-  overallScore: 78,
-  recommendation: "Good location with strong rental demographics. Consider negotiating rent due to moderate competition.",
-  analysisData: {
-    demographics: {
-      totalPopulation: 42250,
-      households: 16800,
-      averageHouseholdSize: 2.51,
-      ageDistribution: {
-        "18-34": 28.5,
-        "35-54": 24.2,
-        "55+": 47.3
-      }
-    },
-    economic: {
-      unemploymentRate: 4.2,
-      povertyRate: 12.8,
-      housingCosts: {
-        medianRent: 1850,
-        medianHomeValue: 425000
-      }
-    },
-    competition: {
-      nearbyLaundromats: [
-        { name: "Quick Wash", distance: 0.8, size: "Large" },
-        { name: "Coin Laundry Plus", distance: 1.2, size: "Medium" },
-        { name: "Sparkle Clean", distance: 1.5, size: "Small" }
-      ]
-    }
-  }
-};
+// This will be replaced by real Census Bureau API data
 
 export default function LocationAnalysis() {
   const [analysisResult, setAnalysisResult] = useState<any>(null);
@@ -56,7 +22,7 @@ export default function LocationAnalysis() {
   const { toast } = useToast();
 
   const form = useForm<InsertLocationAnalysis>({
-    resolver: zodResolver(insertLocationAnalysisSchema),
+    resolver: zodResolver(insertLocationAnalysis),
     defaultValues: {
       address: "",
       city: "",
@@ -67,12 +33,15 @@ export default function LocationAnalysis() {
 
   const analysisMutation = useMutation({
     mutationFn: async (data: InsertLocationAnalysis) => {
-      return apiRequest("POST", "/api/location-analysis", data);
+      setIsAnalyzing(true);
+      const response = await apiRequest("POST", "/api/ai/analyze-location", data);
+      setIsAnalyzing(false);
+      return response;
     },
     onSuccess: (data) => {
       setAnalysisResult(data);
       toast({
-        title: "Analysis Complete",
+        title: "Elite AI Analysis Complete",
         description: "Your location analysis is ready!",
       });
     },
@@ -86,16 +55,7 @@ export default function LocationAnalysis() {
   });
 
   const onSubmit = async (data: InsertLocationAnalysis) => {
-    setIsAnalyzing(true);
-    // Simulate analysis time
-    setTimeout(() => {
-      setAnalysisResult(mockAnalysisResult);
-      setIsAnalyzing(false);
-      toast({
-        title: "Analysis Complete", 
-        description: "Your professional location analysis is ready!",
-      });
-    }, 3000);
+    analysisMutation.mutate(data);
   };
 
   const getScoreColor = (score: number) => {

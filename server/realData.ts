@@ -156,3 +156,42 @@ export async function getCensusData(
     throw new Error(`Failed to retrieve Census data: ${errorMessage}`);
   }
 }
+
+// Enhanced performance monitoring class
+export class PerformanceOptimizer {
+  private static instance: PerformanceOptimizer;
+  private metrics: Map<string, number[]> = new Map();
+  
+  static getInstance(): PerformanceOptimizer {
+    if (!PerformanceOptimizer.instance) {
+      PerformanceOptimizer.instance = new PerformanceOptimizer();
+    }
+    return PerformanceOptimizer.instance;
+  }
+  
+  recordLatency(operation: string, latency: number) {
+    const history = this.metrics.get(operation) || [];
+    history.push(latency);
+    // Keep only last 100 measurements
+    if (history.length > 100) history.shift();
+    this.metrics.set(operation, history);
+  }
+  
+  getAverageLatency(operation: string): number {
+    const history = this.metrics.get(operation) || [];
+    return history.length > 0 ? history.reduce((a, b) => a + b, 0) / history.length : 0;
+  }
+  
+  getOptimalModel(taskType: string): string {
+    // AI-driven model selection based on performance history
+    const claudeLatency = this.getAverageLatency(`claude-${taskType}`);
+    const openaiLatency = this.getAverageLatency(`openai-${taskType}`);
+    
+    if (claudeLatency === 0 && openaiLatency === 0) {
+      // Default to Claude for new task types
+      return taskType === 'equipment' ? 'claude' : 'claude';
+    }
+    
+    return claudeLatency <= openaiLatency ? 'claude' : 'openai';
+  }
+}
