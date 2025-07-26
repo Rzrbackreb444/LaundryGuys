@@ -4,13 +4,22 @@ import { Button } from "@/components/ui/button";
 import { Badge } from "@/components/ui/badge";
 import { NavigationMenu, NavigationMenuItem, NavigationMenuList } from "@/components/ui/navigation-menu";
 import { Sheet, SheetContent, SheetTrigger } from "@/components/ui/sheet";
-import { Menu, Target, LayoutDashboard, Building2, Phone, ChevronDown, Users, Zap, DollarSign } from "lucide-react";
+import { 
+  DropdownMenu, 
+  DropdownMenuContent, 
+  DropdownMenuItem, 
+  DropdownMenuSeparator, 
+  DropdownMenuTrigger 
+} from "@/components/ui/dropdown-menu";
+import { Menu, Target, LayoutDashboard, Building2, Phone, ChevronDown, Users, Zap, DollarSign, User, CreditCard, LogOut } from "lucide-react";
 import { TokenStatus } from "@/components/TokenStatus";
+import { useAuth } from "@/hooks/useAuth";
 import laundryGuysLogoPath from "@assets/Laundry Guys_1753516674471.png";
 
 export default function LaundryGuysNavigation() {
   const [location] = useLocation();
   const [isOpen, setIsOpen] = useState(false);
+  const { isAuthenticated, user, isLoading } = useAuth();
 
   const navigation = [
     { name: "Dashboard", href: "/" },
@@ -151,6 +160,51 @@ export default function LaundryGuysNavigation() {
                 {item.name}
               </Button>
             ))}
+          </div>
+
+          {/* Authentication Menu */}
+          <div className="flex items-center gap-3">
+            {isLoading ? (
+              <div className="animate-spin w-4 h-4 border-2 border-teal-400 border-t-transparent rounded-full"></div>
+            ) : isAuthenticated ? (
+              <DropdownMenu>
+                <DropdownMenuTrigger asChild>
+                  <Button variant="ghost" className="flex items-center gap-2 text-gray-700 hover:bg-gray-100">
+                    <User className="h-4 w-4" />
+                    <span className="hidden md:inline">{user?.firstName || user?.email?.split('@')[0] || 'Account'}</span>
+                    <ChevronDown className="h-4 w-4" />
+                  </Button>
+                </DropdownMenuTrigger>
+                <DropdownMenuContent align="end" className="w-48">
+                  <DropdownMenuItem asChild>
+                    <Link href="/dashboard" className="flex items-center gap-2">
+                      <LayoutDashboard className="h-4 w-4" />
+                      Dashboard
+                    </Link>
+                  </DropdownMenuItem>
+                  <DropdownMenuItem asChild>
+                    <Link href="/payments" className="flex items-center gap-2">
+                      <CreditCard className="h-4 w-4" />
+                      Payment History
+                    </Link>
+                  </DropdownMenuItem>
+                  <DropdownMenuSeparator />
+                  <DropdownMenuItem asChild>
+                    <a href="/api/logout" className="flex items-center gap-2 text-red-600">
+                      <LogOut className="h-4 w-4" />
+                      Sign Out
+                    </a>
+                  </DropdownMenuItem>
+                </DropdownMenuContent>
+              </DropdownMenu>
+            ) : (
+              <Link href="/api/login">
+                <Button className="bg-teal-600 hover:bg-teal-700 text-white">
+                  <User className="h-4 w-4 mr-2" />
+                  Sign In
+                </Button>
+              </Link>
+            )}
           </div>
 
           {/* Mobile Menu */}

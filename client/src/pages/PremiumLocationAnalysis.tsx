@@ -23,7 +23,8 @@ import {
   ShoppingCart,
   Zap,
   Award,
-  Search
+  Search,
+  CreditCard
 } from "lucide-react";
 import { Link } from "wouter";
 
@@ -232,23 +233,38 @@ export default function PremiumLocationAnalysis() {
                   </Select>
                 </div>
                 
-                <Button 
-                  onClick={handleAnalysis}
-                  disabled={!location.address || !location.city || !location.state || !location.zipCode || isAnalyzing}
-                  className="bg-blue-600 hover:bg-blue-700 text-white font-semibold px-8 py-3"
-                >
-                  {isAnalyzing ? (
-                    <>
-                      <Clock className="h-4 w-4 mr-2 animate-spin" />
-                      Analyzing Location...
-                    </>
-                  ) : (
-                    <>
-                      <Target className="h-4 w-4 mr-2" />
-                      Start Elite Intelligence Analysis ($1,299 value)
-                    </>
-                  )}
-                </Button>
+                <div className="space-y-4">
+                  <Button 
+                    onClick={handleAnalysis}
+                    disabled={!location.address || !location.city || !location.state || !location.zipCode || isAnalyzing}
+                    className="w-full bg-blue-600 hover:bg-blue-700 text-white font-semibold px-8 py-3"
+                  >
+                    {isAnalyzing ? (
+                      <>
+                        <Clock className="h-4 w-4 mr-2 animate-spin" />
+                        Analyzing Location...
+                      </>
+                    ) : (
+                      <>
+                        <Target className="h-4 w-4 mr-2" />
+                        Start Elite Intelligence Analysis ($1,299 value)
+                      </>
+                    )}
+                  </Button>
+                  
+                  <Link 
+                    href={`/checkout?amount=1299&service=${encodeURIComponent('Elite Location Intelligence Analysis')}&description=${encodeURIComponent('Professional location analysis with PEP methodology and market intelligence')}`}
+                    className="w-full"
+                  >
+                    <Button 
+                      variant="outline"
+                      className="w-full border-teal-500 text-teal-400 hover:bg-teal-500 hover:text-white"
+                    >
+                      <CreditCard className="h-4 w-4 mr-2" />
+                      Purchase Analysis Report ($1,299)
+                    </Button>
+                  </Link>
+                </div>
               </CardContent>
             </Card>
           )}

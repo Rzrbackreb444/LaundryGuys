@@ -7,9 +7,18 @@ import { setupAuth, isAuthenticated } from './replitAuth';
 import { getCensusData, DualAI, PerformanceOptimizer } from './realData';
 import tokenRoutes from './routes/tokens';
 import { registerEquipmentRoutes } from './routes/equipment';
+import Stripe from 'stripe';
 
 // Initialize performance monitoring
 const perfOptimizer = PerformanceOptimizer.getInstance();
+
+// Initialize Stripe
+if (!process.env.STRIPE_SECRET_KEY) {
+  throw new Error('Missing required Stripe secret: STRIPE_SECRET_KEY');
+}
+const stripe = new Stripe(process.env.STRIPE_SECRET_KEY, {
+  apiVersion: "2023-10-16",
+});
 
 const consultationRequestSchema = z.object({
   firstName: z.string().min(1),
@@ -180,6 +189,113 @@ export async function registerRoutes(app: Express): Promise<Server> {
       }
       console.error("Error creating consultation request:", error);
       res.status(500).json({ message: "Failed to create consultation request" });
+    }
+  });
+
+  // Stripe payment endpoints
+  app.post("/api/create-payment-intent", async (req, res) => {
+    try {
+      const { amount, currency = "usd", description } = req.body;
+      
+      if (!amount || amount < 50) { // Minimum $0.50
+        return res.status(400).json({ message: "Invalid amount. Minimum $0.50 required." });
+      }
+
+      const paymentIntent = await stripe.paymentIntents.create({
+        amount: Math.round(amount * 100), // Convert to cents
+        currency,
+        metadata: {
+          description: description || "Laundry Guys Platform Service"
+        }
+      });
+
+      res.json({ 
+        clientSecret: paymentIntent.client_secret,
+        paymentIntentId: paymentIntent.id
+      });
+    } catch (error: any) {
+      console.error("Payment intent creation error:", error);
+      res.status(500).json({ message: "Error creating payment intent: " + error.message });
+    }
+  });
+
+  // Stripe subscription endpoints for recurring services
+  app.post("/api/create-subscription", isAuthenticated, async (req, res) => {
+    try {
+      const { priceId, customerId } = req.body;
+      const userId = req.user.claims.sub;
+      
+      if (!priceId) {
+        return res.status(400).json({ message: "Price ID is required" });
+      }
+
+      // Get or create customer
+      let customer;
+      if (customerId) {
+        customer = await stripe.customers.retrieve(customerId);
+      } else {
+        const user = await storage.getUser(userId);
+        customer = await stripe.customers.create({
+          email: user?.email,
+          metadata: { userId }
+        });
+      }
+
+      const subscription = await stripe.subscriptions.create({
+        customer: customer.id,
+        items: [{ price: priceId }],
+        payment_behavior: 'default_incomplete',
+        expand: ['latest_invoice.payment_intent'],
+      });
+
+      res.json({
+        subscriptionId: subscription.id,
+        clientSecret: subscription.latest_invoice?.payment_intent?.client_secret,
+        customerId: customer.id
+      });
+    } catch (error: any) {
+      console.error("Subscription creation error:", error);
+      res.status(500).json({ message: "Error creating subscription: " + error.message });
+    }
+  });
+
+  // Get payment history for authenticated users
+  app.get("/api/payment-history", isAuthenticated, async (req, res) => {
+    try {
+      const userId = req.user.claims.sub;
+      const user = await storage.getUser(userId);
+      
+      if (!user?.email) {
+        return res.json({ payments: [] });
+      }
+
+      const customers = await stripe.customers.list({
+        email: user.email,
+        limit: 1
+      });
+
+      if (customers.data.length === 0) {
+        return res.json({ payments: [] });
+      }
+
+      const paymentIntents = await stripe.paymentIntents.list({
+        customer: customers.data[0].id,
+        limit: 50
+      });
+
+      const payments = paymentIntents.data.map(pi => ({
+        id: pi.id,
+        amount: pi.amount / 100,
+        currency: pi.currency,
+        status: pi.status,
+        created: new Date(pi.created * 1000),
+        description: pi.metadata.description || 'Platform Service'
+      }));
+
+      res.json({ payments });
+    } catch (error: any) {
+      console.error("Payment history error:", error);
+      res.status(500).json({ message: "Error fetching payment history: " + error.message });
     }
   });
   // Lead management endpoints

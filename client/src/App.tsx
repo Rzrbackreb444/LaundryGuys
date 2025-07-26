@@ -35,6 +35,9 @@ import TokenPricing from "@/pages/TokenPricing";
 import DualChoiceConfig from "@/pages/DualChoiceConfig";
 import EquipmentDiagnosticsPro from "@/pages/EquipmentDiagnosticsPro";
 import LaundryGuysNavigation from "@/components/LaundryGuysNavigation";
+import Checkout from "@/pages/Checkout";
+import PaymentSuccess from "@/pages/PaymentSuccess";
+import PaymentDashboard from "@/pages/PaymentDashboard";
 
 import Landing from "@/pages/Landing";
 import { useAuth } from "@/hooks/useAuth";
@@ -83,6 +86,9 @@ function Router() {
       <Route path="/parts-marketplace" component={PartsMarketplace} />
       <Route path="/laundry-locator" component={LaundryLocator} />
       <Route path="/dual-choice-config" component={DualChoiceConfig} />
+      <Route path="/checkout" component={Checkout} />
+      <Route path="/payment-success" component={PaymentSuccess} />
+      <Route path="/payments" component={PaymentDashboard} />
       <Route component={NotFound} />
     </Switch>
   );
