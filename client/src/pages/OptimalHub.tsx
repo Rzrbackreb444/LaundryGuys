@@ -32,82 +32,74 @@ export default function OptimalHub() {
         description="Complete laundromat business platform. AI diagnostics, expert consultation, equipment marketplace, and 65K+ owner community."
       />
       
-      {/* BADASS HERO */}
-      <div className="bg-gradient-to-br from-black via-slate-900 to-teal-900 text-white relative overflow-hidden">
-        <div className="absolute inset-0 bg-gradient-to-r from-teal-600/20 to-blue-600/20"></div>
-        <div className="container mx-auto px-4 py-24 relative z-10">
-          <div className="max-w-6xl mx-auto text-center">
-            <h1 className="text-6xl md:text-8xl font-bold mb-8 tracking-tight leading-tight">
-              Everything Laundry Business<br />
-              <span className="text-transparent bg-clip-text bg-gradient-to-r from-teal-400 via-blue-400 to-purple-400">
-                Complete Business
-              </span><br />
-              <span className="text-5xl md:text-6xl text-slate-200">Intelligence Hub</span>
+      {/* Clean Professional Hero */}
+      <div className="bg-white border-b">
+        <div className="container mx-auto px-4 py-16">
+          <div className="max-w-4xl mx-auto text-center">
+            <h1 className="text-5xl font-bold mb-6 text-slate-900">
+              Laundry Business Intelligence Platform
             </h1>
-            <p className="text-2xl text-slate-300 mb-12 leading-relaxed max-w-4xl mx-auto">
-              The complete business intelligence platform for the $19.77B commercial laundry industry.<br />
-              <span className="text-teal-400 font-semibold">Market Research • Location Intelligence • Equipment Marketplace • Financing Hub • Expert Network • Community</span>
+            <p className="text-xl text-slate-600 mb-12 leading-relaxed">
+              Complete business tools for the commercial laundry industry. Market research, equipment marketplace, financing options, and expert guidance.
             </p>
             
-            {/* Complete Business Intelligence Hub */}
-            <div className="grid md:grid-cols-3 lg:grid-cols-6 gap-4 max-w-7xl mx-auto mb-12">
+            {/* Main Platform Access */}
+            <div className="grid md:grid-cols-3 lg:grid-cols-6 gap-3 mb-8">
               <Link href="/industry-research">
-                <Button className="w-full h-20 bg-gradient-to-r from-blue-600 to-blue-500 hover:from-blue-700 hover:to-blue-600 text-lg font-semibold border-2 border-blue-400/50 shadow-lg shadow-blue-500/25 transform hover:scale-105 transition-all">
-                  <BarChart3 className="h-6 w-6 mr-2" />
-                  Market Intelligence
+                <Button variant="outline" className="w-full h-16 border-2 hover:bg-blue-50 hover:border-blue-300">
+                  <BarChart3 className="h-5 w-5 mr-2" />
+                  Market Research
                 </Button>
               </Link>
               <Link href="/digital-assistant">
-                <Button className="w-full h-20 bg-gradient-to-r from-teal-600 to-teal-500 hover:from-teal-700 hover:to-teal-600 text-lg font-semibold border-2 border-teal-400/50 shadow-lg shadow-teal-500/25 transform hover:scale-105 transition-all">
-                  <MessageSquare className="h-6 w-6 mr-2" />
+                <Button variant="outline" className="w-full h-16 border-2 hover:bg-teal-50 hover:border-teal-300">
+                  <MessageSquare className="h-5 w-5 mr-2" />
                   AI Diagnostics
                 </Button>
               </Link>
               <Link href="/equipment-marketplace">
-                <Button className="w-full h-20 bg-gradient-to-r from-purple-600 to-purple-500 hover:from-purple-700 hover:to-purple-600 text-lg font-semibold border-2 border-purple-400/50 shadow-lg shadow-purple-500/25 transform hover:scale-105 transition-all">
-                  <ShoppingCart className="h-6 w-6 mr-2" />
+                <Button variant="outline" className="w-full h-16 border-2 hover:bg-purple-50 hover:border-purple-300">
+                  <ShoppingCart className="h-5 w-5 mr-2" />
                   Equipment Hub
                 </Button>
               </Link>
               <Link href="/financing-hub">
-                <Button className="w-full h-20 bg-gradient-to-r from-green-600 to-green-500 hover:from-green-700 hover:to-green-600 text-lg font-semibold border-2 border-green-400/50 shadow-lg shadow-green-500/25 transform hover:scale-105 transition-all">
-                  <DollarSign className="h-6 w-6 mr-2" />
-                  Financing Hub
+                <Button variant="outline" className="w-full h-16 border-2 hover:bg-green-50 hover:border-green-300">
+                  <DollarSign className="h-5 w-5 mr-2" />
+                  Financing
                 </Button>
               </Link>
               <Link href="/real-estate-hub">
-                <Button className="w-full h-20 bg-gradient-to-r from-orange-600 to-orange-500 hover:from-orange-700 hover:to-orange-600 text-lg font-semibold border-2 border-orange-400/50 shadow-lg shadow-orange-500/25 transform hover:scale-105 transition-all">
-                  <Building2 className="h-6 w-6 mr-2" />
+                <Button variant="outline" className="w-full h-16 border-2 hover:bg-orange-50 hover:border-orange-300">
+                  <Building2 className="h-5 w-5 mr-2" />
                   Real Estate
                 </Button>
               </Link>
               <Link href="/consulting-marketplace">
-                <Button className="w-full h-20 bg-gradient-to-r from-pink-600 to-pink-500 hover:from-pink-700 hover:to-pink-600 text-lg font-semibold border-2 border-pink-400/50 shadow-lg shadow-pink-500/25 transform hover:scale-105 transition-all">
-                  <Users className="h-6 w-6 mr-2" />
-                  Expert Network
+                <Button variant="outline" className="w-full h-16 border-2 hover:bg-pink-50 hover:border-pink-300">
+                  <Users className="h-5 w-5 mr-2" />
+                  Experts
                 </Button>
               </Link>
             </div>
             
-            {/* Featured Success Journey */}
-            <div className="max-w-4xl mx-auto">
-              <Link href="/success-journey">
-                <Button className="w-full h-16 bg-gradient-to-r from-yellow-500 via-orange-500 to-red-500 hover:from-yellow-600 hover:via-orange-600 hover:to-red-600 text-xl font-bold text-white shadow-2xl transform hover:scale-105 transition-all">
-                  <Star className="h-6 w-6 mr-3" />
-                  Complete 8-Step Success Journey
-                  <ArrowRight className="h-6 w-6 ml-3" />
-                </Button>
-              </Link>
-            </div>
+            {/* Success Journey CTA */}
+            <Link href="/success-journey">
+              <Button className="bg-teal-600 hover:bg-teal-700 text-white px-8 py-3 text-lg mb-8">
+                <Star className="h-5 w-5 mr-2" />
+                Complete Success Journey
+                <ArrowRight className="h-5 w-5 ml-2" />
+              </Button>
+            </Link>
             
-            {/* Universal Search */}
+            {/* Search */}
             <div className="max-w-xl mx-auto relative">
               <Search className="absolute left-4 top-1/2 transform -translate-y-1/2 h-5 w-5 text-slate-400" />
               <Input
-                placeholder="Search anything..."
+                placeholder="Search tools and services..."
                 value={searchQuery}
                 onChange={(e) => setSearchQuery(e.target.value)}
-                className="pl-12 h-14 text-lg bg-slate-800 border-slate-700 text-white placeholder-slate-400"
+                className="pl-12 h-12 text-lg border-2"
               />
             </div>
           </div>
