@@ -4,7 +4,7 @@ import { Button } from "@/components/ui/button";
 import { Badge } from "@/components/ui/badge";
 import { NavigationMenu, NavigationMenuItem, NavigationMenuList } from "@/components/ui/navigation-menu";
 import { Sheet, SheetContent, SheetTrigger } from "@/components/ui/sheet";
-import { Menu, Target, LayoutDashboard, Building2, Phone, ChevronDown } from "lucide-react";
+import { Menu, Target, LayoutDashboard, Building2, Phone, ChevronDown, Users, Zap, DollarSign } from "lucide-react";
 import { TokenStatus } from "@/components/TokenStatus";
 import laundryGuysLogoPath from "@assets/Laundry Guys_1753516674471.png";
 
@@ -17,7 +17,7 @@ export default function LaundryGuysNavigation() {
     { 
       name: "Marketplace", 
       href: "/equipment", 
-      icon: "🏭",
+      icon: <Building2 className="h-5 w-5" />,
       description: "Equipment, Parts & Real Estate",
       subitems: [
         { name: "Equipment", href: "/equipment" },
@@ -28,7 +28,7 @@ export default function LaundryGuysNavigation() {
     { 
       name: "Business", 
       href: "/optimal-flow", 
-      icon: "📊",
+      icon: <Target className="h-5 w-5" />,
       description: "Templates & Resources",
       subitems: [
         { name: "Success Journey", href: "/optimal-flow" },
@@ -37,21 +37,23 @@ export default function LaundryGuysNavigation() {
       ]
     },
     { 
-      name: "Intelligence", 
-      href: "/location-analysis", 
-      icon: "🤖",
-      description: "AI Analysis & Research",
+      name: "Expert Services", 
+      href: "/all-in-one-expert", 
+      icon: <Users className="h-5 w-5" />,
+      description: "Complete Business Expert Package",
       featured: true,
       subitems: [
-        { name: "Location Analysis", href: "/location-analysis" },
-        { name: "Market Research", href: "/ai-location" },
-        { name: "Digital Service Tech", href: "/servicetech-ai" }
+        { name: "All-in-One Expert", href: "/all-in-one-expert" },
+        { name: "Location Intelligence Pro", href: "/location-intelligence-pro" },
+        { name: "Equipment & Setup Pro", href: "/equipment-setup-pro" },
+        { name: "Financing & Capital Pro", href: "/financing-capital-pro" },
+        { name: "Digital Service Tech Pro", href: "/digital-service-tech-pro" }
       ]
     },
     { 
       name: "Financing", 
       href: "/dual-choice-config", 
-      icon: "💰",
+      icon: <DollarSign className="h-5 w-5" />,
       description: "Capital & Funding Options",
       subitems: [
         { name: "Equipment Financing", href: "/equipment-calculator" },

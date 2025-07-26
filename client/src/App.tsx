@@ -25,6 +25,7 @@ import CompleteBusinessJourney from "@/pages/CompleteBusinessJourney";
 import InnovationLab from "@/pages/InnovationLab";
 import Premium3DDesign from "@/pages/Premium3DDesign";
 import AIConsultingPro from "@/pages/AIConsultingPro";
+import AllInOneExpert from "@/pages/AllInOneExpert";
 import PartsMarketplace from "@/pages/PartsMarketplace";
 import LaundryLocator from "@/pages/LaundryLocator";
 import OptimalBusinessFlow from "@/pages/OptimalBusinessFlow";
@@ -74,6 +75,7 @@ function Router() {
       <Route path="/innovation-lab" component={InnovationLab} />
       <Route path="/premium-3d-design" component={Premium3DDesign} />
       <Route path="/ai-consulting-pro" component={AIConsultingPro} />
+      <Route path="/all-in-one-expert" component={AllInOneExpert} />
       <Route path="/parts-marketplace" component={PartsMarketplace} />
       <Route path="/laundry-locator" component={LaundryLocator} />
       <Route path="/dual-choice-config" component={DualChoiceConfig} />
