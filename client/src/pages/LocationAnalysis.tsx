@@ -42,7 +42,7 @@ export default function LocationAnalysis() {
       setAnalysisResult(data);
       toast({
         title: "Elite AI Analysis Complete",
-        description: "Your location analysis is ready!",
+        description: `Analysis completed in ${data.processing_time}ms with ${(data.confidence * 100).toFixed(1)}% confidence using ${data.model}`,
       });
     },
     onError: (error) => {
