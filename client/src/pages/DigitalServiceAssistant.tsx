@@ -183,7 +183,7 @@ export default function DigitalServiceAssistant() {
 
   return (
     <div className="min-h-screen bg-gradient-to-br from-slate-50 to-slate-100 dark:from-slate-900 dark:to-slate-800">
-      <SEOHead 
+      <SimpleSEOHead 
         title="Digital Service Tech Assistant - AI Equipment Diagnostics | Laundry Guys"
         description="24/7 AI-powered equipment diagnostics and repair assistance. Reduce service calls by 80% with instant troubleshooting and maintenance guidance."
       />
@@ -355,7 +355,7 @@ export default function DigitalServiceAssistant() {
                       </div>
                       <div className="flex justify-between">
                         <span className="text-sm">Avg Response</span>
-                        <span className="font-semibold">< 30 sec</span>
+                        <span className="font-semibold">&lt; 30 sec</span>
                       </div>
                       <div className="flex justify-between">
                         <span className="text-sm">Cost Savings</span>
