@@ -178,231 +178,211 @@ export default function AllInOneCompleteHub() {
         description="Complete immersive business platform: AI diagnostics, 65K+ community, expert financing, equipment marketplace, location intelligence, and operational systems - everything integrated."
       />
       
-      {/* Header with Live Dashboard */}
-      <div className="bg-gradient-to-r from-slate-900 via-slate-800 to-slate-900 text-white py-8">
+      {/* Optimal Flow Header */}
+      <div className="bg-gradient-to-r from-slate-900 via-slate-800 to-slate-900 text-white py-12">
         <div className="container mx-auto px-4">
-          <div className="text-center mb-8">
-            <h1 className="text-4xl md:text-6xl font-bold mb-4">
-              All-in-One Complete Hub
+          <div className="text-center mb-12">
+            <h1 className="text-5xl md:text-7xl font-bold mb-6">
+              Complete Business Hub
             </h1>
-            <p className="text-xl text-slate-300 max-w-4xl mx-auto mb-6">
-              Total solutions platform - AI, community, financing, marketplace, intelligence, and operations all working together
+            <p className="text-2xl text-slate-300 max-w-4xl mx-auto mb-8">
+              Everything you need. Optimal flow. Zero confusion.
             </p>
             
-            {/* Live Stats Bar */}
-            <div className="grid md:grid-cols-5 gap-4 max-w-5xl mx-auto">
-              <div className="bg-slate-800/50 rounded-lg p-3">
-                <div className="text-2xl font-bold text-teal-400">65,127</div>
-                <div className="text-xs text-slate-400">Active Members</div>
-              </div>
-              <div className="bg-slate-800/50 rounded-lg p-3">
-                <div className="text-2xl font-bold text-blue-400">$180M+</div>
-                <div className="text-xs text-slate-400">Business Value</div>
-              </div>
-              <div className="bg-slate-800/50 rounded-lg p-3">
-                <div className="text-2xl font-bold text-green-400">2,847</div>
-                <div className="text-xs text-slate-400">Issues Solved</div>
-              </div>
-              <div className="bg-slate-800/50 rounded-lg p-3">
-                <div className="text-2xl font-bold text-purple-400">4,267</div>
-                <div className="text-xs text-slate-400">Marketplace Items</div>
-              </div>
-              <div className="bg-slate-800/50 rounded-lg p-3">
-                <div className="text-2xl font-bold text-orange-400">96.7%</div>
-                <div className="text-xs text-slate-400">Success Rate</div>
-              </div>
+            {/* Immediate Action Buttons */}
+            <div className="grid md:grid-cols-4 gap-4 max-w-4xl mx-auto mb-8">
+              <Link href="/digital-assistant">
+                <Button className="h-24 w-full bg-gradient-to-br from-teal-600 to-teal-700 hover:from-teal-700 hover:to-teal-800 text-lg font-semibold">
+                  <MessageSquare className="h-8 w-8 mb-2" />
+                  <div>AI Help Now</div>
+                </Button>
+              </Link>
+              <Link href="/consulting">
+                <Button className="h-24 w-full bg-gradient-to-br from-green-600 to-green-700 hover:from-green-700 hover:to-green-800 text-lg font-semibold">
+                  <Phone className="h-8 w-8 mb-2" />
+                  <div>Expert Call</div>
+                </Button>
+              </Link>
+              <Link href="/equipment-marketplace">
+                <Button className="h-24 w-full bg-gradient-to-br from-purple-600 to-purple-700 hover:from-purple-700 hover:to-purple-800 text-lg font-semibold">
+                  <ShoppingCart className="h-8 w-8 mb-2" />
+                  <div>Buy Equipment</div>
+                </Button>
+              </Link>
+              <Link href="/community-forum">
+                <Button className="h-24 w-full bg-gradient-to-br from-blue-600 to-blue-700 hover:from-blue-700 hover:to-blue-800 text-lg font-semibold">
+                  <Users className="h-8 w-8 mb-2" />
+                  <div>Join 65K+ Owners</div>
+                </Button>
+              </Link>
             </div>
-          </div>
-          
-          {/* Quick Universal Search */}
-          <div className="max-w-2xl mx-auto relative">
-            <Search className="absolute left-4 top-1/2 transform -translate-y-1/2 h-5 w-5 text-slate-400" />
-            <Input
-              placeholder="Search anything: equipment issues, financing options, locations, community posts..."
-              value={searchQuery}
-              onChange={(e) => setSearchQuery(e.target.value)}
-              className="pl-12 h-14 text-lg bg-slate-800/50 border-slate-600 text-white"
-            />
+            
+            {/* Quick Search */}
+            <div className="max-w-2xl mx-auto relative">
+              <Search className="absolute left-4 top-1/2 transform -translate-y-1/2 h-5 w-5 text-slate-400" />
+              <Input
+                placeholder="Ask anything or search..."
+                value={searchQuery}
+                onChange={(e) => setSearchQuery(e.target.value)}
+                className="pl-12 h-16 text-xl bg-slate-800/50 border-slate-600 text-white"
+              />
+            </div>
           </div>
         </div>
       </div>
 
       <div className="container mx-auto px-4 py-8">
-        {/* Hub Sections Grid */}
-        <div className="grid lg:grid-cols-2 gap-6 mb-12">
-          {hubSections.map(section => {
-            const Icon = section.icon;
-            
-            return (
-              <Card key={section.id} className="hover:shadow-xl transition-all duration-300 group">
-                <CardHeader>
-                  <div className="flex items-start justify-between">
-                    <div className="flex items-center gap-4">
-                      <div className={`w-12 h-12 rounded-full bg-gradient-to-r ${section.color} flex items-center justify-center group-hover:scale-110 transition-transform`}>
-                        <Icon className="h-6 w-6 text-white" />
-                      </div>
-                      <div>
-                        <CardTitle className="text-xl">{section.title}</CardTitle>
-                        <CardDescription>{section.description}</CardDescription>
-                      </div>
-                    </div>
-                    <Badge className="bg-green-100 text-green-800">
-                      <Eye className="h-3 w-3 mr-1" />
-                      Live
-                    </Badge>
-                  </div>
-                </CardHeader>
-                <CardContent>
-                  {/* Live Data Banner */}
-                  <div className="bg-gradient-to-r from-teal-50 to-blue-50 dark:from-slate-800 dark:to-slate-700 rounded-lg p-3 mb-4">
-                    <div className="text-sm font-semibold text-teal-600 dark:text-teal-400">
-                      🔴 LIVE: {section.liveData}
-                    </div>
-                  </div>
-                  
-                  {/* Metrics Grid */}
-                  <div className="grid grid-cols-3 gap-3 mb-4">
-                    {section.metrics.map((metric, index) => (
-                      <div key={index} className="text-center">
-                        <div className="text-lg font-bold text-gray-900 dark:text-white">{metric.value}</div>
-                        <div className="text-xs text-gray-600 dark:text-gray-400">{metric.label}</div>
-                      </div>
-                    ))}
-                  </div>
-                  
-                  {/* Quick Actions */}
-                  <div className="space-y-2">
-                    <h4 className="text-sm font-semibold text-gray-900 dark:text-white mb-3">Quick Actions:</h4>
-                    <div className="grid grid-cols-3 gap-2">
-                      {section.quickActions.map((action, index) => {
-                        const ActionIcon = action.icon;
-                        return (
-                          <Link key={index} href={action.href}>
-                            <Button 
-                              variant="outline" 
-                              size="sm" 
-                              className="w-full h-auto p-2 flex flex-col items-center gap-1 text-xs hover:bg-teal-50"
-                            >
-                              <ActionIcon className="h-4 w-4" />
-                              {action.title}
-                            </Button>
-                          </Link>
-                        );
-                      })}
-                    </div>
-                  </div>
-                </CardContent>
-              </Card>
-            );
-          })}
+        {/* Optimal Flow Paths */}
+        <div className="grid md:grid-cols-3 gap-8 mb-12">
+          {/* Path 1: Start Here */}
+          <Card className="bg-gradient-to-br from-teal-50 to-blue-50 dark:from-slate-800 dark:to-slate-700 border-2 border-teal-500">
+            <CardHeader>
+              <div className="text-center">
+                <div className="w-16 h-16 bg-gradient-to-r from-teal-600 to-blue-600 rounded-full flex items-center justify-center mx-auto mb-4">
+                  <Star className="h-8 w-8 text-white" />
+                </div>
+                <CardTitle className="text-2xl">New to Laundromats?</CardTitle>
+                <CardDescription className="text-lg">Start your journey right</CardDescription>
+              </div>
+            </CardHeader>
+            <CardContent className="space-y-4">
+              <Link href="/location-analysis">
+                <Button className="w-full h-14 bg-teal-600 hover:bg-teal-700 text-lg">
+                  <MapPin className="h-5 w-5 mr-3" />
+                  Analyze Locations ($299)
+                </Button>
+              </Link>
+              <Link href="/consulting">
+                <Button className="w-full h-14 bg-green-600 hover:bg-green-700 text-lg">
+                  <Phone className="h-5 w-5 mr-3" />
+                  Expert Guidance ($299)
+                </Button>
+              </Link>
+              <Link href="/community-forum">
+                <Button variant="outline" className="w-full h-14 text-lg">
+                  <Users className="h-5 w-5 mr-3" />
+                  Learn from 65K+ Owners
+                </Button>
+              </Link>
+            </CardContent>
+          </Card>
+
+          {/* Path 2: Current Owners */}
+          <Card className="bg-gradient-to-br from-green-50 to-emerald-50 dark:from-slate-800 dark:to-slate-700 border-2 border-green-500">
+            <CardHeader>
+              <div className="text-center">
+                <div className="w-16 h-16 bg-gradient-to-r from-green-600 to-emerald-600 rounded-full flex items-center justify-center mx-auto mb-4">
+                  <Settings className="h-8 w-8 text-white" />
+                </div>
+                <CardTitle className="text-2xl">Current Owner?</CardTitle>
+                <CardDescription className="text-lg">Optimize operations</CardDescription>
+              </div>
+            </CardHeader>
+            <CardContent className="space-y-4">
+              <Link href="/digital-assistant">
+                <Button className="w-full h-14 bg-teal-600 hover:bg-teal-700 text-lg">
+                  <MessageSquare className="h-5 w-5 mr-3" />
+                  AI Equipment Help (Free)
+                </Button>
+              </Link>
+              <Link href="/equipment-marketplace">
+                <Button className="w-full h-14 bg-purple-600 hover:bg-purple-700 text-lg">
+                  <ShoppingCart className="h-5 w-5 mr-3" />
+                  Buy/Sell Equipment
+                </Button>
+              </Link>
+              <Link href="/analytics-dashboard">
+                <Button variant="outline" className="w-full h-14 text-lg">
+                  <BarChart3 className="h-5 w-5 mr-3" />
+                  Performance Analytics
+                </Button>
+              </Link>
+            </CardContent>
+          </Card>
+
+          {/* Path 3: Expanding */}
+          <Card className="bg-gradient-to-br from-purple-50 to-pink-50 dark:from-slate-800 dark:to-slate-700 border-2 border-purple-500">
+            <CardHeader>
+              <div className="text-center">
+                <div className="w-16 h-16 bg-gradient-to-r from-purple-600 to-pink-600 rounded-full flex items-center justify-center mx-auto mb-4">
+                  <TrendingUp className="h-8 w-8 text-white" />
+                </div>
+                <CardTitle className="text-2xl">Ready to Expand?</CardTitle>
+                <CardDescription className="text-lg">Scale your business</CardDescription>
+              </div>
+            </CardHeader>
+            <CardContent className="space-y-4">
+              <Link href="/laundry-locator">
+                <Button className="w-full h-14 bg-orange-600 hover:bg-orange-700 text-lg">
+                  <Building2 className="h-5 w-5 mr-3" />
+                  Find Laundromats for Sale
+                </Button>
+              </Link>
+              <Link href="/consulting">
+                <Button className="w-full h-14 bg-green-600 hover:bg-green-700 text-lg">
+                  <DollarSign className="h-5 w-5 mr-3" />
+                  Expansion Financing
+                </Button>
+              </Link>
+              <Link href="/business-valuation">
+                <Button variant="outline" className="w-full h-14 text-lg">
+                  <Calculator className="h-5 w-5 mr-3" />
+                  Business Valuation
+                </Button>
+              </Link>
+            </CardContent>
+          </Card>
         </div>
 
-        {/* Integration Workflow */}
-        <Card className="mb-8 bg-gradient-to-r from-slate-50 to-blue-50 dark:from-slate-800 dark:to-slate-700">
-          <CardHeader>
-            <CardTitle className="text-center text-2xl">Complete Integration Workflow</CardTitle>
-            <CardDescription className="text-center">
-              See how all platform components work together for maximum success
-            </CardDescription>
-          </CardHeader>
-          <CardContent>
-            <div className="flex items-center justify-center gap-3 text-sm flex-wrap">
-              <div className="flex items-center gap-2 bg-white dark:bg-slate-800 px-4 py-2 rounded-lg shadow">
-                <Search className="h-4 w-4 text-blue-500" />
-                <span>Research Location</span>
+        {/* Live Success Metrics */}
+        <Card className="mb-8 bg-gradient-to-r from-slate-800 to-slate-900 text-white">
+          <CardContent className="p-8">
+            <h3 className="text-3xl font-bold text-center mb-8">Platform Performance</h3>
+            <div className="grid md:grid-cols-5 gap-6 text-center">
+              <div>
+                <div className="text-4xl font-bold text-teal-400 mb-2">65,127</div>
+                <div className="text-slate-300">Active Members</div>
               </div>
-              <ArrowRight className="h-4 w-4 text-gray-400" />
-              <div className="flex items-center gap-2 bg-white dark:bg-slate-800 px-4 py-2 rounded-lg shadow">
-                <Users className="h-4 w-4 text-green-500" />
-                <span>Ask Community</span>
+              <div>
+                <div className="text-4xl font-bold text-green-400 mb-2">$180M+</div>
+                <div className="text-slate-300">Business Value Created</div>
               </div>
-              <ArrowRight className="h-4 w-4 text-gray-400" />
-              <div className="flex items-center gap-2 bg-white dark:bg-slate-800 px-4 py-2 rounded-lg shadow">
-                <DollarSign className="h-4 w-4 text-purple-500" />
-                <span>Get Financing</span>
+              <div>
+                <div className="text-4xl font-bold text-blue-400 mb-2">2,847</div>
+                <div className="text-slate-300">Problems Solved This Month</div>
               </div>
-              <ArrowRight className="h-4 w-4 text-gray-400" />
-              <div className="flex items-center gap-2 bg-white dark:bg-slate-800 px-4 py-2 rounded-lg shadow">
-                <ShoppingCart className="h-4 w-4 text-orange-500" />
-                <span>Buy Equipment</span>
+              <div>
+                <div className="text-4xl font-bold text-purple-400 mb-2">96.7%</div>
+                <div className="text-slate-300">Success Rate</div>
               </div>
-              <ArrowRight className="h-4 w-4 text-gray-400" />
-              <div className="flex items-center gap-2 bg-white dark:bg-slate-800 px-4 py-2 rounded-lg shadow">
-                <MessageSquare className="h-4 w-4 text-teal-500" />
-                <span>AI Support</span>
+              <div>
+                <div className="text-4xl font-bold text-orange-400 mb-2">4.2hrs</div>
+                <div className="text-slate-300">Avg Response Time</div>
               </div>
-            </div>
-            
-            <div className="text-center mt-6">
-              <p className="text-gray-600 dark:text-gray-400 mb-4">
-                Every component is connected and shares data to provide seamless business growth
-              </p>
-              <Button className="bg-gradient-to-r from-teal-600 to-blue-600 hover:from-teal-700 hover:to-blue-700">
-                <PlayCircle className="h-4 w-4 mr-2" />
-                Start Your Complete Journey
-              </Button>
             </div>
           </CardContent>
         </Card>
 
-        {/* Expert Access */}
-        <Card className="bg-gradient-to-r from-slate-800 to-slate-900 text-white">
-          <CardContent className="p-8">
-            <div className="grid md:grid-cols-2 gap-8 items-center">
-              <div>
-                <h3 className="text-2xl font-bold mb-4">Nicholas Kremers - Platform Expert</h3>
-                <p className="text-slate-300 mb-6">
-                  25+ years experience, $50M+ financing facilitated, 96.7% success rate. Direct access to the architect of this complete platform ecosystem.
-                </p>
-                <div className="space-y-2 mb-6">
-                  <div className="flex items-center gap-2">
-                    <CheckCircle className="h-4 w-4 text-green-400" />
-                    <span className="text-sm">Complete platform guidance and optimization</span>
-                  </div>
-                  <div className="flex items-center gap-2">
-                    <CheckCircle className="h-4 w-4 text-green-400" />
-                    <span className="text-sm">Direct financing relationships and SBA expertise</span>
-                  </div>
-                  <div className="flex items-center gap-2">
-                    <CheckCircle className="h-4 w-4 text-green-400" />
-                    <span className="text-sm">Multi-tier lending network access</span>
-                  </div>
-                </div>
-                <div className="flex gap-3">
-                  <Link href="/consulting">
-                    <Button className="bg-white text-slate-900 hover:bg-slate-100">
-                      <Phone className="h-4 w-4 mr-2" />
-                      Expert Consultation ($299)
-                    </Button>
-                  </Link>
-                  <Link href="/digital-assistant">
-                    <Button variant="outline" className="border-white text-white hover:bg-white hover:text-slate-900">
-                      <MessageSquare className="h-4 w-4 mr-2" />
-                      AI Assistant (Free)
-                    </Button>
-                  </Link>
-                </div>
-              </div>
-              <div className="text-center">
-                <div className="grid grid-cols-2 gap-4">
-                  <div>
-                    <div className="text-3xl font-bold text-teal-400">$50M+</div>
-                    <div className="text-sm text-slate-400">Financing Facilitated</div>
-                  </div>
-                  <div>
-                    <div className="text-3xl font-bold text-blue-400">500+</div>
-                    <div className="text-sm text-slate-400">Successful Projects</div>
-                  </div>
-                  <div>
-                    <div className="text-3xl font-bold text-green-400">96.7%</div>
-                    <div className="text-sm text-slate-400">Success Rate</div>
-                  </div>
-                  <div>
-                    <div className="text-3xl font-bold text-purple-400">25+</div>
-                    <div className="text-sm text-slate-400">Years Experience</div>
-                  </div>
-                </div>
-              </div>
+        {/* Nicholas Kremers - Direct Access */}
+        <Card className="bg-gradient-to-r from-green-600 to-emerald-600 text-white">
+          <CardContent className="p-8 text-center">
+            <h3 className="text-3xl font-bold mb-4">Need Direct Expert Help?</h3>
+            <p className="text-xl text-green-100 mb-6">
+              Nicholas Kremers: 25+ years, $50M+ financed, 96.7% success rate
+            </p>
+            <div className="flex justify-center gap-4">
+              <Link href="/consulting">
+                <Button className="bg-white text-green-600 hover:bg-green-50 h-16 px-8 text-lg font-semibold">
+                  <Phone className="h-6 w-6 mr-3" />
+                  Book Expert Call ($299)
+                </Button>
+              </Link>
+              <Link href="/digital-assistant">
+                <Button variant="outline" className="border-white text-white hover:bg-white hover:text-green-600 h-16 px-8 text-lg font-semibold">
+                  <MessageSquare className="h-6 w-6 mr-3" />
+                  Try AI Assistant (Free)
+                </Button>
+              </Link>
             </div>
           </CardContent>
         </Card>
