@@ -26,26 +26,26 @@ export default function LaundryGuysNavigation() {
       ]
     },
     { 
-      name: "Intelligence", 
-      href: "/location-analysis", 
+      name: "Business", 
+      href: "/optimal-flow", 
       icon: "📊",
-      description: "Analytics & Market Research",
+      description: "Templates & Resources",
       subitems: [
-        { name: "Location Analysis", href: "/location-analysis" },
-        { name: "Market Research", href: "/ai-location" },
-        { name: "Success Tracking", href: "/optimal-flow" }
+        { name: "Success Journey", href: "/optimal-flow" },
+        { name: "Business Templates", href: "/tools-marketplace" },
+        { name: "Industry Resources", href: "/parts-marketplace" }
       ]
     },
     { 
-      name: "Services", 
-      href: "/consulting", 
-      icon: "💼",
-      description: "Consulting & Expert Support",
+      name: "Intelligence", 
+      href: "/location-analysis", 
+      icon: "🤖",
+      description: "AI Analysis & Research",
       featured: true,
       subitems: [
-        { name: "Expert Consulting", href: "/consulting" },
-        { name: "Digital Service Tech", href: "/servicetech-ai" },
-        { name: "AI Consulting Pro", href: "/ai-consulting-pro" }
+        { name: "Location Analysis", href: "/location-analysis" },
+        { name: "Market Research", href: "/ai-location" },
+        { name: "Digital Service Tech", href: "/servicetech-ai" }
       ]
     },
     { 
@@ -137,7 +137,6 @@ export default function LaundryGuysNavigation() {
                       </Button>
                     </Link>
                   )}
-                </NavigationMenuItem>
                 </NavigationMenuItem>
               ))}
             </NavigationMenuList>
