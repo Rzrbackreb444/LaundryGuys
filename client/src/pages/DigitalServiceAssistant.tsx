@@ -21,7 +21,7 @@ import {
   FileText,
   Zap,
   Brain,
-  Tool,
+  Settings,
   Video,
   Image,
   Download,
@@ -115,11 +115,11 @@ export default function DigitalServiceAssistant() {
     mutationFn: async (issue: string) => {
       return apiRequest('POST', '/api/diagnose-equipment', { issue });
     },
-    onSuccess: (data) => {
+    onSuccess: (data: any) => {
       const assistantMessage: ChatMessage = {
         id: Date.now().toString(),
         type: 'assistant',
-        content: data.response,
+        content: data.response || "I've analyzed the issue and here's my recommendation.",
         timestamp: new Date(),
         diagnosis: data.diagnosis
       };
@@ -184,7 +184,7 @@ export default function DigitalServiceAssistant() {
   return (
     <div className="min-h-screen bg-gradient-to-br from-slate-50 to-slate-100 dark:from-slate-900 dark:to-slate-800">
       <SEOHead 
-        pageTitle="Digital Service Tech Assistant - AI Equipment Diagnostics | Laundry Guys"
+        title="Digital Service Tech Assistant - AI Equipment Diagnostics | Laundry Guys"
         description="24/7 AI-powered equipment diagnostics and repair assistance. Reduce service calls by 80% with instant troubleshooting and maintenance guidance."
       />
       
@@ -225,7 +225,7 @@ export default function DigitalServiceAssistant() {
               Service Calls
             </TabsTrigger>
             <TabsTrigger value="maintenance" className="flex items-center gap-2">
-              <Tool className="h-4 w-4" />
+              <Settings className="h-4 w-4" />
               Maintenance
             </TabsTrigger>
           </TabsList>

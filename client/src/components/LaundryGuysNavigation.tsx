@@ -22,16 +22,41 @@ export default function LaundryGuysNavigation() {
   const { isAuthenticated, user, isLoading } = useAuth();
 
   const navigation = [
-    { name: "Dashboard", href: "/" },
+    { name: "Complete Hub", href: "/" },
     { 
       name: "Digital Service Tech", 
-      href: "/equipment-diagnostics-pro", 
-      description: "Equipment Diagnostics & Repair",
+      href: "/digital-assistant", 
+      description: "AI Equipment Diagnostics & Repair",
       featured: true,
       subitems: [
+        { name: "Digital Assistant", href: "/digital-assistant" },
         { name: "Equipment Diagnostics Pro", href: "/equipment-diagnostics-pro" },
         { name: "Parts Marketplace", href: "/parts-marketplace" },
         { name: "Service Tech AI", href: "/ai-service-tech-premium" }
+      ]
+    },
+    { 
+      name: "Community Forum", 
+      href: "/community-forum", 
+      description: "65,000+ Owner Network",
+      featured: true,
+      subitems: [
+        { name: "Success Stories", href: "/community-forum" },
+        { name: "Equipment Help", href: "/community-forum" },
+        { name: "Business Growth", href: "/community-forum" },
+        { name: "Expert Answers", href: "/community-forum" }
+      ]
+    },
+    { 
+      name: "Structured Solutions", 
+      href: "/structured-solutions", 
+      description: "Complete Business Framework",
+      featured: true,
+      subitems: [
+        { name: "Acquisition Path", href: "/structured-solutions" },
+        { name: "Operations Path", href: "/structured-solutions" },
+        { name: "Optimization Path", href: "/structured-solutions" },
+        { name: "Owner Journey", href: "/owner-journey" }
       ]
     },
     { 

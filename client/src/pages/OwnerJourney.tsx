@@ -218,7 +218,7 @@ export default function OwnerJourney() {
   return (
     <div className="min-h-screen bg-gradient-to-br from-slate-50 to-slate-100 dark:from-slate-900 dark:to-slate-800">
       <SEOHead 
-        pageTitle="Complete Owner Journey - Pre, Post & Regular Operations | Laundry Guys"
+        title="Complete Owner Journey - Pre, Post & Regular Operations | Laundry Guys"
         description="Comprehensive structured guidance for every stage of laundromat ownership - from acquisition research to profitable operations and strategic exit planning."
       />
       
