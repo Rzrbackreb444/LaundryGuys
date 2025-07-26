@@ -44,7 +44,7 @@ export default function LaundryGuysMarketplace() {
       sqft: "2,400",
       machines: "32 washers, 28 dryers",
       established: "2019",
-      images: ["/api/placeholder/600/400"],
+      images: [],
       broker: {
         name: "Arkansas Business Brokers",
         verified: true,
@@ -81,7 +81,7 @@ export default function LaundryGuysMarketplace() {
       sqft: "3,200",
       machines: "45 washers, 40 dryers",
       established: "2016",
-      images: ["/api/placeholder/600/400"],
+      images: [],
       broker: {
         name: "Texas Commercial Realty",
         verified: true,
@@ -117,7 +117,7 @@ export default function LaundryGuysMarketplace() {
       sqft: "2,800",
       zoned: "Commercial",
       parking: "12 spaces",
-      images: ["/api/placeholder/600/400"],
+      images: [],
       broker: {
         name: "NYC Commercial Properties",
         verified: true,

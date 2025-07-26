@@ -67,7 +67,7 @@ export async function registerRoutes(app: Express): Promise<Server> {
       
       // Use Google Places API to find nearby laundromats
       const placesResponse = await fetch(
-        `https://maps.googleapis.com/maps/api/place/nearbysearch/json?location=${location.lat},${location.lng}&radius=${radius * 1609}&type=laundry&key=${process.env.GOOGLE_PLACES_API_KEY}`
+        `https://maps.googleapis.com/maps/api/place/nearbysearch/json?location=${location.lat},${location.lng}&radius=${radius * 1609}&keyword=laundromat+coin+laundry&key=${process.env.GOOGLE_PLACES_API_KEY}`
       );
       
       if (!placesResponse.ok) {

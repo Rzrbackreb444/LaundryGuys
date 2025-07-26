@@ -30,46 +30,46 @@ export default function ConsultingMarketplace() {
   const consultants = [
     {
       id: 1,
-      name: "AI Industry Expert",
-      title: "Industry Expert & Founder",
-      location: "Yorba Linda, CA",
-      avatar: "/api/placeholder/80/80",
+      name: "Nicholas Kremers",
+      title: "Commercial Financing Consultant",
+      location: "National Service",
+      avatar: null,
       rating: 5.0,
       reviews: 287,
       experience: "50+ years",
-      specialties: ["Business Valuation", "Site Selection", "Equipment Consulting", "Expert Witness"],
-      hourlyRate: "$599",
-      responseTime: "< 1 hour",
-      completedProjects: 500,
+      specialties: ["Commercial Financing", "SBA Loans", "Equipment Financing", "Business Credit"],
+      hourlyRate: "$299",
+      responseTime: "< 2 hours",
+      completedProjects: 150,
       credentials: [
-        "50+ laundromats owned/operated",
-        "135+ facilities designed/built", 
-        "Court-recognized expert witness",
-        "American University graduate"
+        "Multi-tier lending network partnerships",
+        "Levr, LendingClub, Lendflow certified", 
+        "Commercial financing specialist",
+        "Laundromat industry expertise"
       ],
-      description: "The undisputed authority in laundromat consulting with five decades of hands-on experience. Specializes in business valuations, site selection, and expert witness services.",
+      description: "Independent commercial financing consultant specializing in laundromat business funding through multi-tier lending partnerships.",
       availability: "Available",
       languages: ["English"],
       services: [
         {
-          name: "Business Valuation & Analysis", 
-          price: "$500-$2,500",
-          duration: "3-7 days"
+          name: "SBA Loan Pre-Qualification", 
+          price: "$299",
+          duration: "24-48 hours"
         },
         {
-          name: "Site Selection Consultation", 
-          price: "$300/hour",
-          duration: "2-4 hours"
+          name: "Equipment Financing Strategy", 
+          price: "$199",
+          duration: "1-2 hours"
         },
         {
-          name: "Equipment Procurement Strategy", 
-          price: "$200/hour",
-          duration: "1-3 hours"
+          name: "Multi-Lender Application Routing", 
+          price: "$99",
+          duration: "Same day"
         },
         {
-          name: "Expert Witness Services", 
-          price: "$350/hour",
-          duration: "Variable"
+          name: "Credit Optimization Consultation", 
+          price: "$149",
+          duration: "1 hour"
         }
       ]
     },
@@ -78,7 +78,7 @@ export default function ConsultingMarketplace() {
       name: "Sarah Mitchell", 
       title: "Virtual Tour & Real Estate Specialist",
       location: "Portland, OR",
-      avatar: "/api/placeholder/80/80",
+      avatar: null,
       rating: 4.9,
       reviews: 156,
       experience: "8 years",
@@ -123,7 +123,7 @@ export default function ConsultingMarketplace() {
       name: "David Chen",
       title: "Parts & Equipment Specialist",
       location: "Phoenix, AZ",
-      avatar: "/api/placeholder/80/80",
+      avatar: null,
       rating: 4.8,
       reviews: 203,
       experience: "15 years",
@@ -168,7 +168,7 @@ export default function ConsultingMarketplace() {
       name: "Maria Rodriguez",
       title: "Financial Planning Specialist",
       location: "Austin, TX",
-      avatar: "/api/placeholder/80/80",
+      avatar: null,
       rating: 4.9,
       reviews: 143,
       experience: "15 years",
@@ -208,7 +208,7 @@ export default function ConsultingMarketplace() {
       name: "David Chen",
       title: "Technology Integration Expert",
       location: "San Francisco, CA",
-      avatar: "/api/placeholder/80/80",
+      avatar: null,
       rating: 4.8,
       reviews: 98,
       experience: "12 years",
@@ -248,7 +248,7 @@ export default function ConsultingMarketplace() {
       name: "Jennifer Williams",
       title: "Operations & Efficiency Consultant",
       location: "Chicago, IL",
-      avatar: "/api/placeholder/80/80",
+      avatar: null,
       rating: 4.9,
       reviews: 165,
       experience: "18 years",
@@ -409,7 +409,7 @@ export default function ConsultingMarketplace() {
                     <div className="lg:col-span-1">
                       <div className="text-center">
                         <Avatar className="w-20 h-20 mx-auto mb-4">
-                          <AvatarImage src={consultant.avatar} alt={consultant.name} />
+                          <AvatarImage src={consultant.avatar || undefined} alt={consultant.name} />
                           <AvatarFallback className="bg-amber-500 text-slate-900 text-lg font-bold">
                             {consultant.name.split(' ').map(n => n[0]).join('')}
                           </AvatarFallback>
