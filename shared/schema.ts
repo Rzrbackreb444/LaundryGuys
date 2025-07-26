@@ -72,6 +72,26 @@ export const equipmentDatabase = pgTable("equipment_database", {
   updatedAt: timestamp("updated_at").defaultNow(),
 });
 
+// Simple funding applications table for lead capture
+export const simpleFundingApplications = pgTable("simple_funding_applications", {
+  id: uuid("id").primaryKey().default(sql`gen_random_uuid()`),
+  businessName: varchar("business_name", { length: 200 }).notNull(),
+  ownerName: varchar("owner_name", { length: 100 }).notNull(),
+  email: varchar("email", { length: 255 }).notNull(),
+  phone: varchar("phone", { length: 20 }).notNull(),
+  fundingAmount: varchar("funding_amount", { length: 50 }).notNull(),
+  fundingPurpose: varchar("funding_purpose", { length: 100 }).notNull(),
+  annualRevenue: varchar("annual_revenue", { length: 50 }).notNull(),
+  timeInBusiness: varchar("time_in_business", { length: 50 }).notNull(),
+  creditScore: varchar("credit_score", { length: 50 }).notNull(),
+  collateral: varchar("collateral", { length: 100 }).notNull(),
+  businessDescription: text("business_description").notNull(),
+  status: varchar("status", { length: 50 }).notNull().default('pending'),
+  notes: text("notes"),
+  submittedAt: timestamp("submitted_at").defaultNow(),
+  updatedAt: timestamp("updated_at").defaultNow(),
+});
+
 // Equipment database insert and select schemas
 export const insertEquipmentSchema = createInsertSchema(equipmentDatabase);
 export const selectEquipmentSchema = equipmentDatabase.$inferSelect;
@@ -361,6 +381,7 @@ export const insertUser = createInsertSchema(users);
 export const insertBusinessProject = createInsertSchema(businessProjects);
 export const insertLocationAnalysis = createInsertSchema(locationAnalyses);
 export const insertEquipmentConfiguration = createInsertSchema(equipmentConfigurations);
+export const insertSimpleFundingApplication = createInsertSchema(simpleFundingApplications);
 export const insertFundingApplication = createInsertSchema(fundingApplications);
 export const insertConsultationRequest = createInsertSchema(consultationRequests);
 export const insertDocumentAccess = createInsertSchema(documentAccess);
@@ -433,6 +454,8 @@ export type InsertUser = z.infer<typeof insertUser>;
 export type InsertBusinessProject = z.infer<typeof insertBusinessProject>;
 export type InsertLocationAnalysis = z.infer<typeof insertLocationAnalysis>;
 export type InsertEquipmentConfiguration = z.infer<typeof insertEquipmentConfiguration>;
+export type InsertSimpleFundingApplication = z.infer<typeof insertSimpleFundingApplication>;
+export type SimpleFundingApplication = typeof simpleFundingApplications.$inferSelect;
 export type InsertFundingApplication = z.infer<typeof insertFundingApplication>;
 export type InsertConsultationRequest = z.infer<typeof insertConsultationRequest>;
 export type InsertDocumentAccess = z.infer<typeof insertDocumentAccess>;

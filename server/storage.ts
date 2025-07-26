@@ -4,6 +4,7 @@ import {
   locationAnalyses,
   equipmentConfigurations,
   fundingApplications,
+  simpleFundingApplications,
   consultationRequests,
   documentAccess,
   userTokens,
@@ -14,6 +15,7 @@ import {
   type LocationAnalysis,
   type EquipmentConfiguration,
   type FundingApplication,
+  type SimpleFundingApplication,
   type ConsultationRequest,
   type DocumentAccess,
   type UserTokens,
@@ -24,6 +26,7 @@ import {
   type InsertLocationAnalysis,
   type InsertEquipmentConfiguration,
   type InsertFundingApplication,
+  type InsertSimpleFundingApplication,
   type InsertConsultationRequest,
   type InsertDocumentAccess,
   type InsertUserTokens,
@@ -72,6 +75,12 @@ export interface IStorage {
   createFundingApplication(application: InsertFundingApplication): Promise<FundingApplication>;
   getUserFundingApplications(userId: string): Promise<FundingApplication[]>;
   updateFundingApplicationStatus(applicationId: string, status: string, responseData?: any): Promise<FundingApplication>;
+  
+  // Simple funding applications (for lead capture)
+  createSimpleFundingApplication(application: InsertSimpleFundingApplication): Promise<SimpleFundingApplication>;
+  getSimpleFundingApplications(): Promise<SimpleFundingApplication[]>;
+  getSimpleFundingApplication(id: string): Promise<SimpleFundingApplication | undefined>;
+  updateSimpleFundingApplication(id: string, updates: Partial<SimpleFundingApplication>): Promise<SimpleFundingApplication | undefined>;
   
   // Consultation request operations
   createConsultationRequest(request: InsertConsultationRequest): Promise<ConsultationRequest>;
@@ -435,6 +444,30 @@ export class DatabaseStorage implements IStorage {
       .from(tokenPricing)
       .where(and(eq(tokenPricing.action, action), eq(tokenPricing.active, true)));
     return pricing;
+  }
+
+  // Simple funding applications implementation
+  async createSimpleFundingApplication(application: InsertSimpleFundingApplication): Promise<SimpleFundingApplication> {
+    const [newApplication] = await db.insert(simpleFundingApplications).values(application).returning();
+    return newApplication;
+  }
+
+  async getSimpleFundingApplications(): Promise<SimpleFundingApplication[]> {
+    return await db.select().from(simpleFundingApplications).orderBy(desc(simpleFundingApplications.submittedAt));
+  }
+
+  async getSimpleFundingApplication(id: string): Promise<SimpleFundingApplication | undefined> {
+    const [application] = await db.select().from(simpleFundingApplications).where(eq(simpleFundingApplications.id, id));
+    return application;
+  }
+
+  async updateSimpleFundingApplication(id: string, updates: Partial<SimpleFundingApplication>): Promise<SimpleFundingApplication | undefined> {
+    const [updated] = await db
+      .update(simpleFundingApplications)
+      .set({ ...updates, updatedAt: new Date() })
+      .where(eq(simpleFundingApplications.id, id))
+      .returning();
+    return updated;
   }
 }
 

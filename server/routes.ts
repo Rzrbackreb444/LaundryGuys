@@ -5,6 +5,7 @@ import { ReplitAuth } from "./replitDB";
 import Stripe from "stripe";
 import OpenAI from "openai";
 import session from "express-session";
+import { registerFundingRoutes } from "./routes/funding";
 
 // Initialize Stripe
 if (!process.env.STRIPE_SECRET_KEY) {
@@ -412,6 +413,9 @@ export async function registerRoutes(app: Express): Promise<Server> {
       res.status(500).json({ message: "AI analysis failed: " + error.message });
     }
   });
+
+  // Register funding routes
+  registerFundingRoutes(app);
 
   const httpServer = createServer(app);
   return httpServer;

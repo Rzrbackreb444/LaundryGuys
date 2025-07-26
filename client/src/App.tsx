@@ -52,6 +52,7 @@ import Landing from "@/pages/Landing";
 import RevenueDashboard from "@/pages/RevenueDashboard";
 import PlatformAssessment100 from "@/pages/PlatformAssessment100";
 import SocialShareStrategy from "@/pages/SocialShareStrategy";
+import FundingHub from "@/pages/FundingHub";
 import { useAuth } from "@/hooks/useAuth";
 
 function Router() {
@@ -78,7 +79,9 @@ function Router() {
       <Route path="/token-pricing" component={TokenPricing} />
       <Route path="/contact" component={Contact} />
       <Route path="/success-journey" component={SuccessJourney} />
-      <Route path="/financing-hub" component={FinancingHub} />
+      <Route path="/financing-hub" component={FundingHub} />
+      <Route path="/funding" component={FundingHub} />
+      <Route path="/financing" component={FundingHub} />
       <Route path="/real-estate-hub" component={RealEstateHub} />
       <Route path="/ai-advisor" component={AIAdvisor} />
       <Route path="/equipment-solutions" component={EquipmentSolutions} />
