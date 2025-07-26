@@ -315,24 +315,19 @@ export async function registerRoutes(app: Express): Promise<Server> {
 
   app.post("/api/leads", async (req, res) => {
     try {
-      const data = insertCrmLead.parse(req.body);
+      const data = req.body;
       const lead = await storage.createCrmLead({
-        name: `${data.firstName} ${data.lastName}`,
+        name: data.name || `${data.firstName || ''} ${data.lastName || ''}`.trim(),
         email: data.email,
-        phone: data.phone,
-        company: data.businessName,
-        status: 'new',
+        phone: data.phone || undefined,
         source: 'qualification_form',
-        notes: `Business Type: ${data.businessType}, Monthly Revenue: $${data.monthlyRevenue}, Credit Score: ${data.creditScore}, Funding Amount: $${data.fundingAmount}, Time in Business: ${data.timeInBusiness} months, Loan Purpose: ${data.loanPurpose}`
+        status: 'new',
+        notes: data.notes || `Business Type: ${data.businessType || 'N/A'}, Monthly Revenue: $${data.monthlyRevenue || 'N/A'}, Credit Score: ${data.creditScore || 'N/A'}, Funding Amount: $${data.fundingAmount || 'N/A'}, Time in Business: ${data.timeInBusiness || 'N/A'} months, Loan Purpose: ${data.loanPurpose || 'N/A'}`
       });
       res.status(201).json(lead);
     } catch (error) {
-      if (error instanceof z.ZodError) {
-        res.status(400).json({ message: "Invalid data", errors: error.errors });
-      } else {
-        console.error("Error creating lead:", error);
-        res.status(500).json({ message: "Failed to create lead" });
-      }
+      console.error("Error creating lead:", error);
+      res.status(500).json({ message: "Failed to create lead" });
     }
   });
 
