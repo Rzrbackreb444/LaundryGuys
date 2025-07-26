@@ -54,6 +54,72 @@ export const businessProjects = pgTable("business_projects", {
   updatedAt: timestamp("updated_at").defaultNow(),
 });
 
+// Equipment database - comprehensive equipment specifications
+export const equipmentDatabase = pgTable("equipment_database", {
+  id: uuid("id").primaryKey().default(sql`gen_random_uuid()`),
+  brand: varchar("brand", { length: 100 }).notNull(),
+  model: varchar("model", { length: 150 }).notNull(),
+  category: varchar("category", { length: 50 }).notNull(), // 'washer', 'dryer', 'card_system', etc.
+  subcategory: varchar("subcategory", { length: 50 }), // 'front_load', 'top_load', 'stack', etc.
+  serialNumberPattern: text("serial_number_pattern"), // Regex pattern for valid serial numbers
+  manufacturingYears: text("manufacturing_years"), // "2010-2024" or specific years
+  specifications: jsonb("specifications"), // Technical specs, dimensions, capacity, etc.
+  commonIssues: jsonb("common_issues"), // Known problems and solutions
+  partsCompatibility: jsonb("parts_compatibility"), // Compatible parts and part numbers
+  manualUrl: text("manual_url"), // Link to official manual/brochure
+  brochureData: jsonb("brochure_data"), // Digital brochure content
+  createdAt: timestamp("created_at").defaultNow(),
+  updatedAt: timestamp("updated_at").defaultNow(),
+});
+
+// Equipment database insert and select schemas
+export const insertEquipmentSchema = createInsertSchema(equipmentDatabase);
+export const selectEquipmentSchema = equipmentDatabase.$inferSelect;
+export type InsertEquipment = typeof insertEquipmentSchema._type;
+export type Equipment = typeof selectEquipmentSchema;
+
+// Diagnostic sessions - track user diagnostics
+export const diagnosticSessions = pgTable("diagnostic_sessions", {
+  id: uuid("id").primaryKey().default(sql`gen_random_uuid()`),
+  userId: varchar("user_id").references(() => users.id),
+  equipmentId: uuid("equipment_id").references(() => equipmentDatabase.id),
+  brand: varchar("brand", { length: 100 }).notNull(),
+  model: varchar("model", { length: 150 }).notNull(),
+  serialNumber: varchar("serial_number", { length: 100 }),
+  age: integer("age"), // Age in years
+  issueDescription: text("issue_description").notNull(),
+  symptoms: jsonb("symptoms"), // Array of symptoms
+  diagnosis: jsonb("diagnosis"), // AI diagnosis results
+  repairSteps: jsonb("repair_steps"), // Step-by-step repair instructions
+  partsNeeded: jsonb("parts_needed"), // Required parts with ordering info
+  estimatedCost: decimal("estimated_cost", { precision: 10, scale: 2 }),
+  difficulty: varchar("difficulty", { length: 20 }), // 'easy', 'medium', 'hard', 'professional'
+  estimatedTime: integer("estimated_time"), // Estimated repair time in minutes
+  status: varchar("status", { length: 20 }).default('pending'), // 'pending', 'diagnosed', 'in_repair', 'completed'
+  createdAt: timestamp("created_at").defaultNow(),
+  updatedAt: timestamp("updated_at").defaultNow(),
+});
+
+// Parts database - comprehensive parts catalog
+export const partsDatabase = pgTable("parts_database", {
+  id: uuid("id").primaryKey().default(sql`gen_random_uuid()`),
+  partNumber: varchar("part_number", { length: 100 }).notNull(),
+  brand: varchar("brand", { length: 100 }).notNull(),
+  name: text("name").notNull(),
+  description: text("description"),
+  category: varchar("category", { length: 50 }).notNull(),
+  compatibleModels: jsonb("compatible_models"), // Array of compatible equipment models
+  specifications: jsonb("specifications"),
+  price: decimal("price", { precision: 10, scale: 2 }),
+  availability: varchar("availability", { length: 20 }).default('in_stock'),
+  supplierInfo: jsonb("supplier_info"), // Supplier contact and ordering info
+  imageUrl: text("image_url"),
+  installationDifficulty: varchar("installation_difficulty", { length: 20 }),
+  warrantyInfo: text("warranty_info"),
+  createdAt: timestamp("created_at").defaultNow(),
+  updatedAt: timestamp("updated_at").defaultNow(),
+});
+
 // Location analysis table - Real demographic analysis results
 export const locationAnalyses = pgTable("location_analyses", {
   id: uuid("id").primaryKey().default(sql`gen_random_uuid()`),

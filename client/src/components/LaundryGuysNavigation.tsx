@@ -13,23 +13,22 @@ export default function LaundryGuysNavigation() {
   const [isOpen, setIsOpen] = useState(false);
 
   const navigation = [
-    { name: "Dashboard", href: "/", icon: <Building2 className="h-4 w-4" /> },
+    { name: "Dashboard", href: "/" },
     { 
       name: "Expert Services", 
       href: "/all-in-one-expert", 
-      icon: <Users className="h-5 w-5" />,
       description: "Premium Business Solutions",
       featured: true,
       subitems: [
         { name: "Complete Business Solution ($35K)", href: "/all-in-one-expert" },
         { name: "AI Service Tech Premium", href: "/ai-service-tech-premium" },
+        { name: "Digital Service Tech Pro", href: "/equipment-diagnostics-pro" },
         { name: "Location Intelligence Pro", href: "/location-analysis" }
       ]
     },
     { 
       name: "Marketplace", 
       href: "/equipment-marketplace", 
-      icon: <Building2 className="h-5 w-5" />,
       description: "Equipment & Real Estate Hub",
       subitems: [
         { name: "Equipment Browse", href: "/equipment-marketplace" },
@@ -40,7 +39,6 @@ export default function LaundryGuysNavigation() {
     { 
       name: "Financing", 
       href: "/dual-choice-config", 
-      icon: <DollarSign className="h-5 w-5" />,
       description: "Capital & Payment Solutions",
       subitems: [
         { name: "Expert Financing Package", href: "/financing-capital-pro" },

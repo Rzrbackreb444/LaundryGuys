@@ -68,7 +68,7 @@ export default function LaundryGuysHomePremium() {
   const industryStats = [
     { label: "Average Business Value", value: "$480K", icon: <DollarSign className="h-5 w-5" /> },
     { label: "Industry Success Rate", value: "95%", icon: <TrendingUp className="h-5 w-5" /> },
-    { label: "Years of Experience", value: "50+", icon: <Award className="h-5 w-5" /> },
+    { label: "Years of Experience", value: "30+", icon: <Award className="h-5 w-5" /> },
     { label: "ROI Potential", value: "20-35%", icon: <BarChart3 className="h-5 w-5" /> }
   ];
 

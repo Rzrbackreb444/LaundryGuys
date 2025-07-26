@@ -33,6 +33,7 @@ import OptimalBusinessFlow from "@/pages/OptimalBusinessFlow";
 import ToolsMarketplace from "@/pages/ToolsMarketplace";
 import TokenPricing from "@/pages/TokenPricing";
 import DualChoiceConfig from "@/pages/DualChoiceConfig";
+import EquipmentDiagnosticsPro from "@/pages/EquipmentDiagnosticsPro";
 import LaundryGuysNavigation from "@/components/LaundryGuysNavigation";
 
 import Landing from "@/pages/Landing";
@@ -73,6 +74,7 @@ function Router() {
       <Route path="/expert-location" component={ExpertLocationAnalysis} />
       <Route path="/servicetech-ai" component={ServiceTechAI} />
       <Route path="/ai-service-tech-premium" component={lazy(() => import("./pages/AIServiceTechPremium"))} />
+      <Route path="/equipment-diagnostics-pro" component={EquipmentDiagnosticsPro} />
       <Route path="/complete-journey" component={CompleteBusinessJourney} />
       <Route path="/innovation-lab" component={InnovationLab} />
       <Route path="/premium-3d-design" component={Premium3DDesign} />

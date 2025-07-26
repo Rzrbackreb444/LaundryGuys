@@ -6,6 +6,7 @@ import { dualAI } from "./dualAI";
 import { setupAuth, isAuthenticated } from './replitAuth';
 import { QualificationEngine, getCensusData, DualAI, PerformanceOptimizer } from './realData';
 import tokenRoutes from './routes/tokens';
+import { registerEquipmentRoutes } from './routes/equipment';
 
 // Initialize performance monitoring
 const perfOptimizer = PerformanceOptimizer.getInstance();
@@ -520,6 +521,9 @@ export async function registerRoutes(app: Express): Promise<Server> {
 
   // Token routes
   app.use("/api/tokens", tokenRoutes);
+
+  // Equipment diagnostic routes
+  registerEquipmentRoutes(app);
 
   const httpServer = createServer(app);
   return httpServer;
