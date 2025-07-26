@@ -39,7 +39,7 @@ export default function UserDashboard() {
                 Welcome back, {user?.firstName || 'Laundry Professional'}!
               </h1>
               <p className="text-gray-600 dark:text-gray-300 mt-2">
-                Your complete laundromat business command center
+                Your complete business ecosystem - not just software, but your success partner
               </p>
             </div>
             <div className="flex items-center gap-2">
@@ -52,6 +52,41 @@ export default function UserDashboard() {
             </div>
           </div>
         </div>
+
+        {/* Optimal Business Flow CTA */}
+        <Card className="bg-gradient-to-r from-teal-500 to-blue-600 text-white">
+          <CardContent className="p-6">
+            <div className="flex items-center justify-between">
+              <div>
+                <h2 className="text-2xl font-bold mb-2">Your Business Success Journey</h2>
+                <p className="text-teal-100 mb-4">
+                  Follow our proven 8-step ecosystem from market analysis to profitable exit. 
+                  Real business value, not just tools.
+                </p>
+                <div className="flex items-center space-x-4 text-sm">
+                  <div className="flex items-center">
+                    <MapPin className="w-4 h-4 mr-1" />
+                    Market Analysis
+                  </div>
+                  <div className="flex items-center">
+                    <DollarSign className="w-4 h-4 mr-1" />
+                    Funding Network
+                  </div>
+                  <div className="flex items-center">
+                    <TrendingUp className="w-4 h-4 mr-1" />
+                    Growth & Exit
+                  </div>
+                </div>
+              </div>
+              <Button asChild variant="secondary" size="lg" className="bg-white text-teal-600 hover:bg-gray-100">
+                <Link href="/optimal-flow">
+                  View Your Journey
+                  <ArrowRight className="w-5 h-5 ml-2" />
+                </Link>
+              </Button>
+            </div>
+          </CardContent>
+        </Card>
 
         {/* Quick Stats */}
         <div className="grid grid-cols-1 md:grid-cols-4 gap-6">

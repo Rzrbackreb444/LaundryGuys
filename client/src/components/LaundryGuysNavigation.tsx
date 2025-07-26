@@ -12,15 +12,13 @@ export default function LaundryGuysNavigation() {
   const [isOpen, setIsOpen] = useState(false);
 
   const navigation = [
-    { name: "Home", href: "/", icon: <Building2 className="h-4 w-4" /> },
-    { name: "Platform Hub", href: "/platform-hub", icon: <LayoutDashboard className="h-4 w-4" /> },
-    { name: "Construction", href: "/premium-3d-design", icon: "🏗️" },
-    { name: "Dashboard", href: "/dashboard", icon: <Target className="h-4 w-4" /> },
-    { name: "AI Location", href: "/ai-location", icon: "🧠" },
-    { name: "Expert Location", href: "/expert-location", icon: "📍" },
+    { name: "Dashboard", href: "/", icon: <Building2 className="h-4 w-4" /> },
+    { name: "Success Journey", href: "/optimal-flow", icon: <Target className="h-4 w-4" />, featured: true },
+    { name: "Market Analysis", href: "/location-analysis", icon: "📊" },
+    { name: "Funding Network", href: "/consulting", icon: "💰" },
+    { name: "Equipment", href: "/equipment", icon: "🏭" },
     { name: "ServiceTech AI", href: "/servicetech-ai", icon: "🔧" },
-    { name: "Parts Store", href: "/parts-marketplace", icon: "🛠️" },
-    { name: "Find Laundromat", href: "/laundry-locator", icon: "📍" },
+    { name: "Business Systems", href: "/professional-documents", icon: "📋" },
     { name: "Innovation Lab", href: "/innovation-lab", icon: "⚡" },
     { name: "Contact", href: "/contact", icon: <Phone className="h-4 w-4" /> }
   ];
@@ -59,10 +57,11 @@ export default function LaundryGuysNavigation() {
                     <Button
                       variant={location === item.href ? "default" : "ghost"}
                       size="sm"
-                      className="flex items-center gap-2"
+                      className={`flex items-center gap-2 ${item.featured ? 'bg-teal-600 text-white hover:bg-teal-700' : ''}`}
                     >
                       {item.icon}
                       {item.name}
+                      {item.featured && <Badge variant="secondary" className="ml-1 bg-yellow-500 text-white text-xs">NEW</Badge>}
                     </Button>
                   </Link>
                 </NavigationMenuItem>

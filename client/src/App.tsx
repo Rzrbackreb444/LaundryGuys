@@ -27,6 +27,7 @@ import Premium3DDesign from "@/pages/Premium3DDesign";
 import AIConsultingPro from "@/pages/AIConsultingPro";
 import PartsMarketplace from "@/pages/PartsMarketplace";
 import LaundryLocator from "@/pages/LaundryLocator";
+import OptimalBusinessFlow from "@/pages/OptimalBusinessFlow";
 import LaundryGuysNavigation from "@/components/LaundryGuysNavigation";
 
 import Landing from "@/pages/Landing";
@@ -75,6 +76,7 @@ function Router() {
           <Route path="/ai-consulting-pro" component={AIConsultingPro} />
           <Route path="/parts-marketplace" component={PartsMarketplace} />
           <Route path="/laundry-locator" component={LaundryLocator} />
+          <Route path="/optimal-flow" component={OptimalBusinessFlow} />
           <Route path="/profile" component={ProfileSettings} />
           <Route path="/purchases" component={PurchaseHistory} />
           <Route path="/contact" component={Contact} />
