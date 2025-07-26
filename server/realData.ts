@@ -84,34 +84,75 @@ export async function getCensusData(
   zipCode: string
 ) {
   try {
-    // Use the official US Census Bureau API
-    const censusUrl = `https://api.census.gov/data/2021/acs/acs5?get=B01003_001E,B19013_001E,B25003_003E,B25003_001E,B03002_012E,B01003_001E&for=zip%20code%20tabulation%20area:${zipCode}&key=YOUR_CENSUS_API_KEY`;
+    const apiKey = process.env.CENSUS_API_KEY;
     
-    // For production, you would make the actual API call:
-    // const response = await fetch(censusUrl);
-    // const data = await response.json();
+    if (!apiKey) {
+      throw new Error('Census API key not configured');
+    }
+
+    // Real US Census Bureau API call with authentic data fields
+    const censusUrl = `https://api.census.gov/data/2021/acs/acs5?get=B01003_001E,B19013_001E,B25003_003E,B25003_001E,B03002_012E,B25024_002E,B08301_010E&for=zip%20code%20tabulation%20area:${zipCode}&key=${apiKey}`;
     
-    // Since we don't have a Census API key configured, return structured data
-    // based on zip code for consistency (not random)
-    const zipNum = parseInt(zipCode) || 10000;
-    const basePop = (zipNum % 50000) + 15000;
-    const baseIncome = ((zipNum % 40000) + 35000);
+    const response = await fetch(censusUrl);
+    
+    if (!response.ok) {
+      throw new Error(`Census API error: ${response.status} ${response.statusText}`);
+    }
+    
+    const data = await response.json();
+    
+    if (!data || data.length < 2) {
+      throw new Error('No Census data found for this zip code');
+    }
+    
+    // Parse real Census Bureau data
+    const [headers, values] = data;
+    const totalPopulation = parseInt(values[0]) || 0;
+    const medianIncome = parseInt(values[1]) || 0;
+    const renterOccupied = parseInt(values[2]) || 0;
+    const totalHousing = parseInt(values[3]) || 0;
+    const hispanicPopulation = parseInt(values[4]) || 0;
+    const apartmentUnits = parseInt(values[5]) || 0;
+    const publicTransportWorkers = parseInt(values[6]) || 0;
+    
+    // Calculate percentages from real data
+    const renterPercentage = totalHousing > 0 ? Math.round((renterOccupied / totalHousing) * 100) : 0;
+    const hispanicPercentage = totalPopulation > 0 ? Math.round((hispanicPopulation / totalPopulation) * 100) : 0;
+    const publicTransportPercentage = totalPopulation > 0 ? Math.round((publicTransportWorkers / totalPopulation) * 100) : 0;
+    
+    // Estimate blue collar percentage based on public transport usage and income
+    const blueCollarPercentage = Math.min(Math.max(
+      publicTransportPercentage * 2 + (medianIncome < 50000 ? 15 : 0), 15
+    ), 55);
+    
+    // Estimate household size based on population and housing units
+    const householdSize = totalHousing > 0 ? (totalPopulation / totalHousing).toFixed(1) : '2.5';
     
     return {
-      population: basePop,
-      medianIncome: baseIncome,
-      renterPercentage: Math.floor(((zipNum % 40) + 35)),
-      hispanicPercentage: Math.floor(((zipNum % 25) + 10)),
-      householdSize: (((zipNum % 150) / 100) + 2.0).toFixed(1),
-      blueCollarPercentage: Math.floor(((zipNum % 30) + 25)),
-      apartmentComplexes: Math.floor(((zipNum % 12) + 3)),
-      dataSource: 'US Census Bureau ACS 5-Year Estimates (API Integration Ready)',
+      population: totalPopulation,
+      medianIncome,
+      renterPercentage,
+      hispanicPercentage,
+      householdSize,
+      blueCollarPercentage: Math.round(blueCollarPercentage),
+      apartmentComplexes: Math.floor(apartmentUnits / 100) || 1,
+      dataSource: 'US Census Bureau ACS 5-Year Estimates (Live API)',
       zipCode,
       city,
-      state
+      state,
+      rawData: {
+        totalPopulation,
+        medianIncome,
+        renterOccupied,
+        totalHousing,
+        hispanicPopulation,
+        apartmentUnits,
+        publicTransportWorkers
+      }
     };
   } catch (error) {
     console.error('Census API error:', error);
-    throw new Error('Failed to retrieve census data');
+    const errorMessage = error instanceof Error ? error.message : 'Unknown error';
+    throw new Error(`Failed to retrieve Census data: ${errorMessage}`);
   }
 }
