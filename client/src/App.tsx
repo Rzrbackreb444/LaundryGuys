@@ -38,6 +38,7 @@ import LaundryGuysNavigation from "@/components/LaundryGuysNavigation";
 import Checkout from "@/pages/Checkout";
 import PaymentSuccess from "@/pages/PaymentSuccess";
 import PaymentDashboard from "@/pages/PaymentDashboard";
+import OwnerJourney from "@/pages/OwnerJourney";
 
 import Landing from "@/pages/Landing";
 import { useAuth } from "@/hooks/useAuth";
