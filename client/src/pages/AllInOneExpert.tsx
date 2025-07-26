@@ -211,37 +211,58 @@ export default function AllInOneExpert() {
 
   const pricingTiers = [
     {
-      name: "All-in-One Expert Package",
+      name: "Essential Package",
+      price: 15000,
+      popular: false,
+      includes: [
+        "Location Intelligence Pro analysis",
+        "Equipment consultation and sourcing guidance",
+        "Basic financing assistance and documentation",
+        "Digital service tech setup consultation",
+        "6-month expert support access",
+        "Success methodology implementation",
+        "Business plan framework and guidance"
+      ],
+      timeline: "4-6 weeks",
+      savings: "Perfect for focused business launch",
+      description: "Core services for new laundromat owners"
+    },
+    {
+      name: "Complete Business Solution",
       price: 35000,
       popular: true,
       includes: [
-        "All 4 specialty services included",
-        "Single expert coordination across all areas",
-        "Guaranteed timeline and delivery coordination",
-        "12 months unlimited consultation support",
-        "Priority access and expedited service",
-        "Complete project management and oversight",
-        "Success guarantee with accountability",
-        "Annual business optimization review"
+        "Everything in Essential Package",
+        "Advanced market analysis with competition study",
+        "Complete equipment procurement management",
+        "SBA loan application with full documentation",
+        "Advanced digital monitoring and analytics setup",
+        "12 months unlimited expert consultation",
+        "Marketing strategy and customer acquisition plan",
+        "Success guarantee with timeline commitment"
       ],
       timeline: "6-8 weeks",
-      savings: "Save $23,000 vs individual specialty services",
-      specialtyPrice: 48000
+      savings: "Save $13,000 vs individual services",
+      specialtyPrice: 48000,
+      description: "Most comprehensive business solution"
     },
     {
-      name: "Custom Specialty Mix",
-      price: "À la carte",
+      name: "Enterprise System",
+      price: 55000,
       popular: false,
       includes: [
-        "Choose 2-3 specialty services that fit your needs",
-        "Same expert handles selected specialties",
-        "Coordination between chosen services",
-        "6-9 months consultation support",
-        "Service-specific guarantees apply",
-        "Flexible timeline based on selection"
+        "Everything in Complete Solution",
+        "Multi-location expansion planning and strategy",
+        "Investor presentation materials and modeling",
+        "24/7 priority support and emergency assistance",
+        "Quarterly business optimization reviews",
+        "Annual strategic planning and market updates",
+        "Network access to industry experts and owners",
+        "White-label platform licensing options"
       ],
-      timeline: "3-6 weeks",
-      savings: "10% discount when combining 2+ specialties"
+      timeline: "8-12 weeks",
+      savings: "Save $25,000+ vs traditional consulting",
+      description: "Enterprise-grade business system"
     }
   ];
 
@@ -283,13 +304,13 @@ export default function AllInOneExpert() {
               All-in-One Expert Package
             </Badge>
             <h1 className="text-5xl md:text-6xl font-bold text-gray-900 dark:text-white mb-6">
-              One Expert.
-              <span className="text-teal-600 block">Everything You Need.</span>
+              Premium Business Solutions
+              <span className="text-teal-600 block">Simplified. Expert. Guaranteed.</span>
             </h1>
             <p className="text-xl text-gray-600 dark:text-gray-300 max-w-4xl mx-auto mb-8">
-              Stop juggling multiple consultants. Get location analysis, equipment selection, 
-              financing, digital service tech, and complete business setup from one expert 
-              who handles everything from start to profitable operations.
+              Three simple packages. One expert handles everything. Complete accountability 
+              from site selection to profitable operations. No confusion, no coordination chaos, 
+              just results.
             </p>
             
             <div className="flex flex-wrap justify-center gap-6 text-lg font-semibold">

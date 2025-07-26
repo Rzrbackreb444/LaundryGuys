@@ -15,50 +15,37 @@ export default function LaundryGuysNavigation() {
   const navigation = [
     { name: "Dashboard", href: "/", icon: <Building2 className="h-4 w-4" /> },
     { 
-      name: "Marketplace", 
-      href: "/equipment", 
-      icon: <Building2 className="h-5 w-5" />,
-      description: "Equipment, Parts & Real Estate",
-      subitems: [
-        { name: "Equipment", href: "/equipment" },
-        { name: "Parts", href: "/parts-marketplace" },
-        { name: "Real Estate", href: "/laundry-locator" }
-      ]
-    },
-    { 
-      name: "Business", 
-      href: "/optimal-flow", 
-      icon: <Target className="h-5 w-5" />,
-      description: "Templates & Resources",
-      subitems: [
-        { name: "Success Journey", href: "/optimal-flow" },
-        { name: "Business Templates", href: "/tools-marketplace" },
-        { name: "Industry Resources", href: "/parts-marketplace" }
-      ]
-    },
-    { 
       name: "Expert Services", 
       href: "/all-in-one-expert", 
       icon: <Users className="h-5 w-5" />,
-      description: "Complete Business Expert Package",
+      description: "Premium Business Solutions",
       featured: true,
       subitems: [
-        { name: "All-in-One Expert", href: "/all-in-one-expert" },
-        { name: "Location Intelligence Pro", href: "/location-intelligence-pro" },
-        { name: "Equipment & Setup Pro", href: "/equipment-setup-pro" },
-        { name: "Financing & Capital Pro", href: "/financing-capital-pro" },
-        { name: "Digital Service Tech Pro", href: "/digital-service-tech-pro" }
+        { name: "Complete Business Solution ($35K)", href: "/all-in-one-expert" },
+        { name: "Essential Package ($15K)", href: "/essential-package" },
+        { name: "Enterprise System ($55K)", href: "/enterprise-package" }
+      ]
+    },
+    { 
+      name: "Marketplace", 
+      href: "/equipment-marketplace", 
+      icon: <Building2 className="h-5 w-5" />,
+      description: "Equipment & Real Estate Hub",
+      subitems: [
+        { name: "Equipment Browse", href: "/equipment-marketplace" },
+        { name: "Real Estate Listings", href: "/laundry-locator" },
+        { name: "Parts Department", href: "/parts-marketplace" }
       ]
     },
     { 
       name: "Financing", 
       href: "/dual-choice-config", 
       icon: <DollarSign className="h-5 w-5" />,
-      description: "Capital & Funding Options",
+      description: "Capital & Payment Solutions",
       subitems: [
-        { name: "Equipment Financing", href: "/equipment-calculator" },
-        { name: "Capital Options", href: "/dual-choice-config" },
-        { name: "White Label Setup", href: "/token-pricing" }
+        { name: "Expert Financing Package", href: "/financing-capital-pro" },
+        { name: "Equipment Calculator", href: "/equipment-calculator" },
+        { name: "Token Pricing", href: "/token-pricing" }
       ]
     }
   ];
