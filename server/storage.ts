@@ -97,8 +97,9 @@ export interface IStorage {
   getUserTokens(userId: string): Promise<UserTokens | undefined>;
   createUserTokens(tokens: InsertUserTokens): Promise<UserTokens>;
   updateTokenBalance(userId: string, amount: number): Promise<UserTokens>;
-  spendTokens(userId: string, amount: number, source: string, description: string, referenceId?: string): Promise<boolean>;
-  addTokens(userId: string, amount: number, source: string, description: string): Promise<UserTokens>;
+  getTokenBalance(userId: string): Promise<number>;
+  spendTokens(userId: string, amount: number, description: string, category?: string): Promise<TokenTransaction>;
+  addTokens(userId: string, amount: number, description: string, transactionId?: string): Promise<TokenTransaction>;
   getTokenTransactions(userId: string): Promise<TokenTransaction[]>;
   getTokenPricing(): Promise<TokenPricing[]>;
   getTokenPricingByAction(action: string): Promise<TokenPricing | undefined>;
@@ -336,25 +337,29 @@ export class DatabaseStorage implements IStorage {
     return updated;
   }
 
-  async spendTokens(userId: string, amount: number, source: string, description: string, referenceId?: string): Promise<boolean> {
+  async getTokenBalance(userId: string): Promise<number> {
+    const userToken = await this.getUserTokens(userId);
+    return userToken?.balance || 0;
+  }
+
+  async spendTokens(userId: string, amount: number, description: string, category?: string): Promise<TokenTransaction> {
     const currentTokens = await this.getUserTokens(userId);
     if (!currentTokens || currentTokens.balance < amount) {
-      return false;
+      throw new Error('Insufficient token balance');
     }
 
     const newBalance = currentTokens.balance - amount;
     
     // Create transaction record
-    await db.insert(tokenTransactions).values({
+    const [transaction] = await db.insert(tokenTransactions).values({
       userId,
       amount: -amount,
       type: 'spend',
-      source,
       description,
-      referenceId,
+      category: category || 'general',
       balanceBefore: currentTokens.balance,
       balanceAfter: newBalance,
-    });
+    }).returning();
 
     // Update user token balance
     await db
@@ -366,10 +371,10 @@ export class DatabaseStorage implements IStorage {
       })
       .where(eq(userTokens.userId, userId));
 
-    return true;
+    return transaction;
   }
 
-  async addTokens(userId: string, amount: number, source: string, description: string): Promise<UserTokens> {
+  async addTokens(userId: string, amount: number, description: string, transactionId?: string): Promise<TokenTransaction> {
     let currentTokens = await this.getUserTokens(userId);
     
     if (!currentTokens) {
@@ -385,28 +390,27 @@ export class DatabaseStorage implements IStorage {
     const newBalance = currentTokens.balance + amount;
     
     // Create transaction record
-    await db.insert(tokenTransactions).values({
+    const [transaction] = await db.insert(tokenTransactions).values({
       userId,
       amount,
-      type: 'purchase',
-      source,
+      type: 'add',
       description,
+      referenceId: transactionId,
       balanceBefore: currentTokens.balance,
       balanceAfter: newBalance,
-    });
+    }).returning();
 
     // Update user token balance
-    const [updated] = await db
+    await db
       .update(userTokens)
       .set({ 
         balance: newBalance,
         totalEarned: currentTokens.totalEarned + amount,
         updatedAt: new Date()
       })
-      .where(eq(userTokens.userId, userId))
-      .returning();
+      .where(eq(userTokens.userId, userId));
 
-    return updated;
+    return transaction;
   }
 
   async getTokenTransactions(userId: string): Promise<TokenTransaction[]> {
