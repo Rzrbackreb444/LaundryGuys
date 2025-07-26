@@ -88,7 +88,8 @@ export default function LaundryGuysNavigation() {
         { name: "Professional Services", href: "/professional-services" },
         { name: "Equipment Solutions", href: "/equipment-solutions" },
         { name: "ATM Solutions", href: "/atm-solutions" },
-        { name: "Nicholas Kremers Consulting", href: "/consulting" }
+        { name: "Nicholas Kremers Consulting", href: "/consulting" },
+        { name: "Social Share Strategy", href: "/social-share" }
       ]
     }
   ];

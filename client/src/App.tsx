@@ -51,6 +51,7 @@ import TrueBrutalAssessment from "@/pages/TrueBrutalAssessment";
 import Landing from "@/pages/Landing";
 import RevenueDashboard from "@/pages/RevenueDashboard";
 import PlatformAssessment100 from "@/pages/PlatformAssessment100";
+import SocialShareStrategy from "@/pages/SocialShareStrategy";
 import { useAuth } from "@/hooks/useAuth";
 
 function Router() {
@@ -88,6 +89,7 @@ function Router() {
       <Route path="/true-brutal-assessment" component={TrueBrutalAssessment} />
       <Route path="/revenue-dashboard" component={RevenueDashboard} />
       <Route path="/platform-100" component={PlatformAssessment100} />
+      <Route path="/social-share" component={SocialShareStrategy} />
       
       {/* Business Tools */}
       <Route path="/dashboard" component={Dashboard} />
