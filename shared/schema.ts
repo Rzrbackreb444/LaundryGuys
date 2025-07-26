@@ -256,3 +256,16 @@ export type InsertDocumentAccess = z.infer<typeof insertDocumentAccess>;
 
 // For authentication compatibility
 export type UpsertUser = typeof users.$inferInsert;
+
+// Authentication User Interface
+export interface AuthenticatedUser {
+  id: string;
+  email?: string;
+  firstName?: string;
+  lastName?: string;
+  profileImageUrl?: string;
+  businessName?: string;
+  phone?: string;
+  createdAt?: Date;
+  updatedAt?: Date;
+}
