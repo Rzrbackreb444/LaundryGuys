@@ -46,7 +46,7 @@ export default function OptimalHub() {
             </h1>
             <p className="text-2xl text-slate-300 mb-12 leading-relaxed max-w-4xl mx-auto">
               Professional-grade platform serving the $19.77B global commercial laundry market.<br />
-              <span className="text-teal-400 font-semibold">AI diagnostics • Market intelligence • Equipment marketplace • Expert consultation • Industry community</span>
+              <span className="text-teal-400 font-semibold">AI diagnostics • Market intelligence • Equipment marketplace • AI business advisor • Industry community</span>
             </p>
             
             {/* Enterprise Action Grid */}
@@ -69,10 +69,10 @@ export default function OptimalHub() {
                   Equipment Marketplace
                 </Button>
               </Link>
-              <Link href="/consulting">
+              <Link href="/ai-advisor">
                 <Button className="w-full h-20 bg-gradient-to-r from-green-600 to-green-500 hover:from-green-700 hover:to-green-600 text-lg font-semibold border-2 border-green-400/50 shadow-lg shadow-green-500/25 transform hover:scale-105 transition-all">
-                  <Phone className="h-6 w-6 mr-3" />
-                  Expert Consultation
+                  <Zap className="h-6 w-6 mr-3" />
+                  AI Business Advisor
                 </Button>
               </Link>
             </div>
@@ -172,10 +172,10 @@ export default function OptimalHub() {
                         Location Analysis
                       </Button>
                     </Link>
-                    <Link href="/consulting">
+                    <Link href="/ai-advisor">
                       <Button variant="outline" className="w-full h-12">
-                        <Phone className="h-4 w-4 mr-2" />
-                        Expert Guidance
+                        <Zap className="h-4 w-4 mr-2" />
+                        AI Business Advisor
                       </Button>
                     </Link>
                   </div>
@@ -324,24 +324,31 @@ export default function OptimalHub() {
           </div>
         </div>
 
-        {/* Expert Access */}
-        <div className="bg-green-600 rounded-2xl p-12 text-white text-center">
-          <div className="max-w-3xl mx-auto">
-            <h3 className="text-3xl font-bold mb-4">Need Expert Help?</h3>
-            <p className="text-xl text-green-100 mb-8">
-              Nicholas Kremers: 25+ years experience, $50M+ financed, 96.7% success rate
+        {/* AI-Powered Business Intelligence */}
+        <div className="bg-gradient-to-r from-green-600 via-teal-600 to-blue-600 rounded-2xl p-12 text-white text-center">
+          <div className="max-w-4xl mx-auto">
+            <h3 className="text-4xl font-bold mb-6">Complete AI Business Intelligence</h3>
+            <p className="text-xl text-green-100 mb-8 leading-relaxed">
+              Advanced AI system trained on 25+ years of industry data, $50M+ in transactions, and 96.7% success patterns.<br />
+              <span className="text-white font-semibold">Available 24/7 • Instant responses • No human interaction required</span>
             </p>
-            <div className="flex justify-center gap-4">
-              <Link href="/consulting">
-                <Button className="bg-white text-green-600 hover:bg-green-50 h-14 px-8 text-lg font-medium">
-                  <Phone className="h-5 w-5 mr-3" />
-                  Book Expert Call ($299)
+            <div className="grid md:grid-cols-3 gap-6 max-w-4xl mx-auto">
+              <Link href="/digital-assistant">
+                <Button className="w-full bg-white text-green-600 hover:bg-green-50 h-16 px-6 text-lg font-semibold shadow-lg transform hover:scale-105 transition-all">
+                  <MessageSquare className="h-6 w-6 mr-3" />
+                  AI Diagnostics
                 </Button>
               </Link>
-              <Link href="/digital-assistant">
-                <Button variant="outline" className="border-white text-white hover:bg-white hover:text-green-600 h-14 px-8 text-lg font-medium">
-                  <MessageSquare className="h-5 w-5 mr-3" />
-                  Try AI Assistant (Free)
+              <Link href="/ai-advisor">
+                <Button className="w-full bg-white text-teal-600 hover:bg-teal-50 h-16 px-6 text-lg font-semibold shadow-lg transform hover:scale-105 transition-all">
+                  <Zap className="h-6 w-6 mr-3" />
+                  AI Business Advisor
+                </Button>
+              </Link>
+              <Link href="/industry-research">
+                <Button className="w-full bg-white text-blue-600 hover:bg-blue-50 h-16 px-6 text-lg font-semibold shadow-lg transform hover:scale-105 transition-all">
+                  <BarChart3 className="h-6 w-6 mr-3" />
+                  AI Market Intelligence
                 </Button>
               </Link>
             </div>
