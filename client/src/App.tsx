@@ -47,10 +47,7 @@ import AIAdvisor from "@/pages/AIAdvisor";
 import EquipmentSolutions from "@/pages/EquipmentSolutions";
 import ATMSolutions from "@/pages/ATMSolutions";
 import ProfessionalServices from "@/pages/ProfessionalServices";
-import ComprehensiveAssessment from "@/pages/ComprehensiveAssessment";
-import BrutalAssessment from "@/pages/BrutalAssessment";
 import TrueBrutalAssessment from "@/pages/TrueBrutalAssessment";
-
 import Landing from "@/pages/Landing";
 import { useAuth } from "@/hooks/useAuth";
 
@@ -68,7 +65,11 @@ function Router() {
 
   return (
     <Switch>
-      {/* Shared routes for all users */}
+      {/* Home route */}
+      <Route path="/" component={isAuthenticated ? LaundryGuysHomePremium : Landing} />
+      
+      {/* Public routes */}
+      <Route path="/landing" component={Landing} />
       <Route path="/tools-marketplace" component={ToolsMarketplace} />
       <Route path="/optimal-flow" component={OptimalBusinessFlow} />
       <Route path="/token-pricing" component={TokenPricing} />
@@ -80,19 +81,44 @@ function Router() {
       <Route path="/equipment-solutions" component={EquipmentSolutions} />
       <Route path="/atm-solutions" component={ATMSolutions} />
       <Route path="/professional-services" component={ProfessionalServices} />
-      <Route path="/assessment" component={ComprehensiveAssessment} />
-      <Route path="/brutal-assessment" component={BrutalAssessment} />
+      <Route path="/assessment" component={TrueBrutalAssessment} />
+      <Route path="/brutal-assessment" component={TrueBrutalAssessment} />
       <Route path="/true-brutal-assessment" component={TrueBrutalAssessment} />
       
-      <Route path="/" component={OptimalHub} />
+      {/* Business Tools */}
       <Route path="/dashboard" component={Dashboard} />
-      <Route path="/platform-hub" component={PlatformHub} />
+      <Route path="/user-dashboard" component={Dashboard} />
+      <Route path="/profile" component={Dashboard} />
+      <Route path="/purchase-history" component={PaymentDashboard} />
       <Route path="/crm" component={CRMDashboard} />
-      <Route path="/equipment-calculator" component={EquipmentCalculator} />
+      <Route path="/owner-journey" component={OwnerJourney} />
       <Route path="/location-analysis" component={PremiumLocationAnalysis} />
-      <Route path="/professional-documents" component={ProfessionalDocuments} />
-      <Route path="/consulting" component={ConsultingMarketplace} />
+      <Route path="/ai-location-analysis" component={AILocationAnalysis} />
+      <Route path="/expert-location-analysis" component={ExpertLocationAnalysis} />
+      
+      {/* Marketplace */}
       <Route path="/equipment" component={EquipmentMarketplace} />
+      <Route path="/parts" component={PartsMarketplace} />
+      <Route path="/real-estate" component={RealEstateHub} />
+      <Route path="/financing" component={FinancingHub} />
+      <Route path="/consulting" component={ConsultingMarketplace} />
+      <Route path="/templates" component={ProfessionalDocuments} />
+      
+      {/* Services */}
+      <Route path="/equipment-calculator" component={EquipmentCalculator} />
+      <Route path="/service-tech" component={ServiceTechAI} />
+      <Route path="/ai-consulting" component={AIConsultingPro} />
+      <Route path="/all-in-one" component={AllInOneExpert} />
+      <Route path="/locator" component={LaundryLocator} />
+      <Route path="/dual-choice" component={DualChoiceConfig} />
+      <Route path="/diagnostics" component={EquipmentDiagnosticsPro} />
+      
+      {/* Payment */}
+      <Route path="/checkout" component={Checkout} />
+      <Route path="/payment-success" component={PaymentSuccess} />
+      
+      {/* Legacy routes */}
+      <Route path="/platform-hub" component={PlatformHub} />
       <Route path="/subdomains" component={SubdomainServices} />
       <Route path="/everything" component={LaundryEverything} />
       <Route path="/ai-location" component={AILocationAnalysis} />
@@ -108,10 +134,7 @@ function Router() {
       <Route path="/parts-marketplace" component={PartsMarketplace} />
       <Route path="/laundry-locator" component={LaundryLocator} />
       <Route path="/dual-choice-config" component={DualChoiceConfig} />
-      <Route path="/checkout" component={Checkout} />
-      <Route path="/payment-success" component={PaymentSuccess} />
       <Route path="/payments" component={PaymentDashboard} />
-      <Route path="/owner-journey" component={OwnerJourney} />
       <Route path="/digital-assistant" component={lazy(() => import("./pages/DigitalServiceAssistant"))} />
       <Route path="/unified-platform" component={lazy(() => import("./pages/UnifiedPlatform"))} />
       <Route path="/immersive-hub" component={lazy(() => import("./pages/ImmersiveHub"))} />
@@ -119,6 +142,8 @@ function Router() {
       <Route path="/community-forum" component={lazy(() => import("./pages/CommunityForum"))} />
       <Route path="/industry-research" component={lazy(() => import("./pages/IndustryResearchIntelligence"))} />
       <Route path="/all-in-one-hub" component={OptimalHub} />
+      
+      {/* 404 - Must be last */}
       <Route component={NotFound} />
     </Switch>
   );
