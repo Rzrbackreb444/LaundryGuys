@@ -1,5 +1,5 @@
-// FREE LISTINGS STRATEGY: Build marketplace dominance, monetize backend services
-// All listings are free to demonstrate confidence in platform value
+// WHITE LABEL TOKEN SYSTEM: Partners set their own token-to-dollar values
+// Editable pricing for maximum flexibility across industries
 
 export function calculateListingTokens(value: number, type: 'equipment' | 'real_estate' | 'parts'): number {
   // ALL LISTINGS ARE FREE - we win on backend services

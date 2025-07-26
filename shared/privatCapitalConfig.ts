@@ -1,7 +1,7 @@
-// Private Capital White Label Configuration System
-// Editable token values and capital deployment settings
+// White Label Token Configuration System
+// Partners can set their own token-to-dollar values
 
-export interface PrivateCapitalConfig {
+export interface WhiteLabelConfig {
   partnerName: string;
   capitalAvailable: number;  // Actual cash available for deployment
   tokenEconomy: {
