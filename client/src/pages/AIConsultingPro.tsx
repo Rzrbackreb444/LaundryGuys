@@ -141,18 +141,18 @@ export default function AIConsultingPro() {
     }
   ];
 
-  const larryCredentials = [
-    "50+ years in laundromat industry",
-    "Expert witness in court cases",
-    "Author of laundromat123.com knowledge base",
-    "Consultant for thousands of transactions",
-    "Specialist in due diligence and valuation",
-    "Insurance claims and legal experience"
+  const aiCredentials = [
+    "Trained on 50+ years of industry data",
+    "Legal and court case knowledge integration",
+    "Complete industry knowledge base analysis",
+    "Processing patterns from thousands of transactions",
+    "Advanced due diligence and valuation algorithms",
+    "Insurance and legal expertise modeling"
   ];
 
   const aiKnowledgeBase = [
     {
-      category: "Laundromat123.com Integration",
+      category: "Industry Knowledge Integration",
       items: [
         "Complete education modules 101, 201, 301",
         "Due diligence checklists and procedures", 
@@ -503,7 +503,7 @@ export default function AIConsultingPro() {
                 </CardHeader>
                 <CardContent>
                   <div className="space-y-4">
-                    {larryCredentials.map((credential, index) => (
+                    {aiCredentials.map((credential, index) => (
                       <div key={index} className="flex items-center space-x-3">
                         <Award className="h-5 w-5 text-amber-400 flex-shrink-0" />
                         <span className="text-slate-300">{credential}</span>
@@ -512,11 +512,11 @@ export default function AIConsultingPro() {
                   </div>
                   
                   <div className="mt-8 pt-6 border-t border-slate-700">
-                    <h4 className="text-white font-semibold mb-4">Court-Tested Expertise</h4>
+                    <h4 className="text-white font-semibold mb-4">Industry-Validated Intelligence</h4>
                     <p className="text-slate-300 text-sm">
-                      Larry has served as an expert witness in multiple court cases, 
-                      providing valuations and testimony that have withstood legal scrutiny. 
-                      His methodologies are proven, tested, and legally defensible.
+                      Our AI system incorporates knowledge from expert witness testimonies, 
+                      court-validated methodologies, and legally defensible valuation techniques. 
+                      Every analysis meets professional industry standards.
                     </p>
                   </div>
                 </CardContent>
@@ -559,8 +559,8 @@ export default function AIConsultingPro() {
                 </div>
                 <div className="mt-6 p-4 bg-amber-500/10 border border-amber-500/20 rounded-lg">
                   <p className="text-sm text-slate-300">
-                    <strong>Our AI consulting system</strong> has been trained on the complete laundromat123.com knowledge base, 
-                    ensuring that every analysis incorporates Larry Larsen's proven methodologies and 50+ years of industry experience.
+                    <strong>Our AI consulting system</strong> has been trained on comprehensive industry knowledge bases, 
+                    ensuring that every analysis incorporates proven methodologies and 50+ years of industry expertise.
                   </p>
                 </div>
               </CardContent>

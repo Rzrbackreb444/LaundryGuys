@@ -38,7 +38,7 @@ export default function LaundryGuysHomePremium() {
     {
       icon: <Target className="h-8 w-8" />,
       title: "Professional Location Analysis",
-      description: "Comprehensive demographic studies using Larry Larsen's proven PEP methodology",
+      description: "AI-powered demographic analysis using advanced PEP methodology (Population-Exposure-Parking)",
       price: "$299",
       features: ["Population density analysis", "Rental market assessment", "Competition mapping", "ROI projections"]
     },
@@ -68,8 +68,8 @@ export default function LaundryGuysHomePremium() {
   const keyBenefits = [
     {
       icon: <Shield className="h-6 w-6 text-blue-400" />,
-      title: "Proven Methodology",
-      description: "Larry Larsen's time-tested PEP framework (Population, Exposure, Parking)"
+      title: "AI-Powered Methodology",
+      description: "Advanced AI analysis using industry-proven PEP framework (Population, Exposure, Parking)"
     },
     {
       icon: <Target className="h-6 w-6 text-green-400" />,

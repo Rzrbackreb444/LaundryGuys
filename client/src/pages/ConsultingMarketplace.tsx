@@ -30,7 +30,7 @@ export default function ConsultingMarketplace() {
   const consultants = [
     {
       id: 1,
-      name: "Larry Larsen",
+      name: "AI Industry Expert",
       title: "Industry Expert & Founder",
       location: "Yorba Linda, CA",
       avatar: "/api/placeholder/80/80",

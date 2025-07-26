@@ -64,7 +64,7 @@ export default function PremiumLocationAnalysis() {
   const [results, setResults] = useState<DemographicResults | null>(null);
   const [analysisStep, setAnalysisStep] = useState(0);
 
-  // Simulate the analysis process based on Larry Larsen's methodology
+  // Simulate the analysis process based on AI-powered industry methodology
   const handleAnalysis = async () => {
     setIsAnalyzing(true);
     setAnalysisStep(0);

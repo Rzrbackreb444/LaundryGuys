@@ -42,7 +42,7 @@ interface DocumentTemplate {
   preview: string;
   icon: JSX.Element;
   featured: boolean;
-  larryApproved: boolean;
+  aiVerified: boolean;
 }
 
 export default function ProfessionalDocuments() {
@@ -54,16 +54,16 @@ export default function ProfessionalDocuments() {
     {
       id: "site-selection-guide",
       title: "Professional Site Selection Guide",
-      description: "Comprehensive guide using Larry Larsen's PEP methodology for optimal location selection",
+      description: "Comprehensive guide using AI-powered PEP methodology for optimal location selection",
       category: "Site Selection",
       price: 299,
       difficulty: "Expert",
       pages: 45,
       includes: ["PEP framework analysis", "Demographic study templates", "Competition assessment forms", "ROI calculation worksheets"],
-      preview: "Master the art of location selection with Larry Larsen's proven Population-Exposure-Parking methodology...",
+      preview: "Master the art of location selection with AI-powered Population-Exposure-Parking methodology...",
       icon: <MapPin className="h-6 w-6" />,
       featured: true,
-      larryApproved: true
+      aiVerified: true
     },
     {
       id: "business-plan-template",
@@ -77,7 +77,7 @@ export default function ProfessionalDocuments() {
       preview: "Create a compelling business plan that impresses lenders and guides your success...",
       icon: <FileText className="h-6 w-6" />,
       featured: true,
-      larryApproved: true
+      aiVerified: true
     },
     {
       id: "due-diligence-checklist",
@@ -91,7 +91,7 @@ export default function ProfessionalDocuments() {
       preview: "Avoid costly mistakes with this comprehensive due diligence framework...",
       icon: <CheckCircle className="h-6 w-6" />,
       featured: false,
-      larryApproved: true
+      aiVerified: true
     },
     {
       id: "financial-calculator-suite",
@@ -105,7 +105,7 @@ export default function ProfessionalDocuments() {
       preview: "Make data-driven financial decisions with professional-grade calculation tools...",
       icon: <Calculator className="h-6 w-6" />,
       featured: true,
-      larryApproved: true
+      aiVerified: true
     },
     {
       id: "equipment-inspection-guide",
@@ -119,7 +119,7 @@ export default function ProfessionalDocuments() {
       preview: "Accurately assess equipment value and condition with industry-standard methods...",
       icon: <Wrench className="h-6 w-6" />,
       featured: false,
-      larryApproved: true
+      aiVerified: true
     },
     {
       id: "legal-compliance-package",
@@ -133,7 +133,7 @@ export default function ProfessionalDocuments() {
       preview: "Protect your investment with proper legal structure and compliance documentation...",
       icon: <Scale className="h-6 w-6" />,
       featured: false,
-      larryApproved: true
+      aiVerified: true
     },
     {
       id: "operational-procedures-manual",
@@ -147,7 +147,7 @@ export default function ProfessionalDocuments() {
       preview: "Establish professional operations with detailed procedures and protocols...",
       icon: <BookOpen className="h-6 w-6" />,
       featured: false,
-      larryApproved: true
+      aiVerified: true
     },
     {
       id: "market-analysis-toolkit",
@@ -228,7 +228,7 @@ export default function ProfessionalDocuments() {
             <div className="flex items-center justify-center space-x-6">
               <Badge className="bg-purple-500/10 text-purple-400 border-purple-500/20">
                 <Award className="h-4 w-4 mr-2" />
-                Larry Larsen Approved
+                AI Expert Verified
               </Badge>
               <Badge className="bg-blue-500/10 text-blue-400 border-blue-500/20">
                 <Shield className="h-4 w-4 mr-2" />
@@ -463,7 +463,7 @@ export default function ProfessionalDocuments() {
               </div>
               
               <p className="text-slate-300 mb-6 max-w-2xl mx-auto">
-                Get all Larry Larsen approved templates and guides in one comprehensive package. 
+                Get all AI expert verified templates and guides in one comprehensive package. 
                 Save over 60% compared to individual purchases.
               </p>
               
@@ -494,7 +494,7 @@ export default function ProfessionalDocuments() {
               <div className="flex items-center justify-center space-x-6 mt-6 text-sm text-slate-400">
                 <div className="flex items-center space-x-2">
                   <CheckCircle className="h-4 w-4 text-green-400" />
-                  <span>All Larry Larsen approved templates</span>
+                  <span>All AI expert verified templates</span>
                 </div>
                 <div className="flex items-center space-x-2">
                   <CheckCircle className="h-4 w-4 text-green-400" />
