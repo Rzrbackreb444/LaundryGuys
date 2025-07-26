@@ -1,23 +1,28 @@
-// Dynamic token pricing calculations
+// Unified token pricing: percentage of listing value
+// 1 token = $0.10, so pricing is based on percentage of listing value
+
+export function calculateListingTokens(value: number, type: 'equipment' | 'real_estate' | 'parts'): number {
+  if (type === 'parts') {
+    return 10; // Flat $1.00 for parts regardless of value
+  }
+  
+  // Unified pricing: 0.05% of listing value (5 cents per $100)
+  // Minimum 10 tokens ($1.00), Maximum 200 tokens ($20.00)
+  const percentageTokens = Math.round(value * 0.0005); // 0.05% as tokens
+  
+  return Math.max(10, Math.min(200, percentageTokens));
+}
 
 export function calculateEquipmentTokens(value: number): number {
-  if (value < 5000) return 15;
-  if (value < 15000) return 25;
-  if (value < 50000) return 50;
-  if (value < 100000) return 75;
-  return 100;
+  return calculateListingTokens(value, 'equipment');
 }
 
 export function calculateRealEstateTokens(value: number): number {
-  if (value < 100000) return 25;
-  if (value < 300000) return 50;
-  if (value < 500000) return 75;
-  if (value < 1000000) return 100;
-  return 150;
+  return calculateListingTokens(value, 'real_estate');
 }
 
 export function calculatePartsTokens(value: number): number {
-  return 10; // Flat rate for all parts
+  return calculateListingTokens(value, 'parts');
 }
 
 export function calculateFeaturedUpgrade(baseTokens: number): number {
@@ -25,21 +30,19 @@ export function calculateFeaturedUpgrade(baseTokens: number): number {
 }
 
 export function getTokenValueDescription(type: 'equipment' | 'real_estate' | 'parts', value: number): string {
-  switch (type) {
-    case 'equipment':
-      const equipTokens = calculateEquipmentTokens(value);
-      return `${equipTokens} tokens ($${(equipTokens * 0.1).toFixed(2)}) for $${value.toLocaleString()} equipment`;
-    
-    case 'real_estate':
-      const realEstateTokens = calculateRealEstateTokens(value);
-      return `${realEstateTokens} tokens ($${(realEstateTokens * 0.1).toFixed(2)}) for $${value.toLocaleString()} property`;
-    
-    case 'parts':
-      return `10 tokens ($1.00) for any parts listing`;
-    
-    default:
-      return '';
+  const tokens = calculateListingTokens(value, type);
+  const cost = (tokens * 0.1).toFixed(2);
+  
+  if (type === 'parts') {
+    return `10 tokens ($1.00) for any parts listing`;
   }
+  
+  const percentage = ((tokens * 0.1) / value * 100).toFixed(3);
+  return `${tokens} tokens ($${cost}) for $${value.toLocaleString()} ${type.replace('_', ' ')} (${percentage}% of value)`;
+}
+
+export function getUnifiedPricingExplanation(): string {
+  return "Unified pricing: 0.05% of listing value (5 cents per $100). Minimum $1.00, Maximum $20.00 per listing.";
 }
 
 // Token package pricing with bonuses
