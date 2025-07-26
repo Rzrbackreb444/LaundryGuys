@@ -178,24 +178,24 @@ export default function PartsMarketplace() {
 
   const serviceFeatures = [
     {
-      icon: <Truck className="h-8 w-8 text-blue-400" />,
-      title: "Fast Shipping",
-      description: "Same-day shipping on orders placed before 3 PM EST"
+      icon: <Users className="h-8 w-8 text-blue-400" />,
+      title: "Expert Sourcing",
+      description: "Professional parts experts source exactly what you need"
     },
     {
       icon: <Shield className="h-8 w-8 text-green-400" />,
-      title: "Quality Guarantee",
-      description: "100% genuine OEM and premium compatible parts"
-    },
+      title: "Premium Quality",
+      description: "Genuine OEM and certified compatible parts only"
+    },  
     {
-      icon: <Users className="h-8 w-8 text-purple-400" />,
-      title: "Expert Support",
-      description: "Technical support from certified laundromat technicians"
+      icon: <Wrench className="h-8 w-8 text-purple-400" />,
+      title: "Technical Support",
+      description: "Installation guidance from certified technicians"
     },
     {
       icon: <Target className="h-8 w-8 text-amber-400" />,
-      title: "Compatibility Check",
-      description: "AI-powered compatibility verification for perfect fit"
+      title: "Custom Solutions",
+      description: "Hard-to-find parts sourced through industry networks"
     }
   ];
 
@@ -212,12 +212,12 @@ export default function PartsMarketplace() {
         <div className="container mx-auto px-4">
           <div className="flex items-center justify-between mb-6">
             <div>
-              <h1 className="text-4xl font-bold text-white mb-2">Professional Parts Marketplace</h1>
-              <p className="text-slate-300 text-lg">Genuine OEM & Premium Compatible Parts for All Major Brands</p>
+              <h1 className="text-4xl font-bold text-white mb-2">Premium Parts Department</h1>
+              <p className="text-slate-300 text-lg">Professional-Grade Parts with Expert Sourcing & Technical Support</p>
             </div>
             <Button className="bg-teal-600 hover:bg-teal-700 text-white font-semibold">
               <ShoppingCart className="h-4 w-4 mr-2" />
-              Cart ({cartItems})
+              Quote Cart ({cartItems})
             </Button>
           </div>
           
@@ -289,9 +289,9 @@ export default function PartsMarketplace() {
           </TabsList>
         </Tabs>
 
-        {/* Featured Parts Grid */}
+        {/* Premium Parts Showcase */}
         <div className="mb-12">
-          <h2 className="text-3xl font-bold text-white mb-6">Featured Parts</h2>
+          <h2 className="text-3xl font-bold text-white mb-6">Professional Parts Catalog</h2>
           <div className="grid lg:grid-cols-2 xl:grid-cols-4 gap-6">
             {featuredParts.map((part) => (
               <Card key={part.id} className="bg-slate-800/50 border-slate-600 hover:border-slate-500 transition-colors group">
@@ -363,12 +363,12 @@ export default function PartsMarketplace() {
                       disabled={!part.inStock}
                       className="w-full bg-teal-600 hover:bg-teal-700 text-white"
                     >
-                      <ShoppingCart className="h-4 w-4 mr-2" />
-                      {part.inStock ? 'Add to Cart' : 'Notify When Available'}
+                      <Users className="h-4 w-4 mr-2" />
+                      {part.inStock ? 'Request Quote' : 'Expert Sourcing'}
                     </Button>
                     <Button variant="outline" className="w-full border-slate-600 text-slate-300 hover:bg-slate-700">
-                      <Eye className="h-4 w-4 mr-2" />
-                      View Details
+                      <Wrench className="h-4 w-4 mr-2" />
+                      Technical Specs
                     </Button>
                   </div>
                 </CardContent>
@@ -397,22 +397,22 @@ export default function PartsMarketplace() {
           </div>
         </div>
 
-        {/* Call to Action */}
+        {/* Premium Service Integration */}
         <Card className="bg-gradient-to-r from-teal-600/20 to-blue-600/20 border-teal-500/50">
           <CardContent className="p-8 text-center">
-            <h2 className="text-3xl font-bold text-white mb-4">Need Help Finding the Right Part?</h2>
+            <h2 className="text-3xl font-bold text-white mb-4">Professional Parts & Service Integration</h2>
             <p className="text-slate-300 text-lg mb-6 max-w-2xl mx-auto">
-              Our certified technicians can help you identify and source the exact parts you need. 
-              Get expert assistance with compatibility, installation, and technical support.
+              Connect parts sourcing with ServiceTech AI diagnostics and expert consultation. 
+              Get the right parts with professional installation guidance and ongoing support.
             </p>
             <div className="flex justify-center space-x-4">
               <Button size="lg" className="bg-teal-600 hover:bg-teal-700 text-white font-semibold">
                 <Users className="h-5 w-5 mr-2" />
-                Talk to an Expert
+                Connect with Parts Expert
               </Button>
               <Button size="lg" variant="outline" className="border-slate-600 text-slate-300 hover:bg-slate-700">
-                <Package className="h-5 w-5 mr-2" />
-                Browse All Parts
+                <Wrench className="h-5 w-5 mr-2" />
+                ServiceTech AI Integration
               </Button>
             </div>
           </CardContent>

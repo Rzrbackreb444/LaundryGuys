@@ -75,14 +75,14 @@ export default function ConsultingMarketplace() {
     },
     {
       id: 5,
-      name: "Sarah Mitchell",
-      title: "Virtual Tour & Marketing Specialist",
+      name: "Sarah Mitchell", 
+      title: "Virtual Tour & Real Estate Specialist",
       location: "Portland, OR",
       avatar: "/api/placeholder/80/80",
       rating: 4.9,
       reviews: 156,
       experience: "8 years",
-      specialties: ["360° Virtual Tours", "Digital Marketing", "Customer Experience", "Online Presence"],
+      specialties: ["360° Virtual Tours", "Real Estate Marketing", "Property Showcasing", "Digital Presence"],
       hourlyRate: "$349",
       responseTime: "< 2 hours",
       completedProjects: 240,
@@ -92,7 +92,7 @@ export default function ConsultingMarketplace() {
         "360° Photography Specialist",
         "Google Street View Trusted Pro"
       ],
-      description: "Creates immersive virtual tours that showcase laundromats online, increasing customer engagement and foot traffic through strategic digital marketing.",
+      description: "Creates immersive virtual tours for real estate marketing and property showcasing, helping potential buyers visualize laundromat spaces and layouts.",
       availability: "Available",
       languages: ["English"],
       services: [
@@ -107,14 +107,14 @@ export default function ConsultingMarketplace() {
           duration: "4-6 hours"
         },
         {
-          name: "Digital Marketing Strategy", 
-          price: "$250/hour",
-          duration: "2-4 hours"
+          name: "Real Estate Marketing Package", 
+          price: "$350-$650",
+          duration: "3-5 days"
         },
         {
-          name: "Online Presence Optimization", 
-          price: "$180/hour",
-          duration: "3-5 hours"
+          name: "Property Presentation Consulting", 
+          price: "$200/hour",
+          duration: "2-4 hours"
         }
       ]
     },
