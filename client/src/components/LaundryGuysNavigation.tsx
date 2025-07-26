@@ -5,6 +5,7 @@ import { Badge } from "@/components/ui/badge";
 import { NavigationMenu, NavigationMenuItem, NavigationMenuList } from "@/components/ui/navigation-menu";
 import { Sheet, SheetContent, SheetTrigger } from "@/components/ui/sheet";
 import { Menu, Target, LayoutDashboard, Building2, Phone } from "lucide-react";
+import { TokenStatus } from "@/components/TokenStatus";
 import transparentLogoPath from "@assets/transparent logo tlfg_1753417899708.png";
 
 export default function LaundryGuysNavigation() {

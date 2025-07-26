@@ -6,6 +6,9 @@ import {
   fundingApplications,
   consultationRequests,
   documentAccess,
+  userTokens,
+  tokenTransactions,
+  tokenPricing,
   type User,
   type BusinessProject,
   type LocationAnalysis,
@@ -13,6 +16,9 @@ import {
   type FundingApplication,
   type ConsultationRequest,
   type DocumentAccess,
+  type UserTokens,
+  type TokenTransaction,
+  type TokenPricing,
   type UpsertUser,
   type InsertBusinessProject,
   type InsertLocationAnalysis,
@@ -20,6 +26,9 @@ import {
   type InsertFundingApplication,
   type InsertConsultationRequest,
   type InsertDocumentAccess,
+  type InsertUserTokens,
+  type InsertTokenTransaction,
+  type InsertTokenPricing,
   crmLeads,
   type CrmLead,
   type InsertCrmLead,
@@ -83,6 +92,16 @@ export interface IStorage {
   createCrmActivity(activity: InsertCrmActivity): Promise<CrmActivity>;
   getCrmActivitiesForLead(leadId: string): Promise<CrmActivity[]>;
   getAllCrmActivities(): Promise<CrmActivity[]>;
+  
+  // Token operations
+  getUserTokens(userId: string): Promise<UserTokens | undefined>;
+  createUserTokens(tokens: InsertUserTokens): Promise<UserTokens>;
+  updateTokenBalance(userId: string, amount: number): Promise<UserTokens>;
+  spendTokens(userId: string, amount: number, source: string, description: string, referenceId?: string): Promise<boolean>;
+  addTokens(userId: string, amount: number, source: string, description: string): Promise<UserTokens>;
+  getTokenTransactions(userId: string): Promise<TokenTransaction[]>;
+  getTokenPricing(): Promise<TokenPricing[]>;
+  getTokenPricingByAction(action: string): Promise<TokenPricing | undefined>;
 }
 
 export class DatabaseStorage implements IStorage {
@@ -292,6 +311,126 @@ export class DatabaseStorage implements IStorage {
 
   async getUserLocationAnalyses(userId: string): Promise<LocationAnalysis[]> {
     return await db.select().from(locationAnalyses).where(eq(locationAnalyses.userId, userId));
+  }
+
+  // Token operations
+  async getUserTokens(userId: string): Promise<UserTokens | undefined> {
+    const [tokens] = await db.select().from(userTokens).where(eq(userTokens.userId, userId));
+    return tokens;
+  }
+
+  async createUserTokens(tokens: InsertUserTokens): Promise<UserTokens> {
+    const [newTokens] = await db.insert(userTokens).values(tokens).returning();
+    return newTokens;
+  }
+
+  async updateTokenBalance(userId: string, amount: number): Promise<UserTokens> {
+    const [updated] = await db
+      .update(userTokens)
+      .set({ 
+        balance: amount,
+        updatedAt: new Date()
+      })
+      .where(eq(userTokens.userId, userId))
+      .returning();
+    return updated;
+  }
+
+  async spendTokens(userId: string, amount: number, source: string, description: string, referenceId?: string): Promise<boolean> {
+    const currentTokens = await this.getUserTokens(userId);
+    if (!currentTokens || currentTokens.balance < amount) {
+      return false;
+    }
+
+    const newBalance = currentTokens.balance - amount;
+    
+    // Create transaction record
+    await db.insert(tokenTransactions).values({
+      userId,
+      amount: -amount,
+      type: 'spend',
+      source,
+      description,
+      referenceId,
+      balanceBefore: currentTokens.balance,
+      balanceAfter: newBalance,
+    });
+
+    // Update user token balance
+    await db
+      .update(userTokens)
+      .set({ 
+        balance: newBalance,
+        totalSpent: currentTokens.totalSpent + amount,
+        updatedAt: new Date()
+      })
+      .where(eq(userTokens.userId, userId));
+
+    return true;
+  }
+
+  async addTokens(userId: string, amount: number, source: string, description: string): Promise<UserTokens> {
+    let currentTokens = await this.getUserTokens(userId);
+    
+    if (!currentTokens) {
+      // Create new token record for user
+      currentTokens = await this.createUserTokens({
+        userId,
+        balance: 0,
+        totalEarned: 0,
+        totalSpent: 0
+      });
+    }
+
+    const newBalance = currentTokens.balance + amount;
+    
+    // Create transaction record
+    await db.insert(tokenTransactions).values({
+      userId,
+      amount,
+      type: 'purchase',
+      source,
+      description,
+      balanceBefore: currentTokens.balance,
+      balanceAfter: newBalance,
+    });
+
+    // Update user token balance
+    const [updated] = await db
+      .update(userTokens)
+      .set({ 
+        balance: newBalance,
+        totalEarned: currentTokens.totalEarned + amount,
+        updatedAt: new Date()
+      })
+      .where(eq(userTokens.userId, userId))
+      .returning();
+
+    return updated;
+  }
+
+  async getTokenTransactions(userId: string): Promise<TokenTransaction[]> {
+    return await db
+      .select()
+      .from(tokenTransactions)
+      .where(eq(tokenTransactions.userId, userId))
+      .orderBy(desc(tokenTransactions.createdAt));
+  }
+
+  async getTokenPricing(): Promise<TokenPricing[]> {
+    return await db
+      .select()
+      .from(tokenPricing)
+      .where(eq(tokenPricing.active, true))
+      .orderBy(tokenPricing.cost);
+  }
+
+  async getTokenPricingByAction(action: string): Promise<TokenPricing | undefined> {
+    const [pricing] = await db
+      .select()
+      .from(tokenPricing)
+      .where(and(eq(tokenPricing.action, action), eq(tokenPricing.active, true)));
+    return pricing;
   }
 }
 

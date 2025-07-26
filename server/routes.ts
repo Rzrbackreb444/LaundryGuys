@@ -5,6 +5,7 @@ import { storage } from "./storage";
 import { dualAI } from "./dualAI";
 import { setupAuth, isAuthenticated } from './replitAuth';
 import { QualificationEngine, getCensusData, DualAI, PerformanceOptimizer } from './realData';
+import tokenRoutes from './routes/tokens';
 
 // Initialize performance monitoring
 const perfOptimizer = PerformanceOptimizer.getInstance();
@@ -516,6 +517,9 @@ export async function registerRoutes(app: Express): Promise<Server> {
       res.status(500).json({ message: "Failed to fetch census data" });
     }
   });
+
+  // Token routes
+  app.use("/api/tokens", tokenRoutes);
 
   const httpServer = createServer(app);
   return httpServer;

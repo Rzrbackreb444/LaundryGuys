@@ -29,6 +29,7 @@ import PartsMarketplace from "@/pages/PartsMarketplace";
 import LaundryLocator from "@/pages/LaundryLocator";
 import OptimalBusinessFlow from "@/pages/OptimalBusinessFlow";
 import ToolsMarketplace from "@/pages/ToolsMarketplace";
+import TokenPricing from "@/pages/TokenPricing";
 import LaundryGuysNavigation from "@/components/LaundryGuysNavigation";
 
 import Landing from "@/pages/Landing";
@@ -51,6 +52,12 @@ function Router() {
 
   return (
     <Switch>
+      {/* Shared routes for all users */}
+      <Route path="/tools-marketplace" component={ToolsMarketplace} />
+      <Route path="/optimal-flow" component={OptimalBusinessFlow} />
+      <Route path="/token-pricing" component={TokenPricing} />
+      <Route path="/contact" component={Contact} />
+      
       {!isAuthenticated ? (
         // Public routes for non-authenticated users
         <Route path="/" component={Landing} />
@@ -79,6 +86,7 @@ function Router() {
           <Route path="/laundry-locator" component={LaundryLocator} />
           <Route path="/optimal-flow" component={OptimalBusinessFlow} />
           <Route path="/tools-marketplace" component={ToolsMarketplace} />
+          <Route path="/token-pricing" component={TokenPricing} />
           <Route path="/profile" component={ProfileSettings} />
           <Route path="/purchases" component={PurchaseHistory} />
           <Route path="/contact" component={Contact} />

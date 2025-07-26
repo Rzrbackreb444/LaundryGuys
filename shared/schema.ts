@@ -179,6 +179,42 @@ export const documentAccess = pgTable("document_access", {
   createdAt: timestamp("created_at").defaultNow(),
 });
 
+// Token system for platform economy
+export const userTokens = pgTable("user_tokens", {
+  id: uuid("id").primaryKey().default(sql`gen_random_uuid()`),
+  userId: varchar("user_id").references(() => users.id).notNull(),
+  balance: integer("balance").notNull().default(0),
+  totalEarned: integer("total_earned").notNull().default(0),
+  totalSpent: integer("total_spent").notNull().default(0),
+  createdAt: timestamp("created_at").defaultNow(),
+  updatedAt: timestamp("updated_at").defaultNow(),
+});
+
+// Token transactions for tracking all token activity
+export const tokenTransactions = pgTable("token_transactions", {
+  id: uuid("id").primaryKey().default(sql`gen_random_uuid()`),
+  userId: varchar("user_id").references(() => users.id).notNull(),
+  amount: integer("amount").notNull(), // Positive for adding, negative for spending
+  type: varchar("type", { length: 20 }).notNull(), // 'purchase', 'earn', 'spend', 'refund', 'bonus'
+  source: varchar("source", { length: 50 }), // 'equipment_listing', 'location_analysis', 'consultation', etc.
+  description: text("description"),
+  referenceId: varchar("reference_id", { length: 100 }), // ID of related entity (listing, analysis, etc.)
+  balanceBefore: integer("balance_before").notNull(),
+  balanceAfter: integer("balance_after").notNull(),
+  createdAt: timestamp("created_at").defaultNow(),
+});
+
+// Token pricing for different platform actions
+export const tokenPricing = pgTable("token_pricing", {
+  id: uuid("id").primaryKey().default(sql`gen_random_uuid()`),
+  action: varchar("action", { length: 50 }).notNull().unique(), // 'equipment_listing', 'location_analysis', etc.
+  cost: integer("cost").notNull(), // Cost in tokens
+  description: text("description"),
+  active: boolean("active").notNull().default(true),
+  createdAt: timestamp("created_at").defaultNow(),
+  updatedAt: timestamp("updated_at").defaultNow(),
+});
+
 // Insert schemas
 export const insertUser = createInsertSchema(users);
 export const insertBusinessProject = createInsertSchema(businessProjects);
@@ -187,6 +223,9 @@ export const insertEquipmentConfiguration = createInsertSchema(equipmentConfigur
 export const insertFundingApplication = createInsertSchema(fundingApplications);
 export const insertConsultationRequest = createInsertSchema(consultationRequests);
 export const insertDocumentAccess = createInsertSchema(documentAccess);
+export const insertUserTokens = createInsertSchema(userTokens);
+export const insertTokenTransaction = createInsertSchema(tokenTransactions);
+export const insertTokenPricing = createInsertSchema(tokenPricing);
 
 // Select types
 export type User = typeof users.$inferSelect;
@@ -244,6 +283,9 @@ export type EquipmentConfiguration = typeof equipmentConfigurations.$inferSelect
 export type FundingApplication = typeof fundingApplications.$inferSelect;
 export type ConsultationRequest = typeof consultationRequests.$inferSelect;
 export type DocumentAccess = typeof documentAccess.$inferSelect;
+export type UserTokens = typeof userTokens.$inferSelect;
+export type TokenTransaction = typeof tokenTransactions.$inferSelect;
+export type TokenPricing = typeof tokenPricing.$inferSelect;
 
 // Insert types
 export type InsertUser = z.infer<typeof insertUser>;
@@ -253,6 +295,9 @@ export type InsertEquipmentConfiguration = z.infer<typeof insertEquipmentConfigu
 export type InsertFundingApplication = z.infer<typeof insertFundingApplication>;
 export type InsertConsultationRequest = z.infer<typeof insertConsultationRequest>;
 export type InsertDocumentAccess = z.infer<typeof insertDocumentAccess>;
+export type InsertUserTokens = z.infer<typeof insertUserTokens>;
+export type InsertTokenTransaction = z.infer<typeof insertTokenTransaction>;
+export type InsertTokenPricing = z.infer<typeof insertTokenPricing>;
 
 // Upsert User type for authentication
 export type UpsertUser = {
