@@ -74,6 +74,96 @@ export default function ConsultingMarketplace() {
       ]
     },
     {
+      id: 5,
+      name: "Sarah Mitchell",
+      title: "Virtual Tour & Marketing Specialist",
+      location: "Portland, OR",
+      avatar: "/api/placeholder/80/80",
+      rating: 4.9,
+      reviews: 156,
+      experience: "8 years",
+      specialties: ["360° Virtual Tours", "Digital Marketing", "Customer Experience", "Online Presence"],
+      hourlyRate: "$349",
+      responseTime: "< 2 hours",
+      completedProjects: 240,
+      credentials: [
+        "Certified Virtual Tour Professional",
+        "Digital Marketing Expert",
+        "360° Photography Specialist",
+        "Google Street View Trusted Pro"
+      ],
+      description: "Creates immersive virtual tours that showcase laundromats online, increasing customer engagement and foot traffic through strategic digital marketing.",
+      availability: "Available",
+      languages: ["English"],
+      services: [
+        {
+          name: "Complete Virtual Tour Package", 
+          price: "$800-$1,500",
+          duration: "2-3 days"
+        },
+        {
+          name: "360° Photography Session", 
+          price: "$400-$600",
+          duration: "4-6 hours"
+        },
+        {
+          name: "Digital Marketing Strategy", 
+          price: "$250/hour",
+          duration: "2-4 hours"
+        },
+        {
+          name: "Online Presence Optimization", 
+          price: "$180/hour",
+          duration: "3-5 hours"
+        }
+      ]
+    },
+    {
+      id: 6,
+      name: "David Chen",
+      title: "Parts & Equipment Specialist",
+      location: "Phoenix, AZ",
+      avatar: "/api/placeholder/80/80",
+      rating: 4.8,
+      reviews: 203,
+      experience: "15 years",
+      specialties: ["Parts Sourcing", "Equipment Repair", "Maintenance Planning", "Cost Optimization"],
+      hourlyRate: "$399",
+      responseTime: "< 1 hour",
+      completedProjects: 380,
+      credentials: [
+        "Certified Equipment Technician",
+        "Parts Supply Network Access",
+        "Maintenance Optimization Expert",
+        "OEM Parts Specialist"
+      ],
+      description: "Expert in sourcing hard-to-find parts, optimizing equipment performance, and creating cost-effective maintenance schedules that maximize uptime.",
+      availability: "Available",
+      languages: ["English", "Mandarin"],
+      services: [
+        {
+          name: "Parts Sourcing & Procurement", 
+          price: "$150-$300",
+          duration: "1-3 days"
+        },
+        {
+          name: "Equipment Diagnostic", 
+          price: "$200/hour",
+          duration: "1-2 hours"
+        },
+        {
+          name: "Maintenance Schedule Optimization", 
+          price: "$350-$800",
+          duration: "3-5 days"
+        },
+        {
+          name: "Cost Reduction Analysis", 
+          price: "$280/hour",
+          duration: "2-4 hours"
+        }
+      ]
+    },
+    {
       id: 2,
       name: "Maria Rodriguez",
       title: "Financial Planning Specialist",
@@ -211,11 +301,18 @@ export default function ConsultingMarketplace() {
       avgRate: "$175-250/hr"
     },
     {
+      icon: <Video className="h-8 w-8" />,
+      title: "Virtual Tours & Marketing",
+      description: "360° virtual tours, digital marketing, and online presence optimization",
+      consultants: 8,
+      avgRate: "$180-350/hr"
+    },
+    {
       icon: <Wrench className="h-8 w-8" />,
-      title: "Equipment & Technology",
-      description: "Equipment selection, POS systems, and technology integration",
-      consultants: 15,
-      avgRate: "$125-200/hr"
+      title: "Parts & Equipment",
+      description: "Parts sourcing, equipment repair, maintenance planning, and cost optimization",
+      consultants: 12,
+      avgRate: "$200-400/hr"
     },
     {
       icon: <TrendingUp className="h-8 w-8" />,
