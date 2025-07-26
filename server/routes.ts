@@ -4,26 +4,14 @@ import { z } from "zod";
 import { storage } from "./storage";
 import { dualAI } from "./dualAI";
 import { setupAuth, isAuthenticated } from './replitAuth';
-import { QualificationEngine, getCensusData, DualAI, PerformanceOptimizer } from './realData';
+import { getCensusData, DualAI, PerformanceOptimizer } from './realData';
 import tokenRoutes from './routes/tokens';
 import { registerEquipmentRoutes } from './routes/equipment';
 
 // Initialize performance monitoring
 const perfOptimizer = PerformanceOptimizer.getInstance();
 
-const insertLeadSchema = z.object({
-  firstName: z.string().min(1),
-  lastName: z.string().min(1),
-  email: z.string().email(),
-  phone: z.string().min(10),
-  businessName: z.string().min(1),
-  businessType: z.string().min(1),
-  monthlyRevenue: z.number().min(0),
-  creditScore: z.number().min(300).max(850),
-  fundingAmount: z.number().min(1000),
-  timeInBusiness: z.number().min(0),
-  loanPurpose: z.string().min(1)
-});
+// Removed financing schemas - focusing on Digital Service Tech only
 
 const consultationSchema = z.object({
   userId: z.string().min(1),

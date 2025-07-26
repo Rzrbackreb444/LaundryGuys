@@ -151,7 +151,7 @@ Format your response as JSON with the following structure:
       const [session] = await db
         .insert(diagnosticSessions)
         .values({
-          userId: req.user?.id || null,
+          userId: req.user?.id?.toString() || null,
           equipmentId: equipmentId || null,
           brand,
           model,
@@ -189,7 +189,7 @@ Format your response as JSON with the following structure:
       const sessions = await db
         .select()
         .from(diagnosticSessions)
-        .where(eq(diagnosticSessions.userId, req.user.id))
+        .where(eq(diagnosticSessions.userId, req.user.id?.toString()))
         .orderBy(diagnosticSessions.createdAt);
 
       res.json(sessions);

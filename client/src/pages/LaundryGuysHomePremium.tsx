@@ -44,24 +44,24 @@ export default function LaundryGuysHomePremium() {
     },
     {
       icon: <LayoutDashboard className="h-8 w-8" />,
-      title: "Elite Construction & Design Consulting",
-      description: "Complete construction management, utility optimization, and state regulatory compliance from design through operations",
-      price: "$3,999 - $24,999",
-      features: ["Construction management", "Utility optimization", "Regulatory compliance", "Operational analysis"]
+      title: "Digital Service Tech Pro",
+      description: "AI-powered equipment diagnostics with 30+ years expert analysis, instant manual access, and step-by-step repair guidance",
+      price: "$79 - $399",
+      features: ["Instant equipment diagnostics", "AI-powered analysis", "Step-by-step repair guides", "Parts ordering integration"]
     },
     {
       icon: <Brain className="h-8 w-8" />,
-      title: "Executive AI Partnership",
-      description: "White-glove consulting with dedicated AI business manager, weekly strategy sessions, and success guarantees",
-      price: "$15,000 - $75,000",
-      features: ["Site selection strategy", "Financial modeling", "Equipment recommendations", "Operational planning"]
+      title: "Laundromat Locator Pro",
+      description: "Find profitable laundromat locations and available businesses for sale with detailed market analysis",
+      price: "$299 - $999",
+      features: ["Available laundromats for sale", "Market analysis", "Location scouting", "Business valuations"]
     },
     {
       icon: <FileText className="h-8 w-8" />,
-      title: "Master Business Systems",
-      description: "Comprehensive enterprise-grade templates with custom implementation and ongoing optimization",
-      price: "$299 - $2,999",
-      features: ["Business plan templates", "Due diligence checklists", "Financial calculators", "Legal documents"]
+      title: "Equipment Marketplace Pro",
+      description: "Buy and sell commercial laundry equipment with verified listings and expert valuations",
+      price: "$199 - $799",
+      features: ["Verified equipment listings", "Market pricing analysis", "Equipment condition reports", "Direct seller connections"]
     }
   ];
 

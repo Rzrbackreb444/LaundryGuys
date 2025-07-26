@@ -15,43 +15,42 @@ export default function LaundryGuysNavigation() {
   const navigation = [
     { name: "Dashboard", href: "/" },
     { 
-      name: "Expert Services", 
-      href: "/all-in-one-expert", 
-      description: "Premium Business Solutions",
+      name: "Digital Service Tech", 
+      href: "/equipment-diagnostics-pro", 
+      description: "Equipment Diagnostics & Repair",
       featured: true,
       subitems: [
-        { name: "Complete Business Solution ($35K)", href: "/all-in-one-expert" },
-        { name: "AI Service Tech Premium", href: "/ai-service-tech-premium" },
-        { name: "Digital Service Tech Pro", href: "/equipment-diagnostics-pro" },
-        { name: "Location Intelligence Pro", href: "/location-analysis" }
+        { name: "Equipment Diagnostics Pro", href: "/equipment-diagnostics-pro" },
+        { name: "Parts Marketplace", href: "/parts-marketplace" },
+        { name: "Service Tech AI", href: "/ai-service-tech-premium" }
       ]
     },
     { 
-      name: "Marketplace", 
+      name: "Location Intelligence", 
+      href: "/location-analysis", 
+      description: "Site Analysis & Demographics",
+      subitems: [
+        { name: "Location Analysis Pro", href: "/location-analysis" },
+        { name: "Laundromat Locator", href: "/laundry-locator" },
+        { name: "Market Research", href: "/ai-location" }
+      ]
+    },
+    { 
+      name: "Equipment Marketplace", 
       href: "/equipment-marketplace", 
-      description: "Equipment & Real Estate Hub",
+      description: "Buy & Sell Equipment",
       subitems: [
         { name: "Equipment Browse", href: "/equipment-marketplace" },
-        { name: "Real Estate Listings", href: "/laundry-locator" },
-        { name: "Parts Department", href: "/parts-marketplace" }
-      ]
-    },
-    { 
-      name: "Financing", 
-      href: "/dual-choice-config", 
-      description: "Capital & Payment Solutions",
-      subitems: [
-        { name: "Expert Financing Package", href: "/financing-capital-pro" },
         { name: "Equipment Calculator", href: "/equipment-calculator" },
-        { name: "Token Pricing", href: "/token-pricing" }
+        { name: "Business Documents", href: "/professional-documents" }
       ]
     }
   ];
 
   const externalNavigation = [
-    { name: "Get Funding", url: "https://funding.laundryguys.net", icon: "💰" },
-    { name: "Equipment", url: "https://equipment.laundryguys.net", icon: "🏭" },
-    { name: "Dual AI Hub", url: "https://ai.laundryguys.net", icon: "🤖" }
+    { name: "Equipment Hub", url: "https://equipment.laundryguys.net" },
+    { name: "Location Tools", url: "https://location.laundryguys.net" },
+    { name: "Service Tech", url: "https://service.laundryguys.net" }
   ];
 
   return (
@@ -85,7 +84,6 @@ export default function LaundryGuysNavigation() {
                         size="sm"
                         className={`flex items-center gap-2 ${item.featured ? 'bg-teal-600 text-white hover:bg-teal-700' : ''}`}
                       >
-                        <span className="text-lg">{item.icon}</span>
                         {item.name}
                         <ChevronDown className="h-3 w-3" />
                       </Button>
@@ -118,7 +116,6 @@ export default function LaundryGuysNavigation() {
                         size="sm"
                         className={`flex items-center gap-2 ${item.featured ? 'bg-teal-600 text-white hover:bg-teal-700' : ''}`}
                       >
-                        {item.icon}
                         {item.name}
                         {item.featured && <Badge variant="secondary" className="ml-1 bg-yellow-500 text-white text-xs">NEW</Badge>}
                       </Button>
@@ -139,7 +136,6 @@ export default function LaundryGuysNavigation() {
                 className="text-teal-600 border-teal-200 hover:bg-teal-50"
                 onClick={() => window.open(item.url, '_blank')}
               >
-                <span className="mr-1">{item.icon}</span>
                 {item.name}
               </Button>
             ))}
@@ -168,7 +164,6 @@ export default function LaundryGuysNavigation() {
                       className="w-full justify-start flex items-center gap-3"
                       onClick={() => setIsOpen(false)}
                     >
-                      {item.icon}
                       {item.name}
                     </Button>
                   </Link>

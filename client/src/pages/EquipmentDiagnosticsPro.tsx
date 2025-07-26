@@ -58,81 +58,27 @@ export default function EquipmentDiagnosticsPro() {
   const [diagnosticResult, setDiagnosticResult] = useState<DiagnosticResult | null>(null);
   const [isAnalyzing, setIsAnalyzing] = useState(false);
 
-  // Mock equipment database with instant manual access
-  const equipmentDatabase: Equipment[] = [
-    {
-      id: "1",
-      brand: "Speed Queen",
-      model: "SFNNCASP113TW01",
-      category: "Front Load Washer",
-      manualUrl: "/manuals/speed-queen-sfnncasp113tw01.pdf",
-      specifications: {
-        capacity: "27 lbs",
-        dimensions: "27.5\" W x 31.5\" D x 43\" H",
-        voltage: "220V",
-        waterTemp: "Up to 160°F"
-      },
-      commonIssues: [
-        "Door seal leakage",
-        "Drain pump failure",
-        "Control board malfunction",
-        "Bearing wear"
-      ]
-    },
-    {
-      id: "2", 
-      brand: "Huebsch",
-      model: "HXN111WD",
-      category: "Stack Washer/Dryer",
-      manualUrl: "/manuals/huebsch-hxn111wd.pdf",
-      specifications: {
-        washerCapacity: "11 lbs",
-        dryerCapacity: "11 lbs", 
-        dimensions: "27\" W x 28\" D x 75\" H",
-        voltage: "220V/440V"
-      }
-    },
-    {
-      id: "3",
-      brand: "Continental Girbau",
-      model: "CW-40",
-      category: "Commercial Washer",
-      manualUrl: "/manuals/continental-cw40.pdf",
-      specifications: {
-        capacity: "40 lbs",
-        extractorSpeed: "200 G-Force",
-        waterTemp: "Up to 185°F"
-      }
-    }
-  ];
+  // Equipment search uses real database only
 
   const handleEquipmentSearch = async () => {
+    if (!searchQuery.trim()) return;
+    
     try {
       const response = await fetch(`/api/equipment/search?query=${encodeURIComponent(searchQuery)}`);
-      const results = await response.json();
+      if (!response.ok) {
+        throw new Error(`Search failed: ${response.status}`);
+      }
       
+      const results = await response.json();
       if (results.length > 0) {
         setSelectedEquipment(results[0]);
       } else {
-        // Fallback to mock data for demo
-        const mockResults = equipmentDatabase.filter(eq => 
-          eq.brand.toLowerCase().includes(searchQuery.toLowerCase()) ||
-          eq.model.toLowerCase().includes(searchQuery.toLowerCase())
-        );
-        if (mockResults.length > 0) {
-          setSelectedEquipment(mockResults[0]);
-        }
+        setSelectedEquipment(null);
+        // Show message that equipment not found
       }
     } catch (error) {
       console.error("Equipment search failed:", error);
-      // Fallback to mock data
-      const results = equipmentDatabase.filter(eq => 
-        eq.brand.toLowerCase().includes(searchQuery.toLowerCase()) ||
-        eq.model.toLowerCase().includes(searchQuery.toLowerCase())
-      );
-      if (results.length > 0) {
-        setSelectedEquipment(results[0]);
-      }
+      setSelectedEquipment(null);
     }
   };
 
@@ -164,38 +110,7 @@ export default function EquipmentDiagnosticsPro() {
       }
     } catch (error) {
       console.error("Diagnosis failed:", error);
-      // Fallback to mock result for demo
-      const mockResult: DiagnosticResult = {
-        diagnosis: "Based on symptoms, likely drain pump failure with possible lint blockage. Water retention indicates pump motor or impeller damage.",
-        confidence: 92,
-        repairSteps: [
-          "Disconnect power and water supply",
-          "Remove front panel and access drain pump",
-          "Check for lint/debris blockage in pump housing",
-          "Test pump motor continuity with multimeter",
-          "Replace drain pump assembly if motor failed",
-          "Reassemble and test drainage cycle"
-        ],
-        partsNeeded: [
-          {
-            name: "Drain Pump Assembly",
-            partNumber: "SQ-DP-113",
-            price: 85.99,
-            supplier: "Parts King Supply"
-          },
-          {
-            name: "Pump Housing Gasket",
-            partNumber: "SQ-PHG-02",
-            price: 12.50,
-            supplier: "Parts King Supply"
-          }
-        ],
-        estimatedCost: 145.75,
-        difficulty: "Medium",
-        estimatedTime: 90
-      };
-      
-      setDiagnosticResult(mockResult);
+      setDiagnosticResult(null);
     } finally {
       setIsAnalyzing(false);
     }
