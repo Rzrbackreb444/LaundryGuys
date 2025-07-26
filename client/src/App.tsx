@@ -40,6 +40,10 @@ import Checkout from "@/pages/Checkout";
 import PaymentSuccess from "@/pages/PaymentSuccess";
 import PaymentDashboard from "@/pages/PaymentDashboard";
 import OwnerJourney from "@/pages/OwnerJourney";
+import SuccessJourney from "@/pages/SuccessJourney";
+import FinancingHub from "@/pages/FinancingHub";
+import RealEstateHub from "@/pages/RealEstateHub";
+import AIAdvisor from "@/pages/AIAdvisor";
 
 import Landing from "@/pages/Landing";
 import { useAuth } from "@/hooks/useAuth";
@@ -63,6 +67,10 @@ function Router() {
       <Route path="/optimal-flow" component={OptimalBusinessFlow} />
       <Route path="/token-pricing" component={TokenPricing} />
       <Route path="/contact" component={Contact} />
+      <Route path="/success-journey" component={SuccessJourney} />
+      <Route path="/financing-hub" component={FinancingHub} />
+      <Route path="/real-estate-hub" component={RealEstateHub} />
+      <Route path="/ai-advisor" component={AIAdvisor} />
       
       <Route path="/" component={OptimalHub} />
       <Route path="/dashboard" component={Dashboard} />

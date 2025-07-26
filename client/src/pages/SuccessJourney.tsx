@@ -1,388 +1,247 @@
+import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
 import { Button } from "@/components/ui/button";
-import { Card, CardContent, CardDescription, CardHeader, CardTitle } from "@/components/ui/card";
+import { Badge } from "@/components/ui/badge";
 import { Progress } from "@/components/ui/progress";
-import SimpleSEOHead from "@/components/SimpleSEOHead";
-import { Link } from "wouter";
 import { 
-  Search, 
+  CheckCircle, 
+  Circle, 
+  ArrowRight, 
+  Star, 
   BarChart3, 
+  MessageSquare, 
+  ShoppingCart, 
   DollarSign, 
-  Building, 
-  Settings, 
-  TrendingUp, 
-  Users, 
-  Star,
-  CheckCircle,
-  ArrowRight,
-  Clock,
+  Building2,
+  Users,
   Target,
-  Lightbulb
+  TrendingUp
 } from "lucide-react";
-import { useState } from "react";
-
-const steps = [
-  {
-    id: 1,
-    title: "Market Research & Location Analysis",
-    description: "Comprehensive demographic analysis and site evaluation",
-    icon: Search,
-    color: "from-blue-500 to-blue-600",
-    duration: "2-4 weeks",
-    outcome: "Perfect location identified with 95% success probability",
-    tools: [
-      { name: "AI Location Intelligence", price: "$299", link: "/industry-research" },
-      { name: "Demographic Analysis", price: "$199", link: "/industry-research" },
-      { name: "Competition Assessment", price: "$149", link: "/industry-research" }
-    ],
-    tasks: [
-      "Population density analysis (20K+ threshold)",
-      "Income demographics and spending patterns",
-      "Competition mapping within 3-mile radius",
-      "Traffic flow and accessibility assessment",
-      "Parking availability and zoning compliance"
-    ]
-  },
-  {
-    id: 2,
-    title: "Financial Planning & Business Modeling",
-    description: "Complete financial projections and business plan development",
-    icon: BarChart3,
-    color: "from-green-500 to-green-600",
-    duration: "1-2 weeks",
-    outcome: "Professional business plan ready for financing",
-    tools: [
-      { name: "Business Plan Templates", price: "$299", link: "/document-library" },
-      { name: "Financial Projections", price: "$199", link: "/document-library" },
-      { name: "ROI Calculator", price: "$99", link: "/document-library" }
-    ],
-    tasks: [
-      "Revenue projections based on local demographics",
-      "Operating expense planning and optimization",
-      "Equipment financing calculations",
-      "Break-even analysis and timeline",
-      "Professional business plan compilation"
-    ]
-  },
-  {
-    id: 3,
-    title: "Financing & Capital Acquisition",
-    description: "Secure optimal financing through our lending network",
-    icon: DollarSign,
-    color: "from-purple-500 to-purple-600",
-    duration: "3-6 weeks",
-    outcome: "Financing secured at best available terms",
-    tools: [
-      { name: "SBA Loan Guidance", price: "$499", link: "/financing-hub" },
-      { name: "Equipment Financing", price: "$299", link: "/financing-hub" },
-      { name: "Lender Network Access", price: "3% commission", link: "/financing-hub" }
-    ],
-    tasks: [
-      "Credit profile optimization",
-      "SBA loan application preparation",
-      "Equipment financing arrangements",
-      "Working capital line of credit",
-      "Final loan approval and terms negotiation"
-    ]
-  },
-  {
-    id: 4,
-    title: "Equipment Selection & Procurement",
-    description: "Choose optimal equipment configuration for your market",
-    icon: Settings,
-    color: "from-orange-500 to-orange-600",
-    duration: "2-3 weeks",
-    outcome: "Equipment package optimized for maximum ROI",
-    tools: [
-      { name: "Equipment Marketplace", price: "1.5% commission", link: "/equipment-marketplace" },
-      { name: "Specification Consulting", price: "$399", link: "/consulting-marketplace" },
-      { name: "Vendor Negotiations", price: "$299", link: "/consulting-marketplace" }
-    ],
-    tasks: [
-      "Capacity planning based on demographics",
-      "Energy efficiency optimization",
-      "New vs used equipment analysis",
-      "Warranty and service agreements",
-      "Installation and delivery coordination"
-    ]
-  },
-  {
-    id: 5,
-    title: "Site Acquisition & Development",
-    description: "Secure and develop your laundromat location",
-    icon: Building,
-    color: "from-teal-500 to-teal-600",
-    duration: "4-8 weeks",
-    outcome: "Fully developed location ready for equipment",
-    tools: [
-      { name: "Real Estate Intelligence", price: "$399", link: "/real-estate-hub" },
-      { name: "Lease Negotiation", price: "$499", link: "/consulting-marketplace" },
-      { name: "Construction Management", price: "$799", link: "/consulting-marketplace" }
-    ],
-    tasks: [
-      "Lease negotiation and terms optimization",
-      "Permits and zoning approvals",
-      "Utility connections and capacity",
-      "Interior design and layout optimization",
-      "Construction management and oversight"
-    ]
-  },
-  {
-    id: 6,
-    title: "Setup & Installation",
-    description: "Equipment installation and systems integration",
-    icon: Target,
-    color: "from-red-500 to-red-600",
-    duration: "2-4 weeks",
-    outcome: "Fully operational laundromat ready for customers",
-    tools: [
-      { name: "Installation Management", price: "$399", link: "/consulting-marketplace" },
-      { name: "Systems Integration", price: "$299", link: "/digital-assistant" },
-      { name: "Quality Assurance", price: "$199", link: "/digital-assistant" }
-    ],
-    tasks: [
-      "Equipment installation supervision",
-      "Payment systems integration",
-      "Security systems installation",
-      "Signage and branding implementation",
-      "Pre-opening testing and optimization"
-    ]
-  },
-  {
-    id: 7,
-    title: "Operations Launch & Marketing",
-    description: "Grand opening and customer acquisition strategies",
-    icon: TrendingUp,
-    color: "from-pink-500 to-pink-600",
-    duration: "2-4 weeks",
-    outcome: "Successful launch with strong customer base",
-    tools: [
-      { name: "Marketing Templates", price: "$199", link: "/document-library" },
-      { name: "Grand Opening Kit", price: "$299", link: "/document-library" },
-      { name: "Digital Marketing", price: "$399", link: "/consulting-marketplace" }
-    ],
-    tasks: [
-      "Grand opening event planning",
-      "Local marketing and promotion",
-      "Customer loyalty programs",
-      "Operational procedures training",
-      "Performance monitoring setup"
-    ]
-  },
-  {
-    id: 8,
-    title: "Growth & Optimization",
-    description: "Maximize profitability and explore expansion opportunities",
-    icon: Star,
-    color: "from-yellow-500 to-yellow-600",
-    duration: "Ongoing",
-    outcome: "Optimized operations with expansion opportunities",
-    tools: [
-      { name: "Performance Analytics", price: "$99/month", link: "/digital-assistant" },
-      { name: "Expansion Planning", price: "$499", link: "/consulting-marketplace" },
-      { name: "Exit Strategy", price: "$799", link: "/consulting-marketplace" }
-    ],
-    tasks: [
-      "Performance analysis and optimization",
-      "Revenue enhancement strategies",
-      "Cost reduction initiatives",
-      "Expansion opportunity evaluation",
-      "Exit strategy development"
-    ]
-  }
-];
+import { Link } from "wouter";
+import SimpleSEOHead from "@/components/SimpleSEOHead";
 
 export default function SuccessJourney() {
-  const [currentStep, setCurrentStep] = useState(1);
-  const progress = (currentStep / steps.length) * 100;
+  const journeySteps = [
+    {
+      id: 1,
+      title: "Market Research & Analysis",
+      description: "Comprehensive demographic analysis and market opportunity assessment",
+      tools: ["Industry Research Intelligence", "Location Analysis", "Competition Mapping"],
+      pricing: "$299 - $1,299",
+      duration: "1-2 weeks",
+      icon: BarChart3,
+      color: "blue",
+      completed: false,
+      link: "/industry-research"
+    },
+    {
+      id: 2,
+      title: "AI Equipment Diagnostics Setup",
+      description: "24/7 AI-powered equipment troubleshooting and optimization system",
+      tools: ["Digital Service Assistant", "Equipment Diagnostics Pro", "Preventive Maintenance"],
+      pricing: "$29 - $399/month",
+      duration: "Ongoing",
+      icon: MessageSquare,
+      color: "teal",
+      completed: false,
+      link: "/digital-assistant"
+    },
+    {
+      id: 3,
+      title: "Equipment Sourcing & Marketplace",
+      description: "Buy, sell, and source commercial laundry equipment with trusted escrow",
+      tools: ["Equipment Marketplace", "Parts Department", "Vendor Network"],
+      pricing: "FREE listings + 1.5% success fee",
+      duration: "2-4 weeks",
+      icon: ShoppingCart,
+      color: "purple",
+      completed: false,
+      link: "/equipment-marketplace"
+    },
+    {
+      id: 4,
+      title: "Financing & Capital Solutions",
+      description: "SBA loans, equipment financing, and working capital through our network",
+      tools: ["Financing Hub", "SBA Pre-qualification", "Multi-tier Lending Network"],
+      pricing: "3% commission on funded deals",
+      duration: "2-8 weeks",
+      icon: DollarSign,
+      color: "green",
+      completed: false,
+      link: "/financing-hub"
+    },
+    {
+      id: 5,
+      title: "Real Estate & Location Intelligence",
+      description: "Site selection, lease negotiation, and location optimization",
+      tools: ["Real Estate Hub", "Site Development", "Lease Analysis"],
+      pricing: "$399 - $799",
+      duration: "3-6 weeks",
+      icon: Building2,
+      color: "orange",
+      completed: false,
+      link: "/real-estate-hub"
+    },
+    {
+      id: 6,
+      title: "Expert Network & Consultation",
+      description: "Access to industry specialists and professional consultants",
+      tools: ["Expert Network", "Nicholas Kremers Consulting", "Industry Specialists"],
+      pricing: "$249 - $599/hour",
+      duration: "As needed",
+      icon: Users,
+      color: "pink",
+      completed: false,
+      link: "/consulting-marketplace"
+    },
+    {
+      id: 7,
+      title: "Operations & Optimization",
+      description: "Ongoing business optimization and performance monitoring",
+      tools: ["Performance Analytics", "Revenue Optimization", "Customer Insights"],
+      pricing: "$99 - $499/month",
+      duration: "Ongoing",
+      icon: Target,
+      color: "indigo",
+      completed: false,
+      link: "/dashboard"
+    },
+    {
+      id: 8,
+      title: "Growth & Exit Strategy",
+      description: "Business scaling, portfolio expansion, and eventual exit planning",
+      tools: ["Growth Planning", "Portfolio Management", "Exit Valuation"],
+      pricing: "1-2% of transaction value",
+      duration: "2-5 years",
+      icon: TrendingUp,
+      color: "emerald",
+      completed: false,
+      link: "/dashboard"
+    }
+  ];
+
+  const completedSteps = journeySteps.filter(step => step.completed).length;
+  const progressPercentage = (completedSteps / journeySteps.length) * 100;
 
   return (
     <div className="min-h-screen bg-gray-50">
       <SimpleSEOHead 
-        title="8-Step Success Journey - Everything Laundry Business"
-        description="Complete step-by-step journey from market research to profitable laundromat operations. Comprehensive business ecosystem with AI guidance and expert support."
+        title="Complete Success Journey - 8-Step Laundromat Business Path | Laundry Guys"
+        description="Follow our proven 8-step journey from market research to profitable operations. Complete business guidance for laundromat success."
       />
       
-      <div className="container mx-auto px-4 py-8">
-        {/* Header */}
-        <div className="text-center mb-12">
-          <h1 className="text-5xl font-bold mb-6">Your Complete Success Journey</h1>
-          <p className="text-xl text-gray-600 mb-8 max-w-3xl mx-auto">
-            From market research to profitable operations - every step designed for your success in the $19.77B commercial laundry industry.
-          </p>
-          
-          {/* Progress Indicator */}
-          <div className="max-w-2xl mx-auto mb-8">
-            <div className="flex justify-between text-sm text-gray-500 mb-2">
-              <span>Step {currentStep} of {steps.length}</span>
-              <span>{Math.round(progress)}% Complete</span>
+      {/* Hero Section */}
+      <div className="bg-white border-b">
+        <div className="container mx-auto px-4 py-16">
+          <div className="max-w-4xl mx-auto text-center">
+            <h1 className="text-5xl font-bold mb-6 text-slate-900">
+              Complete Success Journey
+            </h1>
+            <p className="text-xl text-slate-600 mb-8 leading-relaxed">
+              Our proven 8-step methodology takes you from initial market research to profitable operations. 
+              Each step builds on the previous one, creating a comprehensive foundation for long-term success.
+            </p>
+            
+            {/* Progress Overview */}
+            <div className="bg-slate-100 rounded-xl p-6 mb-8">
+              <div className="flex items-center justify-between mb-4">
+                <h3 className="text-lg font-semibold text-slate-900">Journey Progress</h3>
+                <Badge variant="secondary">{completedSteps} of {journeySteps.length} completed</Badge>
+              </div>
+              <Progress value={progressPercentage} className="h-3 mb-2" />
+              <p className="text-sm text-slate-600">{Math.round(progressPercentage)}% Complete</p>
             </div>
-            <Progress value={progress} className="h-3" />
           </div>
         </div>
+      </div>
 
-        {/* Step Navigation */}
-        <div className="flex flex-wrap justify-center gap-2 mb-12">
-          {steps.map((step) => (
-            <Button
-              key={step.id}
-              variant={currentStep === step.id ? "default" : "outline"}
-              size="sm"
-              onClick={() => setCurrentStep(step.id)}
-              className="flex items-center gap-2"
-            >
-              <step.icon className="h-4 w-4" />
-              Step {step.id}
-            </Button>
-          ))}
-        </div>
-
-        {/* Current Step Details */}
-        {steps.map((step) => (
-          currentStep === step.id && (
-            <div key={step.id} className="max-w-6xl mx-auto">
-              {/* Step Header */}
-              <Card className="mb-8">
-                <CardHeader className={`bg-gradient-to-r ${step.color} text-white`}>
-                  <div className="flex items-center gap-4">
-                    <div className="bg-white/20 p-3 rounded-lg">
-                      <step.icon className="h-8 w-8" />
+      {/* Journey Steps */}
+      <div className="container mx-auto px-4 py-16">
+        <div className="max-w-6xl mx-auto">
+          <div className="space-y-8">
+            {journeySteps.map((step, index) => (
+              <Card key={step.id} className="relative overflow-hidden">
+                <div className={`absolute left-0 top-0 bottom-0 w-1 bg-${step.color}-500`}></div>
+                <CardHeader className="pb-4">
+                  <div className="flex items-start justify-between">
+                    <div className="flex items-center gap-4">
+                      <div className={`p-3 rounded-lg bg-${step.color}-100`}>
+                        <step.icon className={`h-6 w-6 text-${step.color}-600`} />
+                      </div>
+                      <div>
+                        <div className="flex items-center gap-2 mb-2">
+                          {step.completed ? (
+                            <CheckCircle className="h-5 w-5 text-green-500" />
+                          ) : (
+                            <Circle className="h-5 w-5 text-slate-400" />
+                          )}
+                          <Badge variant="outline">Step {step.id}</Badge>
+                        </div>
+                        <CardTitle className="text-xl">{step.title}</CardTitle>
+                      </div>
                     </div>
-                    <div>
-                      <CardTitle className="text-2xl">Step {step.id}: {step.title}</CardTitle>
-                      <CardDescription className="text-white/90 text-lg">
-                        {step.description}
-                      </CardDescription>
-                    </div>
-                  </div>
-                  
-                  <div className="grid md:grid-cols-3 gap-4 mt-6">
-                    <div className="bg-white/10 rounded-lg p-4 text-center">
-                      <Clock className="h-6 w-6 mx-auto mb-2" />
-                      <div className="font-semibold">Timeline</div>
-                      <div className="text-sm">{step.duration}</div>
-                    </div>
-                    <div className="bg-white/10 rounded-lg p-4 text-center">
-                      <Target className="h-6 w-6 mx-auto mb-2" />
-                      <div className="font-semibold">Success Outcome</div>
-                      <div className="text-sm">{step.outcome}</div>
-                    </div>
-                    <div className="bg-white/10 rounded-lg p-4 text-center">
-                      <Lightbulb className="h-6 w-6 mx-auto mb-2" />
-                      <div className="font-semibold">Key Focus</div>
-                      <div className="text-sm">{step.tasks.length} Critical Tasks</div>
+                    <div className="text-right">
+                      <div className="text-sm font-semibold text-slate-900">{step.pricing}</div>
+                      <div className="text-sm text-slate-500">{step.duration}</div>
                     </div>
                   </div>
                 </CardHeader>
+                <CardContent>
+                  <p className="text-slate-600 mb-6">{step.description}</p>
+                  
+                  {/* Tools & Services */}
+                  <div className="mb-6">
+                    <h4 className="text-sm font-semibold text-slate-900 mb-3">Included Tools & Services:</h4>
+                    <div className="flex flex-wrap gap-2">
+                      {step.tools.map((tool) => (
+                        <Badge key={tool} variant="secondary" className="text-xs">
+                          {tool}
+                        </Badge>
+                      ))}
+                    </div>
+                  </div>
+                  
+                  {/* Action Button */}
+                  <div className="flex items-center justify-between">
+                    <Link href={step.link}>
+                      <Button className={`bg-${step.color}-600 hover:bg-${step.color}-700`}>
+                        {step.completed ? "View Progress" : "Start Step"}
+                        <ArrowRight className="h-4 w-4 ml-2" />
+                      </Button>
+                    </Link>
+                    
+                    {index < journeySteps.length - 1 && (
+                      <div className="flex items-center text-slate-400">
+                        <ArrowRight className="h-4 w-4" />
+                      </div>
+                    )}
+                  </div>
+                </CardContent>
               </Card>
-
-              <div className="grid lg:grid-cols-2 gap-8">
-                {/* Tasks & Checklist */}
-                <Card>
-                  <CardHeader>
-                    <CardTitle className="flex items-center gap-2">
-                      <CheckCircle className="h-5 w-5 text-green-500" />
-                      Critical Tasks
-                    </CardTitle>
-                  </CardHeader>
-                  <CardContent>
-                    <div className="space-y-3">
-                      {step.tasks.map((task, index) => (
-                        <div key={index} className="flex items-start gap-3 p-3 bg-gray-50 rounded-lg">
-                          <div className="bg-blue-100 text-blue-600 rounded-full p-1 mt-0.5">
-                            <CheckCircle className="h-4 w-4" />
-                          </div>
-                          <span className="text-sm">{task}</span>
-                        </div>
-                      ))}
-                    </div>
-                  </CardContent>
-                </Card>
-
-                {/* Tools & Resources */}
-                <Card>
-                  <CardHeader>
-                    <CardTitle className="flex items-center gap-2">
-                      <Star className="h-5 w-5 text-yellow-500" />
-                      Available Tools & Services
-                    </CardTitle>
-                  </CardHeader>
-                  <CardContent>
-                    <div className="space-y-4">
-                      {step.tools.map((tool, index) => (
-                        <div key={index} className="border rounded-lg p-4 hover:bg-gray-50 transition-colors">
-                          <div className="flex justify-between items-start mb-2">
-                            <h4 className="font-semibold">{tool.name}</h4>
-                            <span className="text-lg font-bold text-green-600">{tool.price}</span>
-                          </div>
-                          <Link href={tool.link}>
-                            <Button className="w-full" size="sm">
-                              Access Tool
-                              <ArrowRight className="h-4 w-4 ml-2" />
-                            </Button>
-                          </Link>
-                        </div>
-                      ))}
-                    </div>
-                  </CardContent>
-                </Card>
-              </div>
-
-              {/* Navigation */}
-              <div className="flex justify-between mt-8">
-                <Button 
-                  variant="outline" 
-                  onClick={() => setCurrentStep(Math.max(1, currentStep - 1))}
-                  disabled={currentStep === 1}
-                >
-                  Previous Step
-                </Button>
-                <Button 
-                  onClick={() => setCurrentStep(Math.min(steps.length, currentStep + 1))}
-                  disabled={currentStep === steps.length}
-                >
-                  Next Step
-                  <ArrowRight className="h-4 w-4 ml-2" />
-                </Button>
-              </div>
-            </div>
-          )
-        ))}
-
-        {/* Quick Access to Other Platform Features */}
-        <div className="max-w-4xl mx-auto mt-16">
-          <Card>
+            ))}
+          </div>
+          
+          {/* Journey Summary */}
+          <Card className="mt-12 bg-gradient-to-r from-teal-50 to-blue-50 border-teal-200">
             <CardHeader>
-              <CardTitle className="text-center">Need Additional Support?</CardTitle>
-              <CardDescription className="text-center">
-                Access our complete ecosystem of AI-powered tools and expert guidance
-              </CardDescription>
+              <CardTitle className="flex items-center gap-2">
+                <Star className="h-5 w-5 text-teal-600" />
+                Journey Investment Summary
+              </CardTitle>
             </CardHeader>
             <CardContent>
-              <div className="grid md:grid-cols-3 gap-4">
-                <Link href="/digital-assistant">
-                  <Button variant="outline" className="w-full h-16">
-                    <div className="text-center">
-                      <div className="font-semibold">AI Diagnostics</div>
-                      <div className="text-sm text-gray-500">24/7 instant support</div>
-                    </div>
-                  </Button>
-                </Link>
-                <Link href="/community-forum">
-                  <Button variant="outline" className="w-full h-16">
-                    <div className="text-center">
-                      <div className="font-semibold">Community Forum</div>
-                      <div className="text-sm text-gray-500">Connect with experts</div>
-                    </div>
-                  </Button>
-                </Link>
-                <Link href="/consulting-marketplace">
-                  <Button variant="outline" className="w-full h-16">
-                    <div className="text-center">
-                      <div className="font-semibold">Expert Consultation</div>
-                      <div className="text-sm text-gray-500">Personal guidance</div>
-                    </div>
-                  </Button>
-                </Link>
+              <div className="grid md:grid-cols-3 gap-6">
+                <div className="text-center">
+                  <div className="text-2xl font-bold text-teal-600">$2,000 - $5,000</div>
+                  <div className="text-sm text-slate-600">Initial Investment</div>
+                </div>
+                <div className="text-center">
+                  <div className="text-2xl font-bold text-teal-600">6-12 months</div>
+                  <div className="text-sm text-slate-600">Time to Profitability</div>
+                </div>
+                <div className="text-center">
+                  <div className="text-2xl font-bold text-teal-600">$100K - $500K</div>
+                  <div className="text-sm text-slate-600">Annual Revenue Potential</div>
+                </div>
               </div>
             </CardContent>
           </Card>
