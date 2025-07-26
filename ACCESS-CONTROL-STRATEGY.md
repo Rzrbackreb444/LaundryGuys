@@ -21,14 +21,19 @@ The platform implements a dual-access model that maximizes user engagement while
 
 **What Requires Authentication:**
 - ❌ Adding new equipment listings
-- ❌ Creating vendor storefronts
-- ❌ Uploading images or documents
+- ❌ Uploading images or documents to listings
 - ❌ Editing existing listings
 - ❌ Posting reviews or comments
-- ❌ Creating agent profiles
 - ❌ Purchasing premium services
 - ❌ Access to advanced analytics
 - ❌ White label customization
+
+**Storefront Creation (Open Access):**
+- ✅ Creating vendor storefronts (basic setup)
+- ✅ Adding contact information
+- ✅ Setting up business profiles
+- ✅ Creating agent profiles
+- ✅ Basic storefront customization
 
 ### Implementation Components
 
