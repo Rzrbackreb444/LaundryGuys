@@ -86,7 +86,7 @@ export const CAPITAL_TIERS = {
 };
 
 // Example white label configurations
-export const SAMPLE_CONFIGS: PrivateCapitalConfig[] = [
+export const SAMPLE_CONFIGS: WhiteLabelConfig[] = [
   {
     partnerName: "AutoPros Capital",
     capitalAvailable: 5000000,
@@ -132,21 +132,21 @@ export const SAMPLE_CONFIGS: PrivateCapitalConfig[] = [
   }
 ];
 
-export function calculateCapitalAccess(tokens: number, config: PrivateCapitalConfig): number {
-  const package = config.tokenEconomy.packages.find(p => tokens >= p.tokens);
-  return package?.capitalAccess || 0;
+export function calculateCapitalAccess(tokens: number, config: WhiteLabelConfig): number {
+  const pkg = config.tokenEconomy.packages.find(p => tokens >= p.tokens);
+  return pkg?.capitalAccess || 0;
 }
 
-export function calculateTokenCost(tokens: number, config: PrivateCapitalConfig): number {
+export function calculateTokenCost(tokens: number, config: WhiteLabelConfig): number {
   let totalCost = 0;
   let remainingTokens = tokens;
   
   // Apply package pricing with bonuses
   for (const pkg of config.tokenEconomy.packages.sort((a, b) => b.tokens - a.tokens)) {
     if (remainingTokens >= pkg.tokens) {
-      const packages = Math.floor(remainingTokens / pkg.tokens);
-      totalCost += packages * pkg.price;
-      remainingTokens -= packages * (pkg.tokens + pkg.bonus);
+      const packageCount = Math.floor(remainingTokens / pkg.tokens);
+      totalCost += packageCount * pkg.price;
+      remainingTokens -= packageCount * (pkg.tokens + pkg.bonus);
     }
   }
   
@@ -160,7 +160,7 @@ export function calculateTokenCost(tokens: number, config: PrivateCapitalConfig)
 
 export function validateCapitalDeployment(
   amount: number, 
-  config: PrivateCapitalConfig
+  config: WhiteLabelConfig
 ): { valid: boolean; reason?: string } {
   if (amount < config.capitalDeployment.minimumDeal) {
     return { valid: false, reason: `Minimum deployment is $${config.capitalDeployment.minimumDeal.toLocaleString()}` };
