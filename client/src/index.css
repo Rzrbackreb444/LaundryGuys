@@ -52,6 +52,9 @@ img {
   --teal-dark: hsl(180, 83%, 30%);
   --teal-light: hsl(180, 100%, 97%);
   --teal-pale: hsl(180, 83%, 85%);
+  
+  /* Gold color for perfection ratings */
+  --gold: hsl(45, 100%, 50%);
 }
 
 .dark {
