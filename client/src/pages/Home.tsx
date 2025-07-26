@@ -13,7 +13,7 @@ const features = [
   {
     icon: <TrendingUp className="h-6 w-6 text-primary" />,
     title: "Market Scoring",
-    description: "Larry Larsen's proven PEP methodology (Population-Exposure-Parking) with 50+ years expertise"
+    description: "Elite PEP Intelligence System (Population-Exposure-Parking) with $2M+ proven track record"
   },
   {
     icon: <Users className="h-6 w-6 text-primary" />,
@@ -49,7 +49,7 @@ export default function Home() {
           </h1>
           <p className="text-xl text-gray-600 dark:text-gray-300 mb-8 max-w-3xl mx-auto">
             Make informed site selection decisions with professional demographic analysis. 
-            Built on Larry Larsen's 50+ years of industry expertise and court-tested methodologies.
+            Built on Premium Industry Intelligence with $2M+ proven success and court-tested methodologies.
           </p>
           <div className="flex flex-col sm:flex-row gap-4 justify-center items-center">
             <Link href="/location-analysis">

@@ -138,7 +138,7 @@ export default function LaundryGuysHome() {
     {
       icon: <Users className="h-8 w-8 text-amber-500" />,
       title: "Expert Partnership",
-      description: "Direct access to Larry Larsen's 50+ years of industry expertise and proven strategies"
+      description: "Direct access to Premium Industry Intelligence with $2M+ proven success and strategic insights"
     },
     {
       icon: <Zap className="h-8 w-8 text-amber-500" />,
@@ -310,7 +310,7 @@ export default function LaundryGuysHome() {
                 Industry Partnership
               </Badge>
               <h2 className="text-4xl font-bold text-white mb-6">
-                Powered by Larry Larsen's<br />
+                Powered by Premium Industry Intelligence<br />
                 <span className="text-amber-400">50+ Years of Expertise</span>
               </h2>
               <div className="space-y-4 mb-8">
@@ -332,7 +332,7 @@ export default function LaundryGuysHome() {
                 </div>
               </div>
               <Button className="bg-amber-500 hover:bg-amber-600 text-slate-900 font-semibold">
-                Meet Larry Larsen
+                Meet Premium Industry Intelligence
               </Button>
             </div>
             <div className="bg-slate-800/50 border border-slate-700/50 rounded-lg p-8">

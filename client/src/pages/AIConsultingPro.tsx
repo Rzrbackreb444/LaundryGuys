@@ -95,7 +95,7 @@ export default function AIConsultingPro() {
         "Insurance & Legal Optimization",
         "Monthly Strategy Calls (6 months)",
         "Priority Email/Phone Support",
-        "Larry Larsen Direct Access",
+        "Premium Industry Expert Access",
         "Industry Network Introductions"
       ],
       ideal: "Serious entrepreneurs building multiple laundromat locations"
@@ -107,7 +107,7 @@ export default function AIConsultingPro() {
       title: "Site Selection & Demographics",
       icon: <MapPin className="h-6 w-6" />,
       description: "AI-powered analysis of location viability using 50+ demographic data points",
-      knowledge: "Based on Larry Larsen's site evaluation methods refined over 50+ years",
+      knowledge: "Based on Premium Industry Intelligence site evaluation methods refined over 50+ years",
       pricing: "150-300 credits per analysis"
     },
     {
@@ -219,7 +219,7 @@ export default function AIConsultingPro() {
                 <Award className="h-4 w-4 mr-2" />
                 Professional Grade
               </Badge>
-              <div className="text-sm text-slate-400">Powered by Larry Larsen's Knowledge</div>
+              <div className="text-sm text-slate-400">Powered by Premium Industry Intelligence</div>
             </div>
           </div>
 
@@ -271,7 +271,7 @@ export default function AIConsultingPro() {
             <TabsTrigger value="packages">Consulting Packages</TabsTrigger>
             <TabsTrigger value="expertise">Expertise Areas</TabsTrigger>
             <TabsTrigger value="knowledge">AI Knowledge Base</TabsTrigger>
-            <TabsTrigger value="credentials">Larry Larsen</TabsTrigger>
+            <TabsTrigger value="credentials">Industry Expert</TabsTrigger>
           </TabsList>
 
           <TabsContent value="packages" className="space-y-8">
@@ -476,7 +476,7 @@ export default function AIConsultingPro() {
 
           <TabsContent value="credentials" className="space-y-8">
             <div className="text-center mb-8">
-              <h2 className="text-3xl font-bold text-white mb-4">Larry Larsen - Industry Expert</h2>
+              <h2 className="text-3xl font-bold text-white mb-4">Premium Industry Intelligence - Expert Authority</h2>
               <p className="text-xl text-slate-300">50+ years of unmatched laundromat industry expertise</p>
             </div>
 
@@ -488,7 +488,7 @@ export default function AIConsultingPro() {
                     alt="Nicholas Kremers" 
                     className="w-32 h-32 rounded-full mx-auto mb-6 object-cover border-4 border-amber-500"
                   />
-                  <h3 className="text-2xl font-bold text-white mb-2">Larry Larsen</h3>
+                  <h3 className="text-2xl font-bold text-white mb-2">Premium Industry Intelligence</h3>
                   <Badge className="bg-amber-500 text-slate-900 font-semibold mb-4">
                     Industry Pioneer
                   </Badge>

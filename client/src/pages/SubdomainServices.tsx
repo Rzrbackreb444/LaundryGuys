@@ -10,7 +10,7 @@ export default function SubdomainServices() {
       title: "AI Location Analysis",
       subtitle: "location.laundryguys.net",
       icon: MapPin,
-      description: "Instant demographic analysis powered by Larry Larsen's PEP methodology",
+      description: "Instant demographic analysis powered by Elite PEP Intelligence",
       price: "$299 per analysis",
       revenue: "100+ reports/month = $29,900",
       features: [

@@ -67,7 +67,7 @@ export default function Landing() {
                   </div>
                   <div className="flex items-center gap-2">
                     <CheckCircle className="h-4 w-4 text-green-600" />
-                    <span className="text-sm">Larry Larsen PEP Methodology</span>
+                    <span className="text-sm">Elite PEP Intelligence System</span>
                   </div>
                   <div className="flex items-center gap-2">
                     <CheckCircle className="h-4 w-4 text-green-600" />

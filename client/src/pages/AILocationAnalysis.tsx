@@ -56,7 +56,7 @@ export default function AILocationAnalysis() {
     },
     {
       icon: <Target className="h-6 w-6" />,
-      title: "Larry Larsen PEP Method",
+      title: "Elite PEP Intelligence System",
       description: "Automated Population-Exposure-Parking analysis using 50+ years of industry expertise"
     },
     {
@@ -270,7 +270,7 @@ export default function AILocationAnalysis() {
                   "AI-powered market scoring", 
                   "Competitor intelligence report",
                   "Revenue projections & ROI",
-                  "Larry Larsen PEP methodology",
+                  "Elite PEP Intelligence methodology",
                   "Instant 3-minute results"
                 ].map((feature, index) => (
                   <li key={index} className="flex items-center text-slate-300">

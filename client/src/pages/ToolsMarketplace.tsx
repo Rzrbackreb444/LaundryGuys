@@ -88,7 +88,7 @@ const individualTools = [
     standalone: true,
     whiteLabel: true,
     features: [
-      'Larry Larsen PEP methodology',
+      'Elite PEP Intelligence System',
       'Real Census Bureau data',
       '3D neighborhood visualization',
       'Competition density mapping'

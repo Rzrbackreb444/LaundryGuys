@@ -18,7 +18,7 @@ export default function SubdomainHub() {
     {
       name: "AI Location Analysis",
       url: "location.laundryguys.net",
-      description: "Instant AI-powered demographic analysis using Larry Larsen's PEP methodology with 3-minute results",
+      description: "Instant AI-powered demographic analysis using Elite PEP Intelligence with 3-minute results",
       icon: <Brain className="h-8 w-8" />,
       color: "from-purple-500 to-violet-600",
       features: ["3-Minute Analysis", "PEP Methodology", "99.2% Accuracy", "Revenue Projections"],

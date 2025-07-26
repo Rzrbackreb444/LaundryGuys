@@ -32,7 +32,7 @@ export default function LaundryEverything() {
       items: [
         { name: "AI Location Analysis", url: "https://location.laundryguys.net", price: "$299", description: "3-minute demographic analysis" },
         { name: "Expert Consulting", url: "https://laundryguys.net/consulting", price: "$2.5K-25K", description: "50+ years industry expertise" },
-        { name: "Professional Templates", url: "https://laundryguys.net/documents", price: "$49-599", description: "Larry Larsen approved documents" },
+        { name: "Professional Templates", url: "https://laundryguys.net/documents", price: "$49-599", description: "Premium Industry Intelligence approved documents" },
         { name: "ServiceTech AI", url: "https://servicetech.laundryguys.net", price: "$99-399/mo", description: "24/7 equipment monitoring" }
       ]
     },

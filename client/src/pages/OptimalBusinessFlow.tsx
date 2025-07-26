@@ -47,7 +47,7 @@ const businessFlow: FlowStep[] = [
   {
     id: 'market-analysis',
     title: 'Elite Market Intelligence',
-    description: 'Professional demographic analysis using Larry Larsen PEP methodology with real Census data',
+    description: 'Professional demographic analysis using Elite PEP Intelligence with real Census data',
     icon: MapPin,
     status: 'available',
     estimatedTime: '2-4 hours',

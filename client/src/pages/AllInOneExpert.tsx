@@ -64,7 +64,7 @@ export default function AllInOneExpert() {
       category: "Location & Market Analysis",
       icon: <MapPin className="h-6 w-6" />,
       items: [
-        "Comprehensive demographic analysis using Larry Larsen PEP methodology",
+        "Comprehensive demographic analysis using Elite PEP Intelligence System",
         "Competition assessment and market saturation analysis", 
         "Traffic pattern studies and accessibility evaluation",
         "Utility cost analysis and infrastructure assessment",

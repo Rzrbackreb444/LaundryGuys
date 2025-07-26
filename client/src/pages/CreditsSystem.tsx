@@ -80,7 +80,7 @@ export default function CreditsSystem() {
       services: [
         { name: "Expert Consultation Hour", credits: 200, price: "$20.00", description: "1-on-1 session with industry expert", icon: Users },
         { name: "Business Plan Review", credits: 150, price: "$15.00", description: "Professional business plan analysis", icon: Calculator },
-        { name: "Larry Larsen Session", credits: 300, price: "$30.00", description: "Direct consultation with 50+ year expert", icon: Crown }
+        { name: "Premium Expert Session", credits: 300, price: "$30.00", description: "Direct consultation with $2M+ proven industry expert", icon: Crown }
       ]
     }
   ];

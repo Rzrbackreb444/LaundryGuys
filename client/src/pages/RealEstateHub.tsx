@@ -29,7 +29,7 @@ export default function RealEstateHub() {
   const services = [
     {
       title: "Site Selection Analysis",
-      description: "Comprehensive location scoring using Larry Larsen's PEP methodology",
+      description: "Comprehensive location scoring using the Elite PEP Intelligence System",
       features: ["Demographics analysis", "Competition mapping", "Traffic patterns", "Parking assessment"],
       pricing: "$399",
       duration: "3-5 days",
@@ -219,9 +219,9 @@ export default function RealEstateHub() {
           <div className="mb-16">
             <Card className="bg-gradient-to-r from-slate-50 to-blue-50 border-slate-200">
               <CardHeader>
-                <CardTitle className="text-2xl text-center">Larry Larsen's PEP Methodology</CardTitle>
+                <CardTitle className="text-2xl text-center">Elite PEP Intelligence System</CardTitle>
                 <p className="text-center text-slate-600">
-                  Population • Exposure • Parking - The proven framework for laundromat location success
+                  Population • Exposure • Parking - The $2M+ proven framework for guaranteed location success
                 </p>
               </CardHeader>
               <CardContent>

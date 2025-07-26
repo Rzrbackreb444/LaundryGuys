@@ -79,36 +79,52 @@ export default function FinancingHub() {
 
   const lendingPartners = [
     {
-      name: "Levr.ai",
-      type: "Multi-Lender Platform",
-      specialty: "SBA & Equipment Financing",
-      retention: "100%",
-      lenders: "50+",
-      commission: "3-4%"
+      name: "MyPartner.io",
+      type: "Primary Partner",
+      specialty: "Business Financing Specialists",
+      retention: "72%",
+      lenders: "Established Network",
+      commission: "1.5-3%",
+      link: "https://go.mypartner.io/business-financing/?ref=001Qk00000KW1FBIA1",
+      amount: "$25K-$150K",
+      speed: "5-10 days",
+      credit: "550+"
     },
     {
-      name: "LendingClub",
-      type: "Direct Lender",
-      specialty: "Business Loans",
+      name: "Eastern Funding",
+      type: "Equipment Division",
+      specialty: "Commercial Laundry Equipment",
       retention: "95%",
-      lenders: "Direct",
-      commission: "2.5-3.5%"
+      lenders: "Direct Lender",
+      commission: "1.5-3%",
+      link: "https://easternfunding.com",
+      amount: "$25K-$500K",
+      speed: "24-48 hours",
+      credit: "600+"
     },
     {
-      name: "Lendflow",
-      type: "Lending Network",
-      specialty: "Alternative Financing",
+      name: "Preferred Funding Group",
+      type: "Premium Tier",
+      specialty: "Higher Amount Personal Credit",
       retention: "85%",
-      lenders: "75+",
-      commission: "3-5%"
+      lenders: "Premium Network",
+      commission: "2-4%",
+      link: "https://preferredfundinggroup.wufoo.com/forms/z84eu6p0dp3x12/",
+      amount: "$50K-$250K",
+      speed: "3-7 days",
+      credit: "600+"
     },
     {
-      name: "ROK Financial",
-      type: "Broker Network",
-      specialty: "Commercial Real Estate",
+      name: "Eastern Funding Commercial",
+      type: "Commercial Real Estate",
+      specialty: "Commercial Laundromat Properties",
       retention: "90%",
-      lenders: "25+",
-      commission: "1-2%"
+      lenders: "Direct Commercial",
+      commission: "1-2%",
+      link: "https://easternfunding.com/commercial",
+      amount: "$500K-$3M",
+      speed: "30-45 days",
+      credit: "650+"
     }
   ];
 
@@ -235,17 +251,29 @@ export default function FinancingHub() {
                         <div className="text-xs text-slate-600">{partner.specialty}</div>
                       </div>
                       <div>
-                        <div className="text-xs font-semibold text-slate-900">Retention Rate</div>
+                        <div className="text-xs font-semibold text-slate-900">Amount Range</div>
+                        <div className="text-xs text-slate-600">{partner.amount}</div>
+                      </div>
+                      <div>
+                        <div className="text-xs font-semibold text-slate-900">Approval Rate</div>
                         <div className="text-xs text-slate-600">{partner.retention}</div>
                       </div>
                       <div>
-                        <div className="text-xs font-semibold text-slate-900">Network</div>
-                        <div className="text-xs text-slate-600">{partner.lenders} lenders</div>
+                        <div className="text-xs font-semibold text-slate-900">Speed</div>
+                        <div className="text-xs text-slate-600">{partner.speed}</div>
                       </div>
                       <div>
-                        <div className="text-xs font-semibold text-slate-900">Commission</div>
-                        <div className="text-xs text-green-600 font-semibold">{partner.commission}</div>
+                        <div className="text-xs font-semibold text-slate-900">Min Credit</div>
+                        <div className="text-xs text-slate-600">{partner.credit}</div>
                       </div>
+                    </div>
+                    <div className="mt-4">
+                      <Button 
+                        className="w-full text-xs py-1 h-8"
+                        onClick={() => window.open(partner.link, '_blank')}
+                      >
+                        Apply Now →
+                      </Button>
                     </div>
                   </CardContent>
                 </Card>
@@ -311,10 +339,24 @@ export default function FinancingHub() {
                 </Select>
               </div>
               
-              <Button className="w-full bg-green-600 hover:bg-green-700" size="lg">
-                Get My Financing Options
-                <ArrowRight className="h-5 w-5 ml-2" />
-              </Button>
+              <div className="grid grid-cols-2 gap-4">
+                <Button 
+                  className="bg-blue-600 hover:bg-blue-700" 
+                  size="lg"
+                  onClick={() => window.open('https://go.mypartner.io/business-financing/?ref=001Qk00000KW1FBIA1', '_blank')}
+                >
+                  MyPartner.io
+                  <ArrowRight className="h-5 w-5 ml-2" />
+                </Button>
+                <Button 
+                  className="bg-green-600 hover:bg-green-700" 
+                  size="lg"
+                  onClick={() => window.open('https://preferredfundinggroup.wufoo.com/forms/z84eu6p0dp3x12/', '_blank')}
+                >
+                  Preferred Funding
+                  <ArrowRight className="h-5 w-5 ml-2" />
+                </Button>
+              </div>
               
               <p className="text-center text-xs text-slate-500">
                 No impact to your credit score • Secure SSL encryption • Results in 24 hours

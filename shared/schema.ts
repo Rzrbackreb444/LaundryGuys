@@ -140,7 +140,7 @@ export const locationAnalyses = pgTable("location_analyses", {
   householdSize: decimal("household_size", { precision: 3, scale: 1 }),
   apartmentComplexes: integer("apartment_complexes"),
   
-  // Larry Larsen PEP scoring
+  // Elite PEP Intelligence scoring
   score: integer("score"),
   grade: varchar("grade", { length: 2 }),
   recommendations: text("recommendations").array(),

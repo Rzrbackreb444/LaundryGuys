@@ -42,7 +42,7 @@ export default function CompleteBusinessJourney() {
     {
       id: 1,
       title: "Market Research & Location Analysis",
-      description: "AI-powered demographic analysis using Larry Larsen's PEP methodology to identify optimal locations",
+      description: "AI-powered demographic analysis using Elite PEP Intelligence to identify optimal locations",
       icon: <MapPin className="h-6 w-6" />,
       duration: "3 minutes",
       cost: "$299",

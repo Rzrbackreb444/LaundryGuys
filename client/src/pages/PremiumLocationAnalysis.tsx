@@ -281,7 +281,7 @@ export default function PremiumLocationAnalysis() {
                     Professional Analysis in Progress
                   </h3>
                   <p className="text-slate-300 mb-6">
-                    Applying Larry Larsen's proven PEP methodology to evaluate your location
+                    Applying the $2M+ proven PEP methodology to guarantee location success
                   </p>
                   
                   <div className="max-w-md mx-auto">

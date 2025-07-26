@@ -23,7 +23,7 @@ import {
   Star
 } from "lucide-react";
 import { Link } from "wouter";
-import SEOHead from "@/components/SEOHead";
+import SimpleSEOHead from "@/components/SimpleSEOHead";
 
 export default function PlatformHub() {
   const [activeHub, setActiveHub] = useState("funding");
@@ -42,7 +42,7 @@ export default function PlatformHub() {
         "Population density analysis",
         "Income demographics", 
         "Competition mapping",
-        "Larry Larsen PEP methodology",
+        "Elite PEP Intelligence System",
         "Revenue projections"
       ],
       pricing: "$299 per analysis",
@@ -142,7 +142,7 @@ export default function PlatformHub() {
       id: "documents",
       title: "Document Hub",
       subtitle: "Professional Business Templates",
-      description: "Industry-standard templates and guides developed with Larry Larsen for all aspects of laundromat business",
+      description: "Industry-standard templates and guides developed with Premium Industry Intelligence for all aspects of laundromat business",
       icon: <FileText className="h-8 w-8" />,
       color: "bg-red-500",
       route: "/professional-documents", 
@@ -203,7 +203,7 @@ export default function PlatformHub() {
 
   return (
     <>
-      <SEOHead 
+      <SimpleSEOHead 
         title="Complete Business Platform | Laundry Guys"
         description="Comprehensive 9-hub ecosystem for laundromat success. Everything from location analysis to ongoing support in one integrated platform."
       />

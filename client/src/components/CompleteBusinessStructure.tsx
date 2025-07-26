@@ -25,7 +25,7 @@ export default function CompleteBusinessStructure() {
       title: "Professional Business Development",
       description: "Complete business planning with industry-specific templates",
       components: [
-        "Larry Larsen-approved templates",
+        "Premium Industry Intelligence templates",
         "Financial projection models",
         "Operational procedures",
         "Marketing strategies"
