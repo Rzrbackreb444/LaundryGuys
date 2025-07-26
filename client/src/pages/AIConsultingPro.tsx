@@ -4,7 +4,7 @@ import { Card, CardContent, CardDescription, CardHeader, CardTitle } from "@/com
 import { Badge } from "@/components/ui/badge";
 import { Tabs, TabsContent, TabsList, TabsTrigger } from "@/components/ui/tabs";
 import { Progress } from "@/components/ui/progress";
-import transparentLogoPath from "@assets/transparent logo tlfg_1753417899708.png";
+import laundryGuysLogoPath from "@assets/Laundry Guys_1753516674471.png";
 import nickPhotoPath from "@assets/Nick_1753417952693.jpg";
 import { 
   Brain, 
@@ -208,7 +208,7 @@ export default function AIConsultingPro() {
         <div className="container mx-auto px-4">
           <div className="flex items-center justify-between mb-8">
             <div className="flex items-center space-x-6">
-              <img src={transparentLogoPath} alt="TLFG Logo" className="h-16 w-auto" />
+              <img src={laundryGuysLogoPath} alt="Laundry Guys Logo" className="h-16 w-auto" />
               <div>
                 <h1 className="text-4xl font-bold text-white mb-2">Professional Laundromat Consulting</h1>
                 <p className="text-xl text-slate-300">Expert guidance and practical tools backed by 50+ years of industry experience</p>

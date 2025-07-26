@@ -6,7 +6,7 @@ import { NavigationMenu, NavigationMenuItem, NavigationMenuList } from "@/compon
 import { Sheet, SheetContent, SheetTrigger } from "@/components/ui/sheet";
 import { Menu, Target, LayoutDashboard, Building2, Phone, ChevronDown } from "lucide-react";
 import { TokenStatus } from "@/components/TokenStatus";
-import transparentLogoPath from "@assets/transparent logo tlfg_1753417899708.png";
+import laundryGuysLogoPath from "@assets/Laundry Guys_1753516674471.png";
 
 export default function LaundryGuysNavigation() {
   const [location] = useLocation();
@@ -74,7 +74,7 @@ export default function LaundryGuysNavigation() {
           {/* Logo */}
           <Link href="/">
             <div className="flex items-center space-x-3">
-              <img src={transparentLogoPath} alt="TLFG" className="h-10 w-auto" />
+              <img src={laundryGuysLogoPath} alt="Laundry Guys" className="h-10 w-auto" />
               <div>
                 <div className="text-xl font-bold text-teal-600 dark:text-teal-400">
                   Laundry Guys
@@ -168,7 +168,7 @@ export default function LaundryGuysNavigation() {
             <SheetContent side="right" className="w-80">
               <div className="flex flex-col space-y-4 mt-8">
                 <div className="flex items-center space-x-3 mb-6">
-                  <img src={transparentLogoPath} alt="TLFG" className="h-8 w-auto" />
+                  <img src={laundryGuysLogoPath} alt="Laundry Guys" className="h-8 w-auto" />
                   <div>
                     <div className="font-bold text-teal-600">Laundry Guys</div>
                     <div className="text-xs text-gray-600">Professional Platform</div>

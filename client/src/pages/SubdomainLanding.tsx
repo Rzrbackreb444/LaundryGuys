@@ -2,7 +2,7 @@ import { Button } from "@/components/ui/button";
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from "@/components/ui/card";
 import { Badge } from "@/components/ui/badge";
 import { ExternalLink, ArrowRight, DollarSign, Building2, Brain } from "lucide-react";
-import transparentLogoPath from "@assets/transparent logo tlfg_1753417899708.png";
+import laundryGuysLogoPath from "@assets/Laundry Guys_1753516674471.png";
 
 const subdomains = [
   {
@@ -38,7 +38,7 @@ export default function SubdomainLanding() {
         {/* Header */}
         <div className="text-center mb-16">
           <div className="flex items-center justify-center space-x-3 mb-6">
-            <img src={transparentLogoPath} alt="TLFG" className="h-12 w-auto" />
+            <img src={laundryGuysLogoPath} alt="Laundry Guys" className="h-12 w-auto" />
             <div>
               <div className="text-2xl font-bold text-teal-600">Laundry Guys</div>
               <div className="text-sm text-gray-600">Professional Ecosystem</div>

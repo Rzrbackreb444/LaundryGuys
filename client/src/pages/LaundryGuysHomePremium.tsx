@@ -25,7 +25,7 @@ import {
   LayoutDashboard
 } from "lucide-react";
 import { Link } from "wouter";
-import transparentLogoPath from "@assets/transparent logo tlfg_1753417899708.png";
+import laundryGuysLogoPath from "@assets/Laundry Guys_1753516674471.png";
 import nickPhotoPath from "@assets/Nick_1753417952693.jpg";
 import SEOHead from "@/components/SEOHead";
 import FeaturedLaundromat from "@/components/FeaturedLaundromat";
@@ -408,7 +408,7 @@ export default function LaundryGuysHomePremium() {
           <div className="grid md:grid-cols-4 gap-8">
             <div className="space-y-4">
               <div className="flex items-center space-x-3">
-                <img src={transparentLogoPath} alt="TLFG Logo" className="h-8 w-auto" />
+                <img src={laundryGuysLogoPath} alt="Laundry Guys Logo" className="h-8 w-auto" />
                 <span className="text-lg font-bold text-white">LaundryGuys</span>
               </div>
               <p className="text-slate-400 text-sm">

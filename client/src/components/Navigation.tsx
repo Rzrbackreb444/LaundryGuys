@@ -5,7 +5,7 @@ import { Sheet, SheetContent, SheetTrigger } from "@/components/ui/sheet";
 import { Badge } from "@/components/ui/badge";
 import { Menu, MapPin, CreditCard, Mail, Home } from "lucide-react";
 import { Link, useLocation } from "wouter";
-import transparentLogoPath from "@assets/transparent logo tlfg_1753417899708.png";
+import laundryGuysLogoPath from "@assets/Laundry Guys_1753516674471.png";
 
 export default function Navigation() {
   const [location] = useLocation();
@@ -25,7 +25,7 @@ export default function Navigation() {
           {/* Logo */}
           <Link href="/">
             <div className="flex items-center space-x-2">
-              <img src={transparentLogoPath} alt="TLFG" className="h-8 w-auto" />
+              <img src={laundryGuysLogoPath} alt="Laundry Guys" className="h-8 w-auto" />
               <div className="hidden sm:block">
                 <div className="text-lg font-bold text-gray-900 dark:text-white">
                   LaundryGuys
