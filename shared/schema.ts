@@ -27,7 +27,7 @@ export const sessions = pgTable(
 
 // User storage table
 export const users = pgTable("users", {
-  id: uuid("id").primaryKey().default(sql`gen_random_uuid()`),
+  id: varchar("id").primaryKey(), // Use varchar to accommodate Replit auth IDs
   email: varchar("email", { length: 255 }).unique(),
   firstName: varchar("first_name", { length: 100 }),
   lastName: varchar("last_name", { length: 100 }),
@@ -41,7 +41,7 @@ export const users = pgTable("users", {
 // Business projects table - central to the platform
 export const businessProjects = pgTable("business_projects", {
   id: uuid("id").primaryKey().default(sql`gen_random_uuid()`),
-  userId: uuid("user_id").references(() => users.id).notNull(),
+  userId: varchar("user_id").references(() => users.id).notNull(),
   name: varchar("name", { length: 200 }).notNull(),
   type: varchar("type", { length: 50 }).notNull(), // 'location_analysis', 'funding', 'equipment', etc.
   status: varchar("status", { length: 50 }).notNull().default('in_progress'), // 'in_progress', 'completed', 'on_hold'
@@ -56,7 +56,7 @@ export const businessProjects = pgTable("business_projects", {
 // Location analysis table - Real demographic analysis results
 export const locationAnalyses = pgTable("location_analyses", {
   id: uuid("id").primaryKey().default(sql`gen_random_uuid()`),
-  userId: uuid("user_id").references(() => users.id),
+  userId: varchar("user_id").references(() => users.id),
   address: text("address").notNull(),
   city: varchar("city", { length: 100 }).notNull(),
   state: varchar("state", { length: 50 }).notNull(),
@@ -88,7 +88,7 @@ export const locationAnalyses = pgTable("location_analyses", {
 // Equipment configurations
 export const equipmentConfigurations = pgTable("equipment_configurations", {
   id: uuid("id").primaryKey().default(sql`gen_random_uuid()`),
-  userId: uuid("user_id").references(() => users.id).notNull(),
+  userId: varchar("user_id").references(() => users.id).notNull(),
   projectId: uuid("project_id").references(() => businessProjects.id),
   
   // Configuration details
@@ -118,7 +118,7 @@ export const equipmentConfigurations = pgTable("equipment_configurations", {
 // Funding applications
 export const fundingApplications = pgTable("funding_applications", {
   id: uuid("id").primaryKey().default(sql`gen_random_uuid()`),
-  userId: uuid("user_id").references(() => users.id).notNull(),
+  userId: varchar("user_id").references(() => users.id).notNull(),
   projectId: uuid("project_id").references(() => businessProjects.id),
   
   // Application details
@@ -145,7 +145,7 @@ export const fundingApplications = pgTable("funding_applications", {
 // Consultation requests
 export const consultationRequests = pgTable("consultation_requests", {
   id: uuid("id").primaryKey().default(sql`gen_random_uuid()`),
-  userId: uuid("user_id").references(() => users.id).notNull(),
+  userId: varchar("user_id").references(() => users.id).notNull(),
   
   // Request details
   consultationType: varchar("consultation_type", { length: 50 }).notNull(), // 'business_plan', 'site_selection', 'operations', etc.
@@ -171,7 +171,7 @@ export const consultationRequests = pgTable("consultation_requests", {
 // Document library access
 export const documentAccess = pgTable("document_access", {
   id: uuid("id").primaryKey().default(sql`gen_random_uuid()`),
-  userId: uuid("user_id").references(() => users.id).notNull(),
+  userId: varchar("user_id").references(() => users.id).notNull(),
   documentId: varchar("document_id", { length: 100 }).notNull(), // Internal document identifier
   accessType: varchar("access_type", { length: 20 }).notNull(), // 'purchased', 'included', 'preview'
   purchasePrice: decimal("purchase_price", { precision: 8, scale: 2 }),
@@ -254,8 +254,14 @@ export type InsertFundingApplication = z.infer<typeof insertFundingApplication>;
 export type InsertConsultationRequest = z.infer<typeof insertConsultationRequest>;
 export type InsertDocumentAccess = z.infer<typeof insertDocumentAccess>;
 
-// For authentication compatibility
-export type UpsertUser = typeof users.$inferInsert;
+// Upsert User type for authentication
+export type UpsertUser = {
+  id: string;
+  email?: string;
+  firstName?: string;
+  lastName?: string;
+  profileImageUrl?: string;
+};
 
 // Authentication User Interface
 export interface AuthenticatedUser {
