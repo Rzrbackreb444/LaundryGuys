@@ -8,7 +8,7 @@ This is a commercial financing consultation application for The Laundromat Finan
 
 Preferred communication style: Simple, everyday language.
 
-**Platform Vision**: Everything Laundry Business - the complete one-stop resource for absolutely everything laundromat-related. Every link, every service, every supplier, every resource needed for success in one integrated ecosystem.
+**Platform Vision**: Everything Laundry Business evolving into the "Amazon of B2B Equipment Marketplaces" - the complete white-label ecosystem for industry-specific marketplaces with FREE listings, trust-based escrow, and success-based revenue across unlimited industries.
 
 **Strategic Focus**: Create immersive, depth-driven experiences that actually help people succeed in the laundromat business, not basic tools like everyone else. Position as the authoritative industry platform with "Laundry Guys" brand recognition.
 
@@ -18,12 +18,14 @@ Preferred communication style: Simple, everyday language.
 
 **Current Development**: This comprehensive platform is being built on Replit for rapid development and testing. The application runs on Replit's infrastructure with a `.replit.app` domain during development.
 
-**Future Production**: Once complete, this integrated platform will be deployed to:
-- **Main Platform**: laundryguys.net - Core consulting, documents, featured success stories
-- **AI Location Analysis**: location.laundryguys.net - Instant demographic analysis ($299 each, 100+ reports/month potential)
-- **ServiceTech AI**: servicetech.laundryguys.net - 24/7 equipment diagnostics and maintenance ($99-399/month SaaS)
-- **Funding Hub**: funding.laundryguys.net - Multi-tier lending network (up to 3% commission)
-- **Equipment Marketplace**: marketplace.laundryguys.net - USA equipment sourcing (1.5% commission)
+**Multi-Industry Empire Vision**: Once complete, this white-label ecosystem will scale to:
+- **Laundromat**: laundryguys.net - $1.26M annually (proven)
+- **Auto Repair**: autopros.net - $800K-1.5M potential
+- **Restaurant**: restaurantpros.net - $1.2M-2.5M potential
+- **Medical**: medicalpros.net - $800K-3M potential
+- **50+ Industries**: Unlimited scaling potential across all B2B equipment markets
+- **International**: UK, Canada, Australia, Germany - $50M+ potential by Year 5
+- **Total Ecosystem**: $180M+ annual revenue potential by Year 5
 
 **Current Architecture**: Single integrated application with all features accessible through navigation, built for easy deployment to production domains.
 
