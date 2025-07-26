@@ -11,7 +11,7 @@ import {
   DropdownMenuSeparator, 
   DropdownMenuTrigger 
 } from "@/components/ui/dropdown-menu";
-import { Menu, Target, LayoutDashboard, Building2, Phone, ChevronDown, Users, Zap, DollarSign, User, CreditCard, LogOut } from "lucide-react";
+import { Menu, Target, LayoutDashboard, Building2, Phone, ChevronDown, Users, Zap, DollarSign, User, CreditCard, LogOut, ExternalLink } from "lucide-react";
 import { TokenStatus } from "@/components/TokenStatus";
 import { useAuth } from "@/hooks/useAuth";
 import laundryGuysLogoPath from "@assets/Laundry Guys_1753516674471.png";
@@ -81,13 +81,14 @@ export default function LaundryGuysNavigation() {
       ]
     },
     { 
-      name: "Commercial Financing", 
-      href: "/consulting", 
-      description: "Business Funding Solutions",
+      name: "Professional Services", 
+      href: "/professional-services", 
+      description: "Complete Business Solutions",
       subitems: [
-        { name: "Nicholas Kremers Consulting", href: "/consulting" },
-        { name: "Equipment Financing", href: "/equipment-calculator" },
-        { name: "Business Acquisition Loans", href: "/dual-choice-config" }
+        { name: "Professional Services", href: "/professional-services" },
+        { name: "Equipment Solutions", href: "/equipment-solutions" },
+        { name: "ATM Solutions", href: "/atm-solutions" },
+        { name: "Nicholas Kremers Consulting", href: "/consulting" }
       ]
     }
   ];
@@ -272,7 +273,7 @@ export default function LaundryGuysNavigation() {
                         setIsOpen(false);
                       }}
                     >
-                      <span>{item.icon}</span>
+                      <ExternalLink className="h-4 w-4" />
                       {item.name}
                     </Button>
                   ))}

@@ -44,6 +44,10 @@ import SuccessJourney from "@/pages/SuccessJourney";
 import FinancingHub from "@/pages/FinancingHub";
 import RealEstateHub from "@/pages/RealEstateHub";
 import AIAdvisor from "@/pages/AIAdvisor";
+import EquipmentSolutions from "@/pages/EquipmentSolutions";
+import ATMSolutions from "@/pages/ATMSolutions";
+import ProfessionalServices from "@/pages/ProfessionalServices";
+import ComprehensiveAssessment from "@/pages/ComprehensiveAssessment";
 
 import Landing from "@/pages/Landing";
 import { useAuth } from "@/hooks/useAuth";
@@ -71,6 +75,10 @@ function Router() {
       <Route path="/financing-hub" component={FinancingHub} />
       <Route path="/real-estate-hub" component={RealEstateHub} />
       <Route path="/ai-advisor" component={AIAdvisor} />
+      <Route path="/equipment-solutions" component={EquipmentSolutions} />
+      <Route path="/atm-solutions" component={ATMSolutions} />
+      <Route path="/professional-services" component={ProfessionalServices} />
+      <Route path="/assessment" component={ComprehensiveAssessment} />
       
       <Route path="/" component={OptimalHub} />
       <Route path="/dashboard" component={Dashboard} />

@@ -186,11 +186,20 @@ export default function LaundryGuysHomePremium() {
                 <Button 
                   size="sm" 
                   variant="outline" 
-                  className="border-slate-600 text-slate-300 hover:bg-slate-800 hover:border-slate-500 font-medium px-6 py-3"
-                  onClick={() => window.open('https://funding.laundryguys.net', '_blank')}
+                  className="border-blue-600 text-blue-300 hover:bg-blue-800 hover:border-blue-500 font-medium px-6 py-3"
+                  onClick={() => window.open('https://go.laundry.equipment/laundromat-fb-group-aadvantage-laundry?fbclid=IwY2xjawLLP8BleHRuA2FlbQIxMABicmlkETF1VW1taGZaV051M0JWODNkAR5QCEhZz33mlS6TBQu7yoUErBTsOfd-T3ELcGqgaPBqYQbnxdgakR0DeXxJjA_aem_zHpZDphH7ErGrN_a4hin4Q', '_blank')}
+                >
+                  <Star className="mr-2 h-4 w-4" />
+                  Premium Equipment
+                </Button>
+                <Button 
+                  size="sm" 
+                  variant="outline" 
+                  className="border-green-600 text-green-300 hover:bg-green-800 hover:border-green-500 font-medium px-6 py-3"
+                  onClick={() => window.open('https://atmdepot.com/laundromat/?fbclid=IwY2xjawLLTd1leHRuA2FlbQIxMABicmlkETF1VW1taGZaV051M0JWODNkAR5QCEhZz33mlS6TBQu7yoUErBTsOfd-T3ELcGqgaPBqYQbnxdgakR0DeXxJjA_aem_zHpZDphH7ErGrN_a4hin4Q', '_blank')}
                 >
                   <DollarSign className="mr-2 h-4 w-4" />
-                  Multi-Tier Funding
+                  ATM Solutions
                 </Button>
                 <Link href="/everything">
                   <Button 

@@ -58,11 +58,24 @@ export default function Home() {
                 <MapPin className="ml-2 h-4 w-4" />
               </Button>
             </Link>
-            <Link href="/pricing">
-              <Button variant="outline" size="lg" className="w-full sm:w-auto">
-                View Pricing
-              </Button>
-            </Link>
+            <Button 
+              size="lg" 
+              variant="outline" 
+              className="w-full sm:w-auto border-blue-600 text-blue-600 hover:bg-blue-50"
+              onClick={() => window.open('https://go.laundry.equipment/laundromat-fb-group-aadvantage-laundry?fbclid=IwY2xjawLLP8BleHRuA2FlbQIxMABicmlkETF1VW1taGZaV051M0JWODNkAR5QCEhZz33mlS6TBQu7yoUErBTsOfd-T3ELcGqgaPBqYQbnxdgakR0DeXxJjA_aem_zHpZDphH7ErGrN_a4hin4Q', '_blank')}
+            >
+              <Star className="mr-2 h-4 w-4" />
+              Premium Equipment
+            </Button>
+            <Button 
+              size="lg" 
+              variant="outline" 
+              className="w-full sm:w-auto border-green-600 text-green-600 hover:bg-green-50"
+              onClick={() => window.open('https://atmdepot.com/laundromat/?fbclid=IwY2xjawLLTd1leHRuA2FlbQIxMABicmlkETF1VW1taGZaV051M0JWODNkAR5QCEhZz33mlS6TBQu7yoUErBTsOfd-T3ELcGqgaPBqYQbnxdgakR0DeXxJjA_aem_zHpZDphH7ErGrN_a4hin4Q', '_blank')}
+            >
+              <DollarSign className="mr-2 h-4 w-4" />
+              ATM Solutions
+            </Button>
           </div>
         </div>
       </section>
