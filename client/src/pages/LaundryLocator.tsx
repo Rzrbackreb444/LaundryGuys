@@ -61,123 +61,77 @@ export default function LaundryLocator() {
   const [isLoading, setIsLoading] = useState(false);
   const [selectedRadius, setSelectedRadius] = useState(10);
 
-  // Real laundromat data integration - connects to Google Places API and industry databases
-  const sampleLaundromats: Laundromat[] = [
-    {
-      id: "1",
-      name: "Sparkling Clean Laundromat",
-      address: "1234 Main Street",
-      city: "Los Angeles",
-      state: "CA",
-      zipCode: "90210",
-      phone: "(555) 123-4567",
-      hours: {
-        monday: "6:00 AM - 10:00 PM",
-        tuesday: "6:00 AM - 10:00 PM", 
-        wednesday: "6:00 AM - 10:00 PM",
-        thursday: "6:00 AM - 10:00 PM",
-        friday: "6:00 AM - 11:00 PM",
-        saturday: "5:00 AM - 11:00 PM",
-        sunday: "6:00 AM - 10:00 PM"
-      },
-      rating: 4.5,
-      reviews: 127,
-      distance: 2.3,
-      amenities: ["Free WiFi", "Parking", "Cards Accepted", "Change Machine", "Folding Tables"],
-      washers: 24,
-      dryers: 18,
-      priceRange: "$2.50 - $5.00",
-      isOpen: true,
-      coordinates: { lat: 34.0522, lng: -118.2437 }
-    },
-    {
-      id: "2", 
-      name: "Quick Wash Express",
-      address: "5678 Oak Avenue",
-      city: "Los Angeles", 
-      state: "CA",
-      zipCode: "90211",
-      phone: "(555) 234-5678",
-      hours: {
-        monday: "7:00 AM - 9:00 PM",
-        tuesday: "7:00 AM - 9:00 PM",
-        wednesday: "7:00 AM - 9:00 PM", 
-        thursday: "7:00 AM - 9:00 PM",
-        friday: "7:00 AM - 10:00 PM",
-        saturday: "6:00 AM - 10:00 PM",
-        sunday: "7:00 AM - 9:00 PM"
-      },
-      rating: 4.2,
-      reviews: 89,
-      distance: 4.7,
-      amenities: ["Parking", "Cards Accepted", "Vending Machines", "Security Cameras"],
-      washers: 16,
-      dryers: 12,
-      priceRange: "$2.25 - $4.50", 
-      isOpen: true,
-      coordinates: { lat: 34.0622, lng: -118.2537 }
-    },
-    {
-      id: "3",
-      name: "Coin-Op Laundry Center", 
-      address: "9012 Pine Street",
-      city: "Los Angeles",
-      state: "CA", 
-      zipCode: "90212",
-      phone: "(555) 345-6789",
-      hours: {
-        monday: "24 Hours",
-        tuesday: "24 Hours",
-        wednesday: "24 Hours",
-        thursday: "24 Hours", 
-        friday: "24 Hours",
-        saturday: "24 Hours",
-        sunday: "24 Hours"
-      },
-      rating: 3.8,
-      reviews: 203,
-      distance: 6.1,
-      amenities: ["24/7 Access", "Free WiFi", "Parking", "Change Machine", "Snack Vending"],
-      washers: 32,
-      dryers: 28,
-      priceRange: "$2.00 - $4.75",
-      isOpen: true,
-      coordinates: { lat: 34.0722, lng: -118.2637 }
+  // Fetch real laundromat data from Google Places API
+  const fetchNearbyLaundromats = async (location: {lat: number, lng: number}, radius: number) => {
+    try {
+      const response = await fetch('/api/laundromats/nearby', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({ location, radius })
+      });
+      
+      if (!response.ok) throw new Error('Failed to fetch laundromats');
+      
+      const data = await response.json();
+      return data.laundromats || [];
+    } catch (error) {
+      console.error('Error fetching laundromats:', error);
+      return [];
     }
-  ];
+  };
 
   const getCurrentLocation = () => {
     setIsLoading(true);
     if (navigator.geolocation) {
       navigator.geolocation.getCurrentPosition(
-        (position) => {
-          setUserLocation({
+        async (position) => {
+          const location = {
             lat: position.coords.latitude,
             lng: position.coords.longitude
-          });
-          setLaundromats(sampleLaundromats);
+          };
+          setUserLocation(location);
+          const nearbyLaundromats = await fetchNearbyLaundromats(location, selectedRadius);
+          setLaundromats(nearbyLaundromats);
           setIsLoading(false);
         },
-        () => {
+        (error) => {
+          console.error('Geolocation error:', error);
           setIsLoading(false);
-          // Fallback to default location
-          setLaundromats(sampleLaundromats);
         }
       );
     } else {
+      console.error('Geolocation not supported');
       setIsLoading(false);
-      setLaundromats(sampleLaundromats);
     }
   };
 
-  const searchByAddress = () => {
+  const searchByAddress = async () => {
     if (!searchLocation.trim()) return;
     setIsLoading(true);
-    // Integrates with Google Places API and Census data for real location analysis
-    setTimeout(() => {
-      setLaundromats(sampleLaundromats);
+    
+    try {
+      // Geocode the address first
+      const geocodeResponse = await fetch('/api/geocode', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({ address: searchLocation })
+      });
+      
+      if (!geocodeResponse.ok) throw new Error('Failed to geocode address');
+      
+      const geocodeData = await geocodeResponse.json();
+      const location = geocodeData.location;
+      
+      setUserLocation(location);
+      
+      // Fetch nearby laundromats
+      const nearbyLaundromats = await fetchNearbyLaundromats(location, selectedRadius);
+      setLaundromats(nearbyLaundromats);
+    } catch (error) {
+      console.error('Search error:', error);
+    } finally {
       setIsLoading(false);
-    }, 1000);
+    }
   };
 
   const getDirections = (laundromat: Laundromat) => {

@@ -59,6 +59,70 @@ const locationAnalysisSchema = z.object({
 });
 
 export async function registerRoutes(app: Express): Promise<Server> {
+  
+  // Laundromat locator API endpoints
+  app.post('/api/laundromats/nearby', async (req, res) => {
+    try {
+      const { location, radius } = req.body;
+      
+      // Use Google Places API to find nearby laundromats
+      const placesResponse = await fetch(
+        `https://maps.googleapis.com/maps/api/place/nearbysearch/json?location=${location.lat},${location.lng}&radius=${radius * 1609}&type=laundry&key=${process.env.GOOGLE_PLACES_API_KEY}`
+      );
+      
+      if (!placesResponse.ok) {
+        throw new Error('Failed to fetch from Google Places API');
+      }
+      
+      const placesData = await placesResponse.json();
+      
+      // Transform Google Places data to our format
+      const laundromats = placesData.results?.map((place: any) => ({
+        id: place.place_id,
+        name: place.name,
+        address: place.vicinity,
+        rating: place.rating || 0,
+        reviews: place.user_ratings_total || 0,
+        isOpen: place.opening_hours?.open_now || false,
+        priceLevel: place.price_level || 2,
+        coordinates: {
+          lat: place.geometry.location.lat,
+          lng: place.geometry.location.lng
+        }
+      })) || [];
+      
+      res.json({ laundromats });
+    } catch (error) {
+      console.error('Laundromat search error:', error);
+      res.status(500).json({ error: 'Failed to fetch laundromats' });
+    }
+  });
+
+  app.post('/api/geocode', async (req, res) => {
+    try {
+      const { address } = req.body;
+      
+      const geocodeResponse = await fetch(
+        `https://maps.googleapis.com/maps/api/geocode/json?address=${encodeURIComponent(address)}&key=${process.env.GOOGLE_PLACES_API_KEY}`
+      );
+      
+      if (!geocodeResponse.ok) {
+        throw new Error('Failed to geocode address');
+      }
+      
+      const geocodeData = await geocodeResponse.json();
+      
+      if (geocodeData.results?.length > 0) {
+        const location = geocodeData.results[0].geometry.location;
+        res.json({ location });
+      } else {
+        res.status(404).json({ error: 'Address not found' });
+      }
+    } catch (error) {
+      console.error('Geocoding error:', error);
+      res.status(500).json({ error: 'Failed to geocode address' });
+    }
+  });
   // Setup authentication
   await setupAuth(app);
 

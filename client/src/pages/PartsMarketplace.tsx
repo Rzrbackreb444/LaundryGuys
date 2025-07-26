@@ -29,6 +29,7 @@ import {
   Target,
   Users
 } from "lucide-react";
+import { Link } from "wouter";
 import SEOHead from "@/components/SEOHead";
 
 export default function PartsMarketplace() {
@@ -169,11 +170,11 @@ export default function PartsMarketplace() {
   ];
 
   const brandPartners = [
-    { name: "Speed Queen", logo: "/api/placeholder/120/60", partsCount: 847 },
-    { name: "Wascomat", logo: "/api/placeholder/120/60", partsCount: 623 },
-    { name: "Dexter", logo: "/api/placeholder/120/60", partsCount: 589 },
-    { name: "Continental Girbau", logo: "/api/placeholder/120/60", partsCount: 412 },
-    { name: "Huebsch", logo: "/api/placeholder/120/60", partsCount: 376 }
+    { name: "Speed Queen", logo: null, partsCount: 847 },
+    { name: "Wascomat", logo: null, partsCount: 623 },
+    { name: "Dexter", logo: null, partsCount: 589 },
+    { name: "Continental Girbau", logo: null, partsCount: 412 },
+    { name: "Huebsch", logo: null, partsCount: 376 }
   ];
 
   const serviceFeatures = [
@@ -297,11 +298,9 @@ export default function PartsMarketplace() {
               <Card key={part.id} className="bg-slate-800/50 border-slate-600 hover:border-slate-500 transition-colors group">
                 <CardHeader className="p-0">
                   <div className="relative">
-                    <img 
-                      src={part.image} 
-                      alt={part.name}
-                      className="w-full h-48 object-cover rounded-t-lg"
-                    />
+                    <div className="w-full h-48 bg-slate-700/50 rounded-t-lg flex items-center justify-center">
+                      <Package className="h-16 w-16 text-slate-500" />
+                    </div>
                     <div className="absolute top-3 right-3 flex space-x-2">
                       <Button size="sm" variant="outline" className="h-8 w-8 p-0 bg-white/20 backdrop-blur border-white/30">
                         <Heart className="h-4 w-4 text-white" />
@@ -384,11 +383,9 @@ export default function PartsMarketplace() {
             {brandPartners.map((brand, index) => (
               <Card key={index} className="bg-slate-800/50 border-slate-600 hover:border-slate-500 transition-colors">
                 <CardContent className="p-6 text-center">
-                  <img 
-                    src={brand.logo} 
-                    alt={brand.name}
-                    className="h-12 mx-auto mb-3 opacity-75 hover:opacity-100 transition-opacity"
-                  />
+                  <div className="h-12 mx-auto mb-3 flex items-center justify-center">
+                    <span className="text-xl font-bold text-slate-300">{brand.name}</span>
+                  </div>
                   <h3 className="text-white font-medium text-sm mb-1">{brand.name}</h3>
                   <p className="text-slate-400 text-xs">{brand.partsCount} parts available</p>
                 </CardContent>
