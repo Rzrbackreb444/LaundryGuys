@@ -8,23 +8,23 @@ import { useAuth } from '@/hooks/useAuth';
 import { Link } from 'wouter';
 import { TOKEN_PACKAGES, getEffectiveTokenPrice, calculateSavings } from '@shared/tokenPricing';
 
-// Dynamic token pricing structure based on listing value
+// Unified token pricing structure: 0.05% of listing value
 const TOKEN_PRICING = [
   {
     action: 'equipment_listing',
-    cost: '15-100',
+    cost: '0.05%',
     title: 'Equipment Listing',
-    description: 'Dynamic pricing: 15-100 tokens based on equipment value ($1K-$100K+)',
-    details: 'Under $5K: 15 tokens | $5K-$15K: 25 tokens | $15K-$50K: 50 tokens | $50K-$100K: 75 tokens | Over $100K: 100 tokens',
+    description: 'Unified pricing: 0.05% of equipment value (5 cents per $100)',
+    details: 'Examples: $1K equipment = 5 tokens ($0.50) | $10K = 50 tokens ($5.00) | $100K = 200 tokens ($20.00 max)',
     icon: '🏭',
     category: 'Marketplace'
   },
   {
     action: 'real_estate_listing',
-    cost: '25-150',
+    cost: '0.05%',
     title: 'Real Estate Listing',
-    description: 'Dynamic pricing: 25-150 tokens based on property value ($100K-$1M+)',
-    details: 'Under $100K: 25 tokens | $100K-$300K: 50 tokens | $300K-$500K: 75 tokens | $500K-$1M: 100 tokens | Over $1M: 150 tokens',
+    description: 'Unified pricing: 0.05% of property value (5 cents per $100)',
+    details: 'Examples: $100K property = 50 tokens ($5.00) | $500K = 200 tokens ($20.00 max) | $2M = 200 tokens ($20.00 max)',
     icon: '🏢',
     category: 'Real Estate'
   },
@@ -231,65 +231,77 @@ export default function TokenPricing() {
           </div>
         ))}
 
-        {/* Dynamic Pricing Explanation */}
+        {/* Unified Pricing Explanation */}
         <div className="mt-16">
           <Card className="max-w-6xl mx-auto">
             <CardHeader className="text-center">
-              <CardTitle className="text-2xl">Smart Dynamic Pricing</CardTitle>
-              <p className="text-gray-600">Fair pricing that scales with your listing value</p>
+              <CardTitle className="text-2xl">Unified Fair Pricing</CardTitle>
+              <p className="text-gray-600">Simple percentage-based pricing that scales with your listing value</p>
             </CardHeader>
             <CardContent>
+              <div className="text-center mb-8">
+                <div className="text-4xl font-bold text-teal-600 mb-2">0.05%</div>
+                <p className="text-lg text-gray-700">of your listing value</p>
+                <p className="text-sm text-gray-500">Just 5 cents per $100 of value</p>
+              </div>
+              
               <div className="grid grid-cols-1 md:grid-cols-2 gap-8">
                 <div>
-                  <h4 className="font-semibold mb-3 text-lg">Equipment Pricing Tiers</h4>
+                  <h4 className="font-semibold mb-3 text-lg">Equipment Examples</h4>
                   <div className="space-y-2 text-sm">
                     <div className="flex justify-between">
-                      <span>Under $5,000</span>
-                      <Badge variant="outline">15 tokens ($1.50)</Badge>
+                      <span>$1,000 Used Washer</span>
+                      <Badge variant="outline">5 tokens ($0.50)</Badge>
                     </div>
                     <div className="flex justify-between">
-                      <span>$5,000 - $15,000</span>
+                      <span>$5,000 Commercial Dryer</span>
                       <Badge variant="outline">25 tokens ($2.50)</Badge>
                     </div>
                     <div className="flex justify-between">
-                      <span>$15,000 - $50,000</span>
-                      <Badge variant="outline">50 tokens ($5.00)</Badge>
-                    </div>
-                    <div className="flex justify-between">
-                      <span>$50,000 - $100,000</span>
+                      <span>$15,000 Equipment Package</span>
                       <Badge variant="outline">75 tokens ($7.50)</Badge>
                     </div>
                     <div className="flex justify-between">
-                      <span>Over $100,000</span>
-                      <Badge variant="outline">100 tokens ($10.00)</Badge>
+                      <span>$50,000 Store Setup</span>
+                      <Badge variant="outline">200 tokens ($20.00)</Badge>
+                    </div>
+                    <div className="flex justify-between">
+                      <span>$200,000+ Installation</span>
+                      <Badge variant="outline">200 tokens ($20.00 max)</Badge>
                     </div>
                   </div>
                 </div>
                 <div>
-                  <h4 className="font-semibold mb-3 text-lg">Real Estate Pricing Tiers</h4>
+                  <h4 className="font-semibold mb-3 text-lg">Real Estate Examples</h4>
                   <div className="space-y-2 text-sm">
                     <div className="flex justify-between">
-                      <span>Under $100,000</span>
-                      <Badge variant="outline">25 tokens ($2.50)</Badge>
+                      <span>$75,000 Rural Location</span>
+                      <Badge variant="outline">38 tokens ($3.80)</Badge>
                     </div>
                     <div className="flex justify-between">
-                      <span>$100,000 - $300,000</span>
-                      <Badge variant="outline">50 tokens ($5.00)</Badge>
-                    </div>
-                    <div className="flex justify-between">
-                      <span>$300,000 - $500,000</span>
-                      <Badge variant="outline">75 tokens ($7.50)</Badge>
-                    </div>
-                    <div className="flex justify-between">
-                      <span>$500,000 - $1,000,000</span>
+                      <span>$200,000 Urban Property</span>
                       <Badge variant="outline">100 tokens ($10.00)</Badge>
                     </div>
                     <div className="flex justify-between">
-                      <span>Over $1,000,000</span>
-                      <Badge variant="outline">150 tokens ($15.00)</Badge>
+                      <span>$500,000 Premium Location</span>
+                      <Badge variant="outline">200 tokens ($20.00)</Badge>
+                    </div>
+                    <div className="flex justify-between">
+                      <span>$1,000,000 Commercial</span>
+                      <Badge variant="outline">200 tokens ($20.00 max)</Badge>
+                    </div>
+                    <div className="flex justify-between">
+                      <span>$3,000,000+ Investment</span>
+                      <Badge variant="outline">200 tokens ($20.00 max)</Badge>
                     </div>
                   </div>
                 </div>
+              </div>
+              
+              <div className="mt-8 p-4 bg-gray-50 dark:bg-gray-800 rounded-lg">
+                <p className="text-center text-sm text-gray-600 dark:text-gray-300">
+                  <strong>Minimum:</strong> 10 tokens ($1.00) | <strong>Maximum:</strong> 200 tokens ($20.00) | <strong>Parts:</strong> Always 10 tokens ($1.00)
+                </p>
               </div>
             </CardContent>
           </Card>
