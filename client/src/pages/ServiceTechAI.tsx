@@ -475,10 +475,12 @@ export default function ServiceTechAI() {
                           <Phone className="h-4 w-4 mr-2" />
                           Call Technician
                         </Button>
-                        <Button size="sm" variant="outline" className="flex-1">
-                          <FileText className="h-4 w-4 mr-2" />
-                          Save Report
-                        </Button>
+                        <Link href="/parts-marketplace">
+                          <Button size="sm" variant="outline" className="flex-1">
+                            <Wrench className="h-4 w-4 mr-2" />
+                            Order Parts
+                          </Button>
+                        </Link>
                       </div>
                     </div>
                   )}

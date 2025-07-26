@@ -410,10 +410,12 @@ export default function PartsMarketplace() {
                 <Users className="h-5 w-5 mr-2" />
                 Connect with Parts Expert
               </Button>
-              <Button size="lg" variant="outline" className="border-slate-600 text-slate-300 hover:bg-slate-700">
-                <Wrench className="h-5 w-5 mr-2" />
-                ServiceTech AI Integration
-              </Button>
+              <Link href="/servicetech-ai">
+                <Button size="lg" variant="outline" className="border-slate-600 text-slate-300 hover:bg-slate-700">
+                  <Wrench className="h-5 w-5 mr-2" />
+                  Start with AI Diagnosis
+                </Button>
+              </Link>
             </div>
           </CardContent>
         </Card>
