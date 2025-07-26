@@ -1,6 +1,6 @@
 import { Switch, Route } from "wouter";
 import { lazy } from "react";
-import AllInOneCompleteHub from "./pages/AllInOneCompleteHub";
+import OptimalHub from "./pages/OptimalHub";
 import { queryClient } from "./lib/queryClient";
 import { QueryClientProvider } from "@tanstack/react-query";
 import { Toaster } from "@/components/ui/toaster";
@@ -64,7 +64,7 @@ function Router() {
       <Route path="/token-pricing" component={TokenPricing} />
       <Route path="/contact" component={Contact} />
       
-      <Route path="/" component={AllInOneCompleteHub} />
+      <Route path="/" component={OptimalHub} />
       <Route path="/dashboard" component={Dashboard} />
       <Route path="/platform-hub" component={PlatformHub} />
       <Route path="/crm" component={CRMDashboard} />
@@ -97,7 +97,7 @@ function Router() {
       <Route path="/immersive-hub" component={lazy(() => import("./pages/ImmersiveHub"))} />
       <Route path="/structured-solutions" component={lazy(() => import("./pages/StructuredSolutions"))} />
       <Route path="/community-forum" component={lazy(() => import("./pages/CommunityForum"))} />
-      <Route path="/all-in-one-hub" component={AllInOneCompleteHub} />
+      <Route path="/all-in-one-hub" component={OptimalHub} />
       <Route component={NotFound} />
     </Switch>
   );
