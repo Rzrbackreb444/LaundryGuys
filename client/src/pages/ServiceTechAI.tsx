@@ -213,12 +213,12 @@ export default function ServiceTechAI() {
               <Wrench className="h-8 w-8 text-white" />
             </div>
             <h1 className="text-4xl font-bold text-gray-900 dark:text-white">
-              ServiceTech AI
+              Digital Service Tech AI
             </h1>
           </div>
           <p className="text-xl text-gray-600 dark:text-gray-300 max-w-3xl mx-auto">
-            Professional-grade commercial laundry equipment diagnostics powered by 50+ years of industry expertise. 
-            Instant troubleshooting, repair guidance, and preventive maintenance scheduling.
+            Revolutionary virtual service technician with decades of embedded expertise. 
+            Instant diagnostics, expert repair solutions, and preventive maintenance - available 24/7 without service calls.
           </p>
           
           {/* Key Stats */}
