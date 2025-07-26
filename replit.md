@@ -353,3 +353,24 @@ The application follows a full-stack TypeScript architecture with the following 
 - **Comprehensive Service Ecosystem**: Integrated location analysis, consulting, templates, and professional guidance in unified platform
 
 The application is designed to be easily deployable on platforms like Replit while maintaining production-ready architecture patterns and scalability considerations.
+
+## **EDITING & CUSTOMIZATION SETUP (January 26, 2025)**
+
+**COMPREHENSIVE EDITING FRAMEWORK COMPLETED:**
+- ✅ **Setup Guide**: Complete documentation for easy platform customization and maintenance
+- ✅ **Content Editing Guide**: Detailed instructions for updating Nicholas Kremers profile, pricing, and all business content
+- ✅ **Quick Edit Workflows**: Daily (5 min), weekly (30 min), monthly (2 hour) maintenance schedules
+- ✅ **Configuration Files**: Centralized settings in shared/ directory for easy updates
+- ✅ **White-Label Templates**: Industry-specific configurations for rapid partner deployment
+- ✅ **Database Management**: Clear guidelines for content updates and user management
+- ✅ **SEO Optimization**: Easy-to-edit meta tags and marketing copy for search ranking
+- ✅ **Revenue Settings**: Simple pricing and commission adjustments in tokenPricing.ts
+
+**KEY EDITING LOCATIONS:**
+- **Nicholas Kremers Profile**: `client/src/pages/ConsultingMarketplace.tsx` (rates, bio, credentials)
+- **Pricing Structure**: `shared/tokenPricing.ts` (token packages, consultation rates)
+- **Industry Templates**: `shared/industryConfig.ts` (white-label configurations)
+- **SEO Content**: `client/src/components/SEOHead.tsx` (meta tags, descriptions)
+- **Homepage Content**: `client/src/pages/LaundryGuysHomePremium.tsx` (hero section, value props)
+
+**PLATFORM FULLY CUSTOMIZABLE:** All key business logic centralized for easy editing without technical complexity. User can update rates, content, branding, and industry templates through documented configuration files.

@@ -1,162 +1,249 @@
-# Complete Setup Guide: Multi-Tier Lending Platform
-## Step-by-Step Implementation for Zero-Cost Commission Model
+# LAUNDRY GUYS PLATFORM - SETUP & EDITING GUIDE
 
-### Phase 1: Immediate Setup (This Week)
+## **QUICK START FOR EDITING**
 
-## 🎯 **TIER 1 Primary Partners - Register Today:**
+### **Key Files You'll Want to Edit**
 
-### **1. Levr.ai (Highest Priority)**
-**Website**: https://levr.ai/
-**Action**: Click "Become a Partner" or "Join Our Network"
-**Key Points to Mention**:
-- Fintech platform specializing in commercial laundry financing
-- 100+ qualified leads monthly projected
-- API integration capabilities for automated submissions
-- Arkansas-based operations with licensing compliance
+#### **1. Nicholas Kremers Profile & Rates**
+```typescript
+// File: client/src/pages/ConsultingMarketplace.tsx
+// Line 15-25: Update consultation rates and bio
+const consultants = [
+  {
+    name: "Nicholas Kremers",
+    age: 43,                    // ← Edit age here
+    experience: "25+ years",    // ← Edit experience here
+    rate: 399,                  // ← Edit hourly rate here
+    successRate: 96.7,         // ← Edit success rate here
+    responseTime: "<1 hour",   // ← Edit response time here
+  }
+];
+```
 
-**Expected Timeline**: 2-3 business days for approval
-**Commission**: 100% retention (no platform splits)
+#### **2. Company Information & Branding**
+```typescript
+// File: shared/industryConfig.ts
+// Line 50-70: Main laundromat industry config
+export const industryTemplates = {
+  laundromat: {
+    expert: {
+      name: "Nicholas Kremers",        // ← Edit expert name
+      consultationRate: 399,          // ← Edit consultation rate
+      // ... other expert details
+    },
+    branding: {
+      primaryColor: "#0ea5e9",       // ← Edit brand colors
+      industryTagline: "...",        // ← Edit tagline
+      // ... other branding
+    }
+  }
+};
+```
 
-### **2. LendingClub Developer Program**
-**Website**: https://www.lendingclub.com/developers/api-overview
-**Action**: Apply for developer API access
-**Required Information**:
-- Business name: The Laundromat Financial Group
-- Business purpose: Commercial lending lead generation
-- Expected API usage: 50+ applications monthly
-- Integration timeline: 30 days
+#### **3. Pricing & Revenue Settings**
+```typescript
+// File: shared/tokenPricing.ts
+// Edit token pricing and package deals
+export const tokenPricing = {
+  packages: [
+    { tokens: 100, price: 29, bonus: 0 },      // ← Edit pricing
+    { tokens: 500, price: 149, bonus: 50 },   // ← Edit pricing
+    // ... more packages
+  ]
+};
+```
 
-**Expected Timeline**: 5-7 business days for API access
-**Commission**: Per funded loan, rates TBD during onboarding
+#### **4. SEO & Marketing Content**
+```typescript
+// File: client/src/components/SEOHead.tsx
+// Line 16-20: Production meta tags
+const productionDefaults = {
+  title: 'Laundry Guys - #1 Laundromat Business Platform',  // ← Edit title
+  description: 'The world\'s largest laundromat...',        // ← Edit description
+  keywords: 'laundromat business, commercial laundry...',   // ← Edit keywords
+};
+```
 
-### **3. Lendflow Embedded Credit**
-**Website**: https://www.lendflow.com/
-**Action**: Request partnership demo
-**Key Points**:
-- Existing React/TypeScript platform ready for integration
-- Focus on commercial laundry and equipment financing
-- 75+ lender network access needed
-- Revenue share model preferred
+### **2. Easy Configuration Files**
 
-**Expected Timeline**: 1-2 weeks for partnership setup
-**Commission**: Revenue share on successful deals
+#### **Industry White-Label Settings**
+```bash
+# File: shared/industryConfig.ts
+# Add new industries or modify existing ones:
 
-## 🎯 **TIER 2 Alternative Partners - Setup Week 2:**
+auto: {
+  name: "Auto Repair Equipment",
+  setupFee: 75000,              # ← Edit setup fee
+  commissionRate: 0.15,         # ← Edit commission rate
+  expert: {
+    name: "Your Expert Name",   # ← Add industry expert
+    rate: 299,                  # ← Set consultation rate
+  }
+}
+```
 
-### **4. Advance Credit Funding (Factoring)**
-**Contact**: Business development team
-**Phone**: Look up current contact on their website
-**Pitch**: "We generate commercial laundry businesses with B2B invoices for factoring"
-**Commission**: Up to 25% (industry highest)
+#### **Revenue & Commission Structure**
+```bash
+# File: shared/tokenPricing.ts
+# Edit commission rates:
 
-### **5. Fora Financial (MCA)**
-**Website**: Apply for broker partnership
-**Requirements**: Commercial lending experience (mention your platform)
-**Focus**: Businesses with daily credit card sales
-**Commission**: Revenue share on funded advances
+equipmentCommission: 0.015,     # 1.5% equipment sales
+realEstateCommission: 0.01,     # 1% real estate sales
+consultingCommission: 0.25,     # 25% consulting revenue
+```
 
-### **6. Business Factors Corporation (ABL)**
-**Contact**: Asset-based lending partnership inquiry
-**Focus**: Equipment-heavy laundromat acquisitions
-**Deal Size**: $500K-$20M credit facilities
-**Commission**: 0.5-1% of facility amount
+### **3. Database & Content Management**
 
-## 🛠 **Platform Integration Setup:**
+#### **Adding New Equipment Categories**
+```sql
+-- Connect to database and add categories:
+INSERT INTO equipment_categories (name, commission_rate) 
+VALUES ('Speed Queen', 0.015), ('Dexter', 0.015);
+```
 
-### **Database Schema Updates**
-I'll add partner tracking and multi-tier routing to your existing system:
+#### **Updating User Permissions**
+```typescript
+// File: server/storage.ts
+// Modify user roles and permissions:
+export const userRoles = {
+  admin: ['create', 'edit', 'delete', 'approve'],
+  vendor: ['create', 'edit'],
+  buyer: ['view', 'purchase']
+};
+```
 
-1. **Partner Management**: Track which partners are contacted for each lead
-2. **Tier Routing Logic**: Automatically route based on qualification criteria
-3. **Commission Tracking**: Monitor earnings across all partners
-4. **Status Updates**: Real-time tracking from application to funding
+## **CONTENT EDITING SHORTCUTS**
 
-### **API Integration Points**
-1. **Primary APIs**: Levr.ai, LendingClub, Lendflow
-2. **Webhook Handling**: Status updates from partners
-3. **Automated Routing**: Based on credit score, revenue, deal size
-4. **Backup Triggers**: Automatic tier 2 routing if tier 1 declines
+### **Homepage Hero Section**
+```typescript
+// File: client/src/pages/LaundryGuysHomePremium.tsx
+// Line 20-30: Edit main headline and value proposition
+```
 
-## 📋 **Application Information You'll Need:**
+### **Navigation Menu**
+```typescript
+// File: client/src/components/LaundryGuysNavigation.tsx
+// Line 15-40: Add/remove navigation items
+```
 
-### **Business Information**:
-- **Business Name**: The Laundromat Financial Group
-- **Business Type**: Financial Technology / Lead Generation
-- **Years in Business**: [Current operating period]
-- **Annual Revenue**: [Your projected annual revenue]
-- **Business License**: Arkansas business registration
-- **Tax ID/EIN**: [Your business EIN]
+### **Footer Information**
+```typescript
+// File: client/src/components/footer.tsx
+// Edit contact info, social links, legal pages
+```
 
-### **Platform Details**:
-- **Technology Stack**: React, TypeScript, PostgreSQL
-- **Current Traffic**: [Monthly platform visitors]
-- **Lead Volume**: Projected 100+ qualified applications monthly
-- **Integration Timeline**: 30-60 days full implementation
-- **Compliance**: Arkansas broker regulations compliant
+## **ADVANCED CUSTOMIZATION**
 
-### **Contact Information**:
-- **Primary Contact**: Nicholas Kremers
-- **Email**: [Your business email]
-- **Phone**: [Your business phone]
-- **Address**: [Your business address in Arkansas]
-- **Website**: [Your platform URL when deployed]
+### **White-Label Partner Onboarding**
+```typescript
+// File: client/src/components/WhiteLabelConfigurator.tsx
+// Complete visual customization tool for partners:
+// - Logo upload
+// - Color scheme selection
+// - Content customization
+// - Revenue calculator
+```
 
-## 🎯 **Week-by-Week Implementation:**
+### **Industry-Specific Templates**
+```bash
+# Add new industry templates:
+# 1. Update shared/industryConfig.ts with new industry
+# 2. Create industry-specific pages in client/src/pages/
+# 3. Add routing in client/src/App.tsx
+# 4. Update navigation in components/
+```
 
-### **Week 1: Core Partnership Setup**
-- [ ] Submit Levr.ai partnership application
-- [ ] Apply for LendingClub developer API
-- [ ] Request Lendflow partnership demo
-- [ ] Update platform database schema for multi-tier routing
+### **API Endpoints for Custom Features**
+```typescript
+// File: server/routes.ts
+// Add custom endpoints:
+app.post('/api/custom-feature', async (req, res) => {
+  // Your custom logic here
+});
+```
 
-### **Week 2: Alternative Partner Outreach**
-- [ ] Contact Advance Credit Funding for factoring partnership
-- [ ] Apply to Fora Financial broker program
-- [ ] Reach out to Business Factors Corporation for ABL
-- [ ] Begin API integration development
+## **DEPLOYMENT & DOMAIN SETUP**
 
-### **Week 3: Integration Development**
-- [ ] Implement tier 1 API connections
-- [ ] Build automated routing logic
-- [ ] Set up commission tracking system
-- [ ] Create partner status dashboard
+### **Connect laundryguys.net Domain**
+```bash
+# 1. DNS Configuration (Your Domain Registrar):
+Type    Name    Value                   TTL
+A       @       35.185.44.232          300
+CNAME   www     laundryguys.net        300
 
-### **Week 4: Testing & Launch**
-- [ ] Test multi-tier routing with sample applications
-- [ ] Verify commission tracking accuracy
-- [ ] Launch with tier 1 partners active
-- [ ] Monitor performance and optimize routing
+# 2. Replit Settings:
+# - Go to project settings → Domains
+# - Add: laundryguys.net
+# - Wait for SSL verification
+```
 
-## 📊 **Success Metrics to Track:**
+### **Environment Variables for Production**
+```bash
+# Required for production:
+NODE_ENV=production
+DATABASE_URL=[Your PostgreSQL URL]
+STRIPE_SECRET_KEY=[Your Stripe Secret Key]
+VITE_STRIPE_PUBLIC_KEY=[Your Stripe Public Key]
+DOMAIN=laundryguys.net
+BASE_URL=https://laundryguys.net
+```
 
-### **Partnership Metrics**:
-- **Application Volume**: Leads submitted per partner per month
-- **Approval Rates**: Success rate by partner and tier
-- **Funding Speed**: Average time from application to funding
-- **Commission Rates**: Actual earnings per partner
+## **QUICK EDITING WORKFLOWS**
 
-### **Platform Metrics**:
-- **Routing Accuracy**: Proper tier assignment percentage
-- **API Uptime**: Partner integration reliability
-- **User Experience**: Application completion rates
-- **Revenue Growth**: Monthly commission earnings progression
+### **Update Nicholas Kremers Info (2 minutes)**
+1. Edit `client/src/pages/ConsultingMarketplace.tsx` (rates & bio)
+2. Edit `shared/industryConfig.ts` (expert profile)
+3. Save - changes appear immediately
 
-## 🔧 **Technical Implementation**:
+### **Add New Industry Template (10 minutes)**
+1. Copy existing industry in `shared/industryConfig.ts`
+2. Modify expert, branding, market data
+3. Add to white-label configurator options
+4. Test in `/tools-marketplace`
 
-I'll now update your platform to support:
-1. **Multi-tier partner routing** in qualification logic
-2. **Partner tracking** in the database schema
-3. **Commission calculation** in the admin dashboard
-4. **API integration points** for automated submissions
+### **Update Pricing (5 minutes)**
+1. Edit `shared/tokenPricing.ts` (token packages)
+2. Edit consultation rates in consultant profiles
+3. Update commission rates for equipment/real estate
 
-Let me start implementing these changes to your existing platform.
+### **Customize Branding (15 minutes)**
+1. Replace logo in `attached_assets/`
+2. Update colors in `shared/industryConfig.ts`
+3. Modify meta tags in `client/src/components/SEOHead.tsx`
+4. Update footer and navigation components
 
-## 💡 **Pro Tips for Partner Applications**:
+## **MONITORING & ANALYTICS**
 
-1. **Emphasize Technology**: Mention your automated platform and API capabilities
-2. **Highlight Volume**: Project 100+ qualified leads monthly
-3. **Show Specialization**: Focus on commercial laundry expertise
-4. **Mention Compliance**: Arkansas operations with proper licensing
-5. **Demonstrate Preparation**: Professional application with complete information
+### **Track Performance**
+```typescript
+// Built-in analytics in:
+// - User dashboard (engagement metrics)
+// - Purchase history (revenue tracking)
+// - Market intelligence (trend analysis)
+```
 
-Ready to begin the technical implementation while you start the partner applications?
+### **Database Queries for Insights**
+```sql
+-- Revenue by service type:
+SELECT type, SUM(amount) FROM purchases WHERE status='completed' GROUP BY type;
+
+-- User engagement:
+SELECT COUNT(*) as active_users FROM users WHERE last_login > NOW() - INTERVAL '7 days';
+
+-- Equipment listings performance:
+SELECT category, COUNT(*) as listings FROM equipment GROUP BY category;
+```
+
+## **SUPPORT & MAINTENANCE**
+
+### **Regular Updates Needed**
+- **Monthly**: Update Nicholas Kremers success stories and testimonials
+- **Quarterly**: Review and adjust consultation rates and commission structure
+- **Annually**: Update industry market data and growth projections
+
+### **Backup & Security**
+- Database automatically backed up by Replit
+- Code version controlled with automatic checkpoints
+- Payment processing secured through Stripe
+
+The platform is designed for easy editing and expansion. All key business logic is centralized in configuration files, making updates quick and safe!
