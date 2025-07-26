@@ -32,6 +32,7 @@ export default function LaundryGuysNavigation() {
       subitems: [
         { name: "Location Analysis Pro", href: "/location-analysis" },
         { name: "Laundromat Locator", href: "/laundry-locator" },
+        { name: "Real Estate Listings", href: "/laundry-locator" },
         { name: "Market Research", href: "/ai-location" }
       ]
     },

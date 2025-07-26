@@ -162,10 +162,10 @@ export default function LaundryLocator() {
         <div className="text-center mb-8">
           <h1 className="text-4xl font-bold text-white mb-4">
             <MapPin className="h-10 w-10 text-teal-400 inline-block mr-3" />
-            Laundromat Locator
+            Laundromat Real Estate & Business Listings
           </h1>
           <p className="text-slate-300 text-lg max-w-2xl mx-auto">
-            Find the best laundromats near you with real-time hours, amenities, and pricing information
+            Find profitable laundromat locations, businesses for sale, and investment opportunities with real-time market data
           </p>
         </div>
 
@@ -324,10 +324,15 @@ export default function LaundryLocator() {
                         Analyze Location
                       </Button>
                     </Link>
-                    <Button variant="outline" className="border-slate-600 text-slate-300 hover:bg-slate-700">
-                      <Phone className="h-4 w-4 mr-2" />
-                      Call
+                    <Button variant="outline" className="w-full border-green-600 text-green-300 hover:bg-green-700">
+                      <Building2 className="h-4 w-4 mr-2" />
+                      Business Valuation
                     </Button>
+                    <Button variant="outline" className="w-full border-blue-600 text-blue-300 hover:bg-blue-700">
+                      <Phone className="h-4 w-4 mr-2" />
+                      Contact Owner
+                    </Button>
+
                   </div>
                 </div>
               </CardContent>

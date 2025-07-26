@@ -51,10 +51,10 @@ export default function LaundryGuysHomePremium() {
     },
     {
       icon: <Brain className="h-8 w-8" />,
-      title: "Laundromat Locator Pro",
-      description: "Find profitable laundromat locations and available businesses for sale with detailed market analysis",
+      title: "Real Estate & Business Listings",
+      description: "Find profitable laundromat locations and available businesses for sale with detailed market analysis and verified listings",
       price: "$299 - $999",
-      features: ["Available laundromats for sale", "Market analysis", "Location scouting", "Business valuations"]
+      features: ["Available laundromats for sale", "Commercial real estate listings", "Business valuations", "Market analysis"]
     },
     {
       icon: <FileText className="h-8 w-8" />,
