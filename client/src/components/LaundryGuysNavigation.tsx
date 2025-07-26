@@ -22,8 +22,8 @@ export default function LaundryGuysNavigation() {
       featured: true,
       subitems: [
         { name: "Complete Business Solution ($35K)", href: "/all-in-one-expert" },
-        { name: "Essential Package ($15K)", href: "/essential-package" },
-        { name: "Enterprise System ($55K)", href: "/enterprise-package" }
+        { name: "AI Service Tech Premium", href: "/ai-service-tech-premium" },
+        { name: "Location Intelligence Pro", href: "/location-analysis" }
       ]
     },
     { 

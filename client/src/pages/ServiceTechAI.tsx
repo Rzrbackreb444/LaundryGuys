@@ -108,12 +108,14 @@ const equipmentBrands: EquipmentBrand[] = [
 ];
 
 export default function ServiceTechAI() {
+  const [selectedIndustry, setSelectedIndustry] = useState<string>("laundromat");
   const [selectedBrand, setSelectedBrand] = useState<string>("");
   const [selectedModel, setSelectedModel] = useState<string>("");
   const [errorCode, setErrorCode] = useState<string>("");
   const [issueDescription, setIssueDescription] = useState<string>("");
   const [diagnosticResult, setDiagnosticResult] = useState<DiagnosticResult | null>(null);
   const [isAnalyzing, setIsAnalyzing] = useState(false);
+  const [consultationType, setConsultationType] = useState<string>("technical");
 
   const runDiagnostic = async () => {
     setIsAnalyzing(true);

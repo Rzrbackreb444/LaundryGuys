@@ -1,4 +1,5 @@
 import { Switch, Route } from "wouter";
+import { lazy } from "react";
 import { queryClient } from "./lib/queryClient";
 import { QueryClientProvider } from "@tanstack/react-query";
 import { Toaster } from "@/components/ui/toaster";
@@ -71,6 +72,7 @@ function Router() {
       <Route path="/ai-location" component={AILocationAnalysis} />
       <Route path="/expert-location" component={ExpertLocationAnalysis} />
       <Route path="/servicetech-ai" component={ServiceTechAI} />
+      <Route path="/ai-service-tech-premium" component={lazy(() => import("./pages/AIServiceTechPremium"))} />
       <Route path="/complete-journey" component={CompleteBusinessJourney} />
       <Route path="/innovation-lab" component={InnovationLab} />
       <Route path="/premium-3d-design" component={Premium3DDesign} />
