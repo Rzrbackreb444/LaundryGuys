@@ -44,10 +44,10 @@ export default function LaundryGuysHomePremium() {
     },
     {
       icon: <LayoutDashboard className="h-8 w-8" />,
-      title: "Premium 3D Design Consultant",
-      description: "Immersive 3D visualization with optimal spacing, traffic flow, and perfect washer-dryer ratios for maximum profitability",
-      price: "$2,999 - $12,999",
-      features: ["3D space visualization", "Traffic flow optimization", "Equipment ratio analysis", "Revenue maximization"]
+      title: "Elite Construction & Design Consulting",
+      description: "Complete construction management, utility optimization, and state regulatory compliance from design through operations",
+      price: "$3,999 - $24,999",
+      features: ["Construction management", "Utility optimization", "Regulatory compliance", "Operational analysis"]
     },
     {
       icon: <Brain className="h-8 w-8" />,

@@ -14,7 +14,7 @@ export default function LaundryGuysNavigation() {
   const navigation = [
     { name: "Home", href: "/", icon: <Building2 className="h-4 w-4" /> },
     { name: "Platform Hub", href: "/platform-hub", icon: <LayoutDashboard className="h-4 w-4" /> },
-    { name: "3D Design", href: "/premium-3d-design", icon: "🎨" },
+    { name: "Construction", href: "/premium-3d-design", icon: "🏗️" },
     { name: "Dashboard", href: "/dashboard", icon: <Target className="h-4 w-4" /> },
     { name: "AI Location", href: "/ai-location", icon: "🧠" },
     { name: "Expert Location", href: "/expert-location", icon: "📍" },
