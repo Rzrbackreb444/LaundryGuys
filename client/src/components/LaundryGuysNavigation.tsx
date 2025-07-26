@@ -44,13 +44,24 @@ export default function LaundryGuysNavigation() {
         { name: "Equipment Calculator", href: "/equipment-calculator" },
         { name: "Business Documents", href: "/professional-documents" }
       ]
+    },
+    { 
+      name: "Commercial Financing", 
+      href: "/consulting", 
+      description: "Business Funding Solutions",
+      subitems: [
+        { name: "Nicholas Kremers Consulting", href: "/consulting" },
+        { name: "Equipment Financing", href: "/equipment-calculator" },
+        { name: "Business Acquisition Loans", href: "/dual-choice-config" }
+      ]
     }
   ];
 
   const externalNavigation = [
     { name: "Equipment Hub", url: "https://equipment.laundryguys.net" },
     { name: "Location Tools", url: "https://location.laundryguys.net" },
-    { name: "Service Tech", url: "https://service.laundryguys.net" }
+    { name: "Service Tech", url: "https://service.laundryguys.net" },
+    { name: "Financing Solutions", url: "https://funding.laundryguys.net" }
   ];
 
   return (

@@ -11,7 +11,16 @@ import { registerEquipmentRoutes } from './routes/equipment';
 // Initialize performance monitoring
 const perfOptimizer = PerformanceOptimizer.getInstance();
 
-// Removed financing schemas - focusing on Digital Service Tech only
+const consultationRequestSchema = z.object({
+  firstName: z.string().min(1),
+  lastName: z.string().min(1),
+  email: z.string().email(),
+  phone: z.string().min(10),
+  businessName: z.string().min(1),
+  consultationType: z.string().min(1),
+  budget: z.string().optional(),
+  description: z.string().min(1)
+});
 
 const consultationSchema = z.object({
   userId: z.string().min(1),
@@ -150,6 +159,27 @@ export async function registerRoutes(app: Express): Promise<Server> {
     } catch (error) {
       console.error("Error fetching user:", error);
       res.status(500).json({ message: "Failed to fetch user" });
+    }
+  });
+
+  // Consultation request endpoint for Nicholas Kremers independent consulting
+  app.post("/api/consultation-requests", async (req, res) => {
+    try {
+      const validatedData = consultationRequestSchema.parse(req.body);
+      
+      // Store consultation request in storage
+      const consultation = await storage.createConsultationRequest(validatedData);
+      
+      res.json({ 
+        consultation,
+        message: "Consultation request submitted successfully. Nicholas Kremers will contact you within 24 hours."
+      });
+    } catch (error: any) {
+      if (error.name === 'ZodError') {
+        return res.status(400).json({ message: "Invalid input data", errors: error.errors });
+      }
+      console.error("Error creating consultation request:", error);
+      res.status(500).json({ message: "Failed to create consultation request" });
     }
   });
   // Lead management endpoints

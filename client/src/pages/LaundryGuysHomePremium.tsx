@@ -62,6 +62,13 @@ export default function LaundryGuysHomePremium() {
       description: "Buy and sell commercial laundry equipment with verified listings and expert valuations",
       price: "$199 - $799",
       features: ["Verified equipment listings", "Market pricing analysis", "Equipment condition reports", "Direct seller connections"]
+    },
+    {
+      icon: <DollarSign className="h-8 w-8" />,
+      title: "Commercial Financing Consulting",
+      description: "Independent commercial financing consultation with multi-tier lending network partnerships",
+      price: "$399 - $2,499",
+      features: ["Equipment financing", "Business acquisition loans", "SBA loan assistance", "Commercial real estate financing"]
     }
   ];
 
