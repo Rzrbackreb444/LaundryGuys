@@ -210,6 +210,9 @@ export function SEOHead({ seo, structuredData, alternateUrls }: SEOHeadProps) {
   );
 }
 
+// Add default export
+export default SEOHead;
+
 // Default SEO configuration for the platform
 export const defaultSEO: Partial<SEOMetadata> = {
   title: 'Laundry Guys - #1 Laundromat Business Platform | FREE Equipment Listings',

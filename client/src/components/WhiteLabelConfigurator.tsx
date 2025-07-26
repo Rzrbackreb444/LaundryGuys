@@ -9,7 +9,7 @@ import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from '@
 import { Switch } from '@/components/ui/switch';
 import { Label } from '@/components/ui/label';
 import { Separator } from '@/components/ui/separator';
-import { industryTemplates, type IndustryConfig, calculateRevenuePotential } from '@/../../shared/industryConfig';
+import { industryTemplates, type IndustryConfig, calculateRevenuePotential } from '../../../shared/industryConfig';
 import { Settings, Palette, DollarSign, Users, Rocket, Download, Eye } from 'lucide-react';
 import { useToast } from '@/hooks/use-toast';
 

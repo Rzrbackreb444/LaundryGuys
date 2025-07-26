@@ -1,416 +1,329 @@
-import { useAuth } from "@/hooks/useAuth";
-import { Card, CardContent, CardDescription, CardHeader, CardTitle } from "@/components/ui/card";
-import { Button } from "@/components/ui/button";
-import { Badge } from "@/components/ui/badge";
-import { Progress } from "@/components/ui/progress";
+import { Card, CardContent, CardHeader, CardTitle } from '@/components/ui/card';
+import { Badge } from '@/components/ui/badge';
+import { Button } from '@/components/ui/button';
+import { Progress } from '@/components/ui/progress';
+import { Separator } from '@/components/ui/separator';
+import { useAuth } from '@/hooks/useAuth';
+import { SEOHead } from '@/components/SEOHead';
+import { Link } from 'wouter';
 import { 
-  MapPin, 
+  User, 
   DollarSign, 
-  Users, 
-  FileText, 
-  ShoppingCart, 
-  TrendingUp,
-  Clock,
-  CheckCircle,
+  TrendingUp, 
+  Calendar, 
+  Bell, 
+  Settings, 
   Star,
-  CreditCard,
+  CheckCircle,
   ArrowRight,
   Target,
-  Settings,
-  Wrench,
-  Zap,
-  Building2
-} from "lucide-react";
-import { Link } from "wouter";
+  Users,
+  Briefcase
+} from 'lucide-react';
 
 export default function UserDashboard() {
-  const { user, isLoading } = useAuth();
+  const { user } = useAuth();
 
-  if (isLoading) {
-    return (
-      <div className="min-h-screen flex items-center justify-center">
-        <div className="animate-spin w-8 h-8 border-4 border-teal-600 border-t-transparent rounded-full"></div>
-      </div>
-    );
-  }
+  const businessJourneySteps = [
+    { id: 1, name: 'Market Research', completed: true, current: false },
+    { id: 2, name: 'Location Analysis', completed: true, current: false },
+    { id: 3, name: 'Financing Setup', completed: false, current: true },
+    { id: 4, name: 'Equipment Selection', completed: false, current: false },
+    { id: 5, name: 'Business Launch', completed: false, current: false },
+    { id: 6, name: 'Operations Optimization', completed: false, current: false },
+    { id: 7, name: 'Scale & Growth', completed: false, current: false },
+    { id: 8, name: 'Exit Strategy', completed: false, current: false }
+  ];
+
+  const completedSteps = businessJourneySteps.filter(step => step.completed).length;
+  const progressPercentage = (completedSteps / businessJourneySteps.length) * 100;
+
+  const recentActivity = [
+    { 
+      id: 1, 
+      action: 'Location Analysis Completed', 
+      location: 'Downtown Seattle', 
+      score: 87, 
+      date: '2 hours ago' 
+    },
+    { 
+      id: 2, 
+      action: 'Consultation Booked', 
+      consultant: 'Nicholas Kremers', 
+      date: 'Tomorrow 2:00 PM' 
+    },
+    { 
+      id: 3, 
+      action: 'Equipment Inquiry', 
+      equipment: 'Speed Queen Front Load Washer', 
+      date: '1 day ago' 
+    }
+  ];
+
+  const quickActions = [
+    { 
+      title: 'Book Consultation', 
+      description: 'Schedule with Nicholas Kremers', 
+      href: '/consulting',
+      icon: Calendar,
+      urgent: true 
+    },
+    { 
+      title: 'Analyze Location', 
+      description: 'AI-powered market analysis', 
+      href: '/location-analysis',
+      icon: Target,
+      urgent: false 
+    },
+    { 
+      title: 'Browse Equipment', 
+      description: 'Commercial laundry equipment', 
+      href: '/equipment',
+      icon: Briefcase,
+      urgent: false 
+    },
+    { 
+      title: 'Success Journey', 
+      description: 'Continue your business path', 
+      href: '/optimal-flow',
+      icon: TrendingUp,
+      urgent: false 
+    }
+  ];
 
   return (
-    <div className="min-h-screen bg-gradient-to-br from-slate-50 to-slate-100 dark:from-slate-900 dark:to-slate-800">
-      <div className="max-w-7xl mx-auto p-6 space-y-8">
+    <div className="min-h-screen bg-gray-50 p-6">
+      <SEOHead seo={{
+        title: "Dashboard | Laundry Guys - Your Laundromat Business Command Center",
+        description: "Track your laundromat business journey with expert guidance from Nicholas Kremers. Access location analysis, equipment marketplace, and professional consulting.",
+        keywords: "laundromat dashboard, business progress, Nicholas Kremers, commercial laundry, business journey"
+      }} />
+      
+      <div className="max-w-7xl mx-auto space-y-6">
         {/* Welcome Header */}
-        <div className="bg-white dark:bg-slate-800 rounded-lg p-6 shadow-sm">
-          <div className="flex items-center justify-between">
-            <div>
-              <h1 className="text-3xl font-bold text-gray-900 dark:text-white">
-                Welcome back, {user?.firstName || 'Laundry Professional'}!
-              </h1>
-              <p className="text-gray-600 dark:text-gray-300 mt-2">
-                Your complete business ecosystem - not just software, but your success partner
-              </p>
-            </div>
-            <div className="flex items-center gap-2">
-              <Badge variant="secondary" className="text-teal-600">
-                Elite Member
-              </Badge>
-              <Button variant="outline" asChild>
-                <Link href="/profile">Manage Profile</Link>
+        <div className="flex items-center justify-between">
+          <div>
+            <h1 className="text-3xl font-bold text-gray-900">
+              Welcome back, {user?.email?.split('@')[0] || 'Professional'}!
+            </h1>
+            <p className="text-gray-600 mt-1">
+              Continue building your laundromat empire with expert guidance
+            </p>
+          </div>
+          <div className="flex items-center gap-3">
+            <Button variant="outline" size="sm">
+              <Bell className="w-4 h-4 mr-2" />
+              Notifications
+            </Button>
+            <Link href="/profile">
+              <Button variant="outline" size="sm">
+                <Settings className="w-4 h-4 mr-2" />
+                Settings
               </Button>
-            </div>
+            </Link>
           </div>
         </div>
 
-        {/* Optimal Business Flow CTA */}
-        <Card className="bg-gradient-to-r from-teal-500 to-blue-600 text-white">
-          <CardContent className="p-6">
-            <div className="flex items-center justify-between">
-              <div>
-                <h2 className="text-2xl font-bold mb-2">Your Business Success Journey</h2>
-                <p className="text-teal-100 mb-4">
-                  Follow our proven 8-step ecosystem from market analysis to profitable exit. 
-                  Or access individual tools directly - everything integrates seamlessly.
-                </p>
-                <div className="flex items-center space-x-4 text-sm">
-                  <div className="flex items-center">
-                    <MapPin className="w-4 h-4 mr-1" />
-                    Guided Journey
-                  </div>
-                  <div className="flex items-center">
-                    <DollarSign className="w-4 h-4 mr-1" />
-                    Direct Tools
-                  </div>
-                  <div className="flex items-center">
-                    <TrendingUp className="w-4 h-4 mr-1" />
-                    White Label Ready
-                  </div>
-                </div>
-              </div>
-              <div className="flex flex-col space-y-2">
-                <Button asChild variant="secondary" size="lg" className="bg-white text-teal-600 hover:bg-gray-100">
-                  <Link href="/optimal-flow">
-                    Success Journey
-                    <ArrowRight className="w-5 h-5 ml-2" />
-                  </Link>
-                </Button>
-                <Button asChild variant="outline" size="sm" className="border-white text-white hover:bg-white hover:text-teal-600">
-                  <Link href="/tools-marketplace">
-                    Browse All Tools
-                  </Link>
-                </Button>
-              </div>
-            </div>
-          </CardContent>
-        </Card>
-
-        {/* Quick Stats */}
-        <div className="grid grid-cols-1 md:grid-cols-4 gap-6">
-          <Card>
-            <CardHeader className="flex flex-row items-center justify-between space-y-0 pb-2">
-              <CardTitle className="text-sm font-medium">Analyses Run</CardTitle>
-              <MapPin className="h-4 w-4 text-teal-600" />
-            </CardHeader>
-            <CardContent>
-              <div className="text-2xl font-bold">12</div>
-              <p className="text-xs text-muted-foreground">+3 this month</p>
-            </CardContent>
-          </Card>
-
-          <Card>
-            <CardHeader className="flex flex-row items-center justify-between space-y-0 pb-2">
-              <CardTitle className="text-sm font-medium">Total Investment</CardTitle>
-              <DollarSign className="h-4 w-4 text-teal-600" />
-            </CardHeader>
-            <CardContent>
-              <div className="text-2xl font-bold">$45,299</div>
-              <p className="text-xs text-muted-foreground">Platform services</p>
-            </CardContent>
-          </Card>
-
-          <Card>
-            <CardHeader className="flex flex-row items-center justify-between space-y-0 pb-2">
-              <CardTitle className="text-sm font-medium">Success Rate</CardTitle>
-              <TrendingUp className="h-4 w-4 text-teal-600" />
-            </CardHeader>
-            <CardContent>
-              <div className="text-2xl font-bold">96.7%</div>
-              <p className="text-xs text-muted-foreground">AI recommendations</p>
-            </CardContent>
-          </Card>
-
-          <Card>
-            <CardHeader className="flex flex-row items-center justify-between space-y-0 pb-2">
-              <CardTitle className="text-sm font-medium">Active Projects</CardTitle>
-              <FileText className="h-4 w-4 text-teal-600" />
-            </CardHeader>
-            <CardContent>
-              <div className="text-2xl font-bold">3</div>
-              <p className="text-xs text-muted-foreground">In progress</p>
-            </CardContent>
-          </Card>
-        </div>
-
-        {/* Access Paths */}
-        <div className="grid md:grid-cols-2 gap-6 mb-8">
-          <Card className="bg-gradient-to-r from-teal-500 to-blue-600 text-white">
-            <CardHeader>
-              <CardTitle className="flex items-center">
-                <Target className="w-6 h-6 mr-2" />
-                Complete Success Journey
-              </CardTitle>
-            </CardHeader>
-            <CardContent>
-              <p className="mb-4">
-                Follow our proven 8-step ecosystem with progressive unlocking and integrated value chain.
-              </p>
-              <Button asChild variant="secondary" className="bg-white text-teal-600">
-                <Link href="/optimal-flow">
-                  Start Journey
-                  <ArrowRight className="w-4 h-4 ml-2" />
-                </Link>
-              </Button>
-            </CardContent>
-          </Card>
-
-          <Card className="border-2 border-orange-200 dark:border-orange-800">
-            <CardHeader>
-              <CardTitle className="flex items-center text-orange-600">
-                <Settings className="w-6 h-6 mr-2" />
-                Individual Tools Access
-              </CardTitle>
-            </CardHeader>
-            <CardContent>
-              <p className="mb-4">
-                Access specific tools directly. Perfect for focused solutions or white labeling.
-              </p>
-              <Button asChild variant="outline" className="border-orange-600 text-orange-600 hover:bg-orange-50">
-                <Link href="/tools-marketplace">
-                  Browse Tools
-                  <ArrowRight className="w-4 h-4 ml-2" />
-                </Link>
-              </Button>
-            </CardContent>
-          </Card>
-        </div>
-
-        {/* Quick Tool Access */}
-        <div>
-          <h2 className="text-2xl font-bold text-gray-900 dark:text-white mb-4">
-            Quick Tool Access
-          </h2>
-          <div className="grid grid-cols-2 md:grid-cols-4 lg:grid-cols-8 gap-3 mb-8">
-            <Button asChild variant="outline" className="h-20 flex flex-col hover:shadow-lg transition-shadow">
-              <Link href="/equipment">
-                <div className="text-2xl mb-1">🏭</div>
-                <span className="text-xs font-medium">Equipment</span>
-              </Link>
-            </Button>
-            
-            <Button asChild variant="outline" className="h-20 flex flex-col hover:shadow-lg transition-shadow">
-              <Link href="/parts-marketplace">
-                <div className="text-2xl mb-1">🛠️</div>
-                <span className="text-xs font-medium">Parts</span>
-              </Link>
-            </Button>
-            
-            <Button asChild variant="outline" className="h-20 flex flex-col hover:shadow-lg transition-shadow">
-              <Link href="/laundry-locator">
-                <div className="text-2xl mb-1">🏢</div>
-                <span className="text-xs font-medium">Real Estate</span>
-              </Link>
-            </Button>
-            
-            <Button asChild variant="outline" className="h-20 flex flex-col hover:shadow-lg transition-shadow">
-              <Link href="/location-analysis">
-                <div className="text-2xl mb-1">📊</div>
-                <span className="text-xs font-medium">Analysis</span>
-              </Link>
-            </Button>
-            
-            <Button asChild variant="outline" className="h-20 flex flex-col hover:shadow-lg transition-shadow">
-              <Link href="/consulting">
-                <div className="text-2xl mb-1">💰</div>
-                <span className="text-xs font-medium">Funding</span>
-              </Link>
-            </Button>
-            
-            <Button asChild variant="outline" className="h-20 flex flex-col hover:shadow-lg transition-shadow">
-              <Link href="/servicetech-ai">
-                <div className="text-2xl mb-1">🔧</div>
-                <span className="text-xs font-medium">ServiceTech</span>
-              </Link>
-            </Button>
-
-            <Button asChild variant="outline" className="h-20 flex flex-col hover:shadow-lg transition-shadow">
-              <Link href="/professional-documents">
-                <div className="text-2xl mb-1">📋</div>
-                <span className="text-xs font-medium">Documents</span>
-              </Link>
-            </Button>
-
-            <Button asChild variant="outline" className="h-20 flex flex-col hover:shadow-lg transition-shadow">
-              <Link href="/innovation-lab">
-                <div className="text-2xl mb-1">⚡</div>
-                <span className="text-xs font-medium">Analytics</span>
-              </Link>
-            </Button>
-          </div>
-        </div>
-
-        {/* Main Service Cards */}
-        <div className="grid grid-cols-1 lg:grid-cols-2 gap-8">
-          {/* Elite Location Analysis */}
-          <Card className="hover:shadow-lg transition-shadow">
-            <CardHeader>
-              <div className="flex items-center justify-between">
-                <div className="flex items-center gap-2">
-                  <MapPin className="h-6 w-6 text-teal-600" />
-                  <CardTitle>Elite Location Analysis</CardTitle>
-                </div>
-                <Badge className="bg-teal-100 text-teal-800">Premium</Badge>
-              </div>
-              <CardDescription>
-                AI-powered demographic analysis with real Census Bureau data
-              </CardDescription>
-            </CardHeader>
-            <CardContent className="space-y-4">
-              <div className="flex items-center justify-between text-sm">
-                <span className="text-gray-600">Analysis Credits</span>
-                <span className="font-medium">8 remaining</span>
-              </div>
-              <Progress value={65} className="h-2" />
-              <div className="flex gap-2">
-                <Button asChild className="flex-1">
-                  <Link href="/location-analysis">Run Analysis</Link>
-                </Button>
-                <Button variant="outline" asChild>
-                  <Link href="/purchases">Buy Credits</Link>
-                </Button>
-              </div>
-            </CardContent>
-          </Card>
-
-          {/* AI Consulting Pro */}
-          <Card className="hover:shadow-lg transition-shadow">
-            <CardHeader>
-              <div className="flex items-center justify-between">
-                <div className="flex items-center gap-2">
-                  <Users className="h-6 w-6 text-teal-600" />
-                  <CardTitle>AI Consulting Pro</CardTitle>
-                </div>
-                <Badge className="bg-yellow-100 text-yellow-800">Elite</Badge>
-              </div>
-              <CardDescription>
-                Advanced AI consulting with 50+ years methodology
-              </CardDescription>
-            </CardHeader>
-            <CardContent className="space-y-4">
-              <div className="flex items-center gap-2">
-                <Star className="h-4 w-4 text-yellow-500" />
-                <span className="text-sm">99% Success Rate</span>
-              </div>
-              <div className="flex items-center gap-2">
-                <Clock className="h-4 w-4 text-green-500" />
-                <span className="text-sm">&lt; 1 hour response</span>
-              </div>
-              <Button asChild className="w-full">
-                <Link href="/ai-consulting-pro">Access Consulting</Link>
-              </Button>
-            </CardContent>
-          </Card>
-
-          {/* Equipment Marketplace */}
-          <Card className="hover:shadow-lg transition-shadow">
-            <CardHeader>
-              <div className="flex items-center gap-2">
-                <ShoppingCart className="h-6 w-6 text-teal-600" />
-                <CardTitle>Equipment Marketplace</CardTitle>
-              </div>
-              <CardDescription>
-                Premium equipment sourcing with USA-made focus
-              </CardDescription>
-            </CardHeader>
-            <CardContent className="space-y-4">
-              <div className="text-sm text-gray-600">
-                <div className="flex justify-between">
-                  <span>Washer-Extractors</span>
-                  <span className="font-medium">$45K - $85K</span>
-                </div>
-                <div className="flex justify-between">
-                  <span>Stack Dryers</span>
-                  <span className="font-medium">$12K - $25K</span>
-                </div>
-              </div>
-              <Button asChild className="w-full">
-                <Link href="/equipment">Browse Equipment</Link>
-              </Button>
-            </CardContent>
-          </Card>
-
-          {/* Parts & Service */}
-          <Card className="hover:shadow-lg transition-shadow">
-            <CardHeader>
-              <div className="flex items-center gap-2">
-                <CreditCard className="h-6 w-6 text-teal-600" />
-                <CardTitle>Parts & Service Hub</CardTitle>
-              </div>
-              <CardDescription>
-                Authentic parts marketplace and service directory
-              </CardDescription>
-            </CardHeader>
-            <CardContent className="space-y-4">
-              <div className="text-sm">
-                <div className="flex items-center gap-2 mb-2">
-                  <CheckCircle className="h-4 w-4 text-green-600" />
-                  <span>OEM Parts Available</span>
-                </div>
-                <div className="flex items-center gap-2">
-                  <CheckCircle className="h-4 w-4 text-green-600" />
-                  <span>24/7 Service Network</span>
-                </div>
-              </div>
-              <Button asChild className="w-full">
-                <Link href="/parts-marketplace">Browse Parts</Link>
-              </Button>
-            </CardContent>
-          </Card>
-        </div>
-
-        {/* Recent Activity */}
-        <Card>
+        {/* Business Journey Progress */}
+        <Card className="border-teal-200 bg-gradient-to-r from-teal-50 to-blue-50">
           <CardHeader>
-            <CardTitle>Recent Activity</CardTitle>
-            <CardDescription>Your latest platform interactions</CardDescription>
+            <CardTitle className="flex items-center gap-2">
+              <Star className="w-5 h-5 text-teal-600" />
+              Your Business Success Journey
+            </CardTitle>
+            <div className="flex items-center gap-4">
+              <Progress value={progressPercentage} className="flex-1" />
+              <Badge variant="secondary">
+                {completedSteps}/8 Steps Complete
+              </Badge>
+            </div>
           </CardHeader>
           <CardContent>
-            <div className="space-y-4">
-              <div className="flex items-center gap-4 p-4 bg-gray-50 dark:bg-slate-700 rounded-lg">
-                <MapPin className="h-5 w-5 text-teal-600" />
-                <div className="flex-1">
-                  <p className="font-medium">Location Analysis Completed</p>
-                  <p className="text-sm text-gray-600 dark:text-gray-300">Downtown Portland, OR - Score: 8.7/10</p>
+            <div className="grid grid-cols-2 md:grid-cols-4 gap-4">
+              {businessJourneySteps.slice(0, 4).map((step) => (
+                <div key={step.id} className="flex items-center gap-2">
+                  {step.completed ? (
+                    <CheckCircle className="w-4 h-4 text-green-500" />
+                  ) : step.current ? (
+                    <div className="w-4 h-4 border-2 border-teal-500 rounded-full bg-teal-100" />
+                  ) : (
+                    <div className="w-4 h-4 border-2 border-gray-300 rounded-full" />
+                  )}
+                  <span className={`text-sm ${
+                    step.completed ? 'text-green-600 font-medium' :
+                    step.current ? 'text-teal-600 font-medium' :
+                    'text-gray-500'
+                  }`}>
+                    {step.name}
+                  </span>
                 </div>
-                <span className="text-sm text-gray-500">2 hours ago</span>
-              </div>
-              
-              <div className="flex items-center gap-4 p-4 bg-gray-50 dark:bg-slate-700 rounded-lg">
-                <FileText className="h-5 w-5 text-teal-600" />
-                <div className="flex-1">
-                  <p className="font-medium">Document Downloaded</p>
-                  <p className="text-sm text-gray-600 dark:text-gray-300">Comprehensive Business Plan Template</p>
-                </div>
-                <span className="text-sm text-gray-500">1 day ago</span>
-              </div>
-
-              <div className="flex items-center gap-4 p-4 bg-gray-50 dark:bg-slate-700 rounded-lg">
-                <Users className="h-5 w-5 text-teal-600" />
-                <div className="flex-1">
-                  <p className="font-medium">Consulting Session Booked</p>
-                  <p className="text-sm text-gray-600 dark:text-gray-300">Elite Partnership Pro - Nicholas Kremers</p>
-                </div>
-                <span className="text-sm text-gray-500">3 days ago</span>
-              </div>
+              ))}
+            </div>
+            <div className="mt-4 pt-4 border-t border-teal-100">
+              <Link href="/optimal-flow">
+                <Button className="bg-teal-600 hover:bg-teal-700">
+                  Continue Journey
+                  <ArrowRight className="w-4 h-4 ml-2" />
+                </Button>
+              </Link>
             </div>
           </CardContent>
         </Card>
+
+        <div className="grid grid-cols-1 lg:grid-cols-3 gap-6">
+          {/* Quick Actions */}
+          <div className="lg:col-span-2 space-y-6">
+            <Card>
+              <CardHeader>
+                <CardTitle>Quick Actions</CardTitle>
+                <p className="text-sm text-gray-600">
+                  Fast access to your most important tools
+                </p>
+              </CardHeader>
+              <CardContent>
+                <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
+                  {quickActions.map((action, index) => (
+                    <Link key={index} href={action.href}>
+                      <Card className={`cursor-pointer transition-all hover:shadow-md ${
+                        action.urgent ? 'border-orange-200 bg-orange-50' : 'hover:border-teal-200'
+                      }`}>
+                        <CardContent className="p-4">
+                          <div className="flex items-start gap-3">
+                            <div className={`p-2 rounded-lg ${
+                              action.urgent ? 'bg-orange-100' : 'bg-teal-100'
+                            }`}>
+                              <action.icon className={`w-5 h-5 ${
+                                action.urgent ? 'text-orange-600' : 'text-teal-600'
+                              }`} />
+                            </div>
+                            <div className="flex-1">
+                              <h3 className="font-medium">{action.title}</h3>
+                              <p className="text-sm text-gray-600 mt-1">
+                                {action.description}
+                              </p>
+                              {action.urgent && (
+                                <Badge variant="destructive" className="mt-2 text-xs">
+                                  Recommended
+                                </Badge>
+                              )}
+                            </div>
+                            <ArrowRight className="w-4 h-4 text-gray-400" />
+                          </div>
+                        </CardContent>
+                      </Card>
+                    </Link>
+                  ))}
+                </div>
+              </CardContent>
+            </Card>
+
+            {/* Recent Activity */}
+            <Card>
+              <CardHeader>
+                <CardTitle>Recent Activity</CardTitle>
+              </CardHeader>
+              <CardContent>
+                <div className="space-y-4">
+                  {recentActivity.map((activity) => (
+                    <div key={activity.id} className="flex items-center gap-4 p-3 rounded-lg bg-gray-50">
+                      <div className="w-2 h-2 bg-teal-500 rounded-full" />
+                      <div className="flex-1">
+                        <p className="font-medium">{activity.action}</p>
+                        <p className="text-sm text-gray-600">
+                          {activity.location && `Location: ${activity.location}`}
+                          {activity.consultant && `Consultant: ${activity.consultant}`}
+                          {activity.equipment && `Equipment: ${activity.equipment}`}
+                          {activity.score && ` • Score: ${activity.score}/100`}
+                        </p>
+                      </div>
+                      <span className="text-xs text-gray-500">{activity.date}</span>
+                    </div>
+                  ))}
+                </div>
+              </CardContent>
+            </Card>
+          </div>
+
+          {/* Sidebar Stats */}
+          <div className="space-y-6">
+            {/* Performance Stats */}
+            <Card>
+              <CardHeader>
+                <CardTitle className="flex items-center gap-2">
+                  <TrendingUp className="w-5 h-5 text-green-500" />
+                  Your Progress
+                </CardTitle>
+              </CardHeader>
+              <CardContent className="space-y-4">
+                <div className="flex items-center justify-between">
+                  <span className="text-sm text-gray-600">Business Score</span>
+                  <Badge variant="secondary">87/100</Badge>
+                </div>
+                <div className="flex items-center justify-between">
+                  <span className="text-sm text-gray-600">Locations Analyzed</span>
+                  <Badge variant="outline">3</Badge>
+                </div>
+                <div className="flex items-center justify-between">
+                  <span className="text-sm text-gray-600">Consultations</span>
+                  <Badge variant="outline">1 Booked</Badge>
+                </div>
+                <div className="flex items-center justify-between">
+                  <span className="text-sm text-gray-600">Equipment Saved</span>
+                  <Badge variant="outline">12 Items</Badge>
+                </div>
+              </CardContent>
+            </Card>
+
+            {/* Expert Guidance */}
+            <Card className="border-teal-200 bg-teal-50">
+              <CardHeader>
+                <CardTitle className="text-teal-700">Expert Guidance</CardTitle>
+              </CardHeader>
+              <CardContent>
+                <div className="flex items-center gap-3 mb-4">
+                  <div className="w-12 h-12 bg-teal-100 rounded-full flex items-center justify-center">
+                    <User className="w-6 h-6 text-teal-600" />
+                  </div>
+                  <div>
+                    <p className="font-medium text-teal-700">Nicholas Kremers</p>
+                    <p className="text-sm text-teal-600">Commercial Financing Expert</p>
+                  </div>
+                </div>
+                <p className="text-sm text-teal-700 mb-4">
+                  "Based on your progress, I recommend focusing on financing setup next. 
+                  This will unlock better equipment opportunities."
+                </p>
+                <Link href="/consulting">
+                  <Button size="sm" className="w-full bg-teal-600 hover:bg-teal-700">
+                    Book Consultation ($399)
+                  </Button>
+                </Link>
+              </CardContent>
+            </Card>
+
+            {/* Community Stats */}
+            <Card>
+              <CardHeader>
+                <CardTitle className="flex items-center gap-2">
+                  <Users className="w-5 h-5 text-blue-500" />
+                  Community
+                </CardTitle>
+              </CardHeader>
+              <CardContent>
+                <div className="text-center space-y-2">
+                  <div className="text-2xl font-bold text-blue-600">65.1K</div>
+                  <p className="text-sm text-gray-600">Active Members</p>
+                  <p className="text-xs text-gray-500">
+                    Join our Facebook group for daily insights and networking
+                  </p>
+                  <Button variant="outline" size="sm" className="w-full mt-3">
+                    Join Community
+                  </Button>
+                </div>
+              </CardContent>
+            </Card>
+          </div>
+        </div>
       </div>
     </div>
   );

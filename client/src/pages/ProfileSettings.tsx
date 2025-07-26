@@ -1,268 +1,203 @@
-import { useEffect, useState } from "react";
-import { useAuth } from "@/hooks/useAuth";
-import { Card, CardContent, CardDescription, CardHeader, CardTitle } from "@/components/ui/card";
-import { Button } from "@/components/ui/button";
-import { Input } from "@/components/ui/input";
-import { Label } from "@/components/ui/label";
-import { Textarea } from "@/components/ui/textarea";
-import { Switch } from "@/components/ui/switch";
-import { Badge } from "@/components/ui/badge";
-import { Separator } from "@/components/ui/separator";
-import { useToast } from "@/hooks/use-toast";
-import { Avatar, AvatarImage, AvatarFallback } from "@/components/ui/avatar";
-import { 
-  User, 
-  Mail, 
-  Phone, 
-  MapPin, 
-  Bell, 
-  Shield, 
-  CreditCard,
-  Settings,
-  LogOut
-} from "lucide-react";
+import { useState } from 'react';
+import { Card, CardContent, CardHeader, CardTitle } from '@/components/ui/card';
+import { Button } from '@/components/ui/button';
+import { Input } from '@/components/ui/input';
+import { Label } from '@/components/ui/label';
+import { Switch } from '@/components/ui/switch';
+import { Separator } from '@/components/ui/separator';
+import { useAuth } from '@/hooks/useAuth';
+import { SEOHead } from '@/components/SEOHead';
+import { User, Mail, Bell, Shield, CreditCard, LogOut } from 'lucide-react';
+import { useToast } from '@/hooks/use-toast';
 
 export default function ProfileSettings() {
-  const { user, isLoading } = useAuth();
+  const { user } = useAuth();
   const { toast } = useToast();
-  const [profile, setProfile] = useState({
-    firstName: '',
-    lastName: '',
-    email: '',
-    phone: '',
-    businessName: '',
-    location: '',
-    bio: '',
-    notifications: {
-      email: true,
-      sms: false,
-      marketing: true
-    }
+  const [isLoading, setIsLoading] = useState(false);
+
+  const [settings, setSettings] = useState({
+    emailNotifications: true,
+    marketingEmails: false,
+    smsNotifications: true,
+    weeklyReports: true,
+    consultationReminders: true
   });
 
-  useEffect(() => {
-    if (user) {
-      setProfile(prev => ({
-        ...prev,
-        firstName: user.firstName || '',
-        lastName: user.lastName || '',
-        email: user.email || '',
-      }));
-    }
-  }, [user]);
-
-  const handleSave = async () => {
-    try {
-      // API call would go here
-      toast({
-        title: "Profile Updated",
-        description: "Your profile has been successfully updated.",
-      });
-    } catch (error) {
-      toast({
-        title: "Update Failed",
-        description: "Failed to update profile. Please try again.",
-        variant: "destructive",
-      });
-    }
+  const handleSaveSettings = async () => {
+    setIsLoading(true);
+    // Simulate API call
+    await new Promise(resolve => setTimeout(resolve, 1000));
+    setIsLoading(false);
+    
+    toast({
+      title: "Settings Updated",
+      description: "Your profile settings have been saved successfully."
+    });
   };
-
-  const handleLogout = () => {
-    window.location.href = '/api/logout';
-  };
-
-  if (isLoading) {
-    return (
-      <div className="min-h-screen flex items-center justify-center">
-        <div className="animate-spin w-8 h-8 border-4 border-teal-600 border-t-transparent rounded-full"></div>
-      </div>
-    );
-  }
 
   return (
-    <div className="min-h-screen bg-gradient-to-br from-slate-50 to-slate-100 dark:from-slate-900 dark:to-slate-800">
-      <div className="max-w-4xl mx-auto p-6 space-y-8">
-        {/* Header */}
-        <div className="bg-white dark:bg-slate-800 rounded-lg p-6 shadow-sm">
-          <div className="flex items-center justify-between">
-            <div className="flex items-center gap-4">
-              <Avatar className="h-16 w-16">
-                <AvatarImage src={user?.profileImageUrl} />
-                <AvatarFallback className="text-lg">
-                  {user?.firstName?.[0]}{user?.lastName?.[0]}
-                </AvatarFallback>
-              </Avatar>
-              <div>
-                <h1 className="text-2xl font-bold text-gray-900 dark:text-white">
-                  Profile Settings
-                </h1>
-                <p className="text-gray-600 dark:text-gray-300">
-                  Manage your account settings and preferences
-                </p>
-              </div>
-            </div>
-            <Badge className="bg-teal-100 text-teal-800">Elite Member</Badge>
+    <div className="min-h-screen bg-gray-50 p-6">
+      <SEOHead seo={{
+        title: "Profile Settings | Laundry Guys - Manage Your Account",
+        description: "Manage your Laundry Guys account settings, notifications, and preferences. Update your profile information securely.",
+        keywords: "profile settings, account management, notifications, laundromat account"
+      }} />
+      
+      <div className="max-w-4xl mx-auto space-y-6">
+        <div className="flex items-center gap-4">
+          <div className="p-3 bg-teal-100 rounded-lg">
+            <User className="w-6 h-6 text-teal-600" />
+          </div>
+          <div>
+            <h1 className="text-3xl font-bold text-gray-900">Profile Settings</h1>
+            <p className="text-gray-600">Manage your account preferences and settings</p>
           </div>
         </div>
 
-        <div className="grid grid-cols-1 lg:grid-cols-3 gap-8">
-          {/* Main Settings */}
+        <div className="grid grid-cols-1 lg:grid-cols-3 gap-6">
+          {/* Profile Information */}
           <div className="lg:col-span-2 space-y-6">
-            {/* Personal Information */}
             <Card>
               <CardHeader>
-                <div className="flex items-center gap-2">
-                  <User className="h-5 w-5 text-teal-600" />
-                  <CardTitle>Personal Information</CardTitle>
-                </div>
-                <CardDescription>
-                  Update your personal details and contact information
-                </CardDescription>
+                <CardTitle className="flex items-center gap-2">
+                  <User className="w-5 h-5" />
+                  Profile Information
+                </CardTitle>
               </CardHeader>
               <CardContent className="space-y-4">
-                <div className="grid grid-cols-2 gap-4">
-                  <div className="space-y-2">
-                    <Label htmlFor="firstName">First Name</Label>
+                <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
+                  <div>
+                    <Label htmlFor="username">Username</Label>
                     <Input
-                      id="firstName"
-                      value={profile.firstName}
-                      onChange={(e) => setProfile(prev => ({ ...prev, firstName: e.target.value }))}
+                      id="username"
+                      value={user?.email?.split('@')[0] || ''}
+                      readOnly
+                      className="bg-gray-50"
                     />
                   </div>
-                  <div className="space-y-2">
-                    <Label htmlFor="lastName">Last Name</Label>
+                  <div>
+                    <Label htmlFor="email">Email Address</Label>
                     <Input
-                      id="lastName"
-                      value={profile.lastName}
-                      onChange={(e) => setProfile(prev => ({ ...prev, lastName: e.target.value }))}
+                      id="email"
+                      type="email"
+                      value={user?.email || ''}
+                      readOnly
+                      className="bg-gray-50"
                     />
                   </div>
                 </div>
-
-                <div className="space-y-2">
-                  <Label htmlFor="email">Email Address</Label>
+                <div>
+                  <Label htmlFor="businessName">Business Name (Optional)</Label>
                   <Input
-                    id="email"
-                    type="email"
-                    value={profile.email}
-                    onChange={(e) => setProfile(prev => ({ ...prev, email: e.target.value }))}
+                    id="businessName"
+                    placeholder="Enter your business name"
                   />
                 </div>
-
-                <div className="space-y-2">
-                  <Label htmlFor="phone">Phone Number</Label>
+                <div>
+                  <Label htmlFor="location">Location</Label>
                   <Input
-                    id="phone"
-                    type="tel"
-                    value={profile.phone}
-                    onChange={(e) => setProfile(prev => ({ ...prev, phone: e.target.value }))}
-                    placeholder="(555) 123-4567"
+                    id="location"
+                    placeholder="City, State"
                   />
                 </div>
-
-                <div className="grid grid-cols-2 gap-4">
-                  <div className="space-y-2">
-                    <Label htmlFor="businessName">Business Name</Label>
-                    <Input
-                      id="businessName"
-                      value={profile.businessName}
-                      onChange={(e) => setProfile(prev => ({ ...prev, businessName: e.target.value }))}
-                      placeholder="Your Laundromat Name"
-                    />
-                  </div>
-                  <div className="space-y-2">
-                    <Label htmlFor="location">Location</Label>
-                    <Input
-                      id="location"
-                      value={profile.location}
-                      onChange={(e) => setProfile(prev => ({ ...prev, location: e.target.value }))}
-                      placeholder="City, State"
-                    />
-                  </div>
-                </div>
-
-                <div className="space-y-2">
-                  <Label htmlFor="bio">Bio</Label>
-                  <Textarea
-                    id="bio"
-                    value={profile.bio}
-                    onChange={(e) => setProfile(prev => ({ ...prev, bio: e.target.value }))}
-                    placeholder="Tell us about your laundromat business journey..."
-                    rows={3}
-                  />
-                </div>
+                <Button onClick={handleSaveSettings} disabled={isLoading}>
+                  {isLoading ? 'Saving...' : 'Update Profile'}
+                </Button>
               </CardContent>
             </Card>
 
             {/* Notification Preferences */}
             <Card>
               <CardHeader>
-                <div className="flex items-center gap-2">
-                  <Bell className="h-5 w-5 text-teal-600" />
-                  <CardTitle>Notification Preferences</CardTitle>
-                </div>
-                <CardDescription>
-                  Choose how you want to receive updates and alerts
-                </CardDescription>
+                <CardTitle className="flex items-center gap-2">
+                  <Bell className="w-5 h-5" />
+                  Notification Preferences
+                </CardTitle>
               </CardHeader>
               <CardContent className="space-y-4">
                 <div className="flex items-center justify-between">
                   <div>
-                    <p className="font-medium">Email Notifications</p>
-                    <p className="text-sm text-gray-600 dark:text-gray-300">
-                      Receive updates about your analyses and purchases
-                    </p>
+                    <Label htmlFor="email-notifications">Email Notifications</Label>
+                    <p className="text-sm text-gray-600">Receive important updates via email</p>
                   </div>
                   <Switch
-                    checked={profile.notifications.email}
+                    id="email-notifications"
+                    checked={settings.emailNotifications}
                     onCheckedChange={(checked) => 
-                      setProfile(prev => ({ ...prev, notifications: { ...prev.notifications, email: checked }}))
+                      setSettings(prev => ({ ...prev, emailNotifications: checked }))
                     }
                   />
                 </div>
-
+                
                 <Separator />
-
+                
                 <div className="flex items-center justify-between">
                   <div>
-                    <p className="font-medium">SMS Alerts</p>
-                    <p className="text-sm text-gray-600 dark:text-gray-300">
-                      Get text messages for urgent updates
-                    </p>
+                    <Label htmlFor="marketing-emails">Marketing Emails</Label>
+                    <p className="text-sm text-gray-600">Industry insights and promotional content</p>
                   </div>
                   <Switch
-                    checked={profile.notifications.sms}
+                    id="marketing-emails"
+                    checked={settings.marketingEmails}
                     onCheckedChange={(checked) => 
-                      setProfile(prev => ({ ...prev, notifications: { ...prev.notifications, sms: checked }}))
+                      setSettings(prev => ({ ...prev, marketingEmails: checked }))
                     }
                   />
                 </div>
-
+                
                 <Separator />
-
+                
                 <div className="flex items-center justify-between">
                   <div>
-                    <p className="font-medium">Marketing Communications</p>
-                    <p className="text-sm text-gray-600 dark:text-gray-300">
-                      Receive industry insights and platform updates
-                    </p>
+                    <Label htmlFor="sms-notifications">SMS Notifications</Label>
+                    <p className="text-sm text-gray-600">Critical alerts and reminders</p>
                   </div>
                   <Switch
-                    checked={profile.notifications.marketing}
+                    id="sms-notifications"
+                    checked={settings.smsNotifications}
                     onCheckedChange={(checked) => 
-                      setProfile(prev => ({ ...prev, notifications: { ...prev.notifications, marketing: checked }}))
+                      setSettings(prev => ({ ...prev, smsNotifications: checked }))
                     }
                   />
                 </div>
+                
+                <Separator />
+                
+                <div className="flex items-center justify-between">
+                  <div>
+                    <Label htmlFor="weekly-reports">Weekly Reports</Label>
+                    <p className="text-sm text-gray-600">Market trends and opportunities</p>
+                  </div>
+                  <Switch
+                    id="weekly-reports"
+                    checked={settings.weeklyReports}
+                    onCheckedChange={(checked) => 
+                      setSettings(prev => ({ ...prev, weeklyReports: checked }))
+                    }
+                  />
+                </div>
+                
+                <Separator />
+                
+                <div className="flex items-center justify-between">
+                  <div>
+                    <Label htmlFor="consultation-reminders">Consultation Reminders</Label>
+                    <p className="text-sm text-gray-600">Upcoming appointment notifications</p>
+                  </div>
+                  <Switch
+                    id="consultation-reminders"
+                    checked={settings.consultationReminders}
+                    onCheckedChange={(checked) => 
+                      setSettings(prev => ({ ...prev, consultationReminders: checked }))
+                    }
+                  />
+                </div>
+                
+                <Button onClick={handleSaveSettings} disabled={isLoading} className="mt-4">
+                  {isLoading ? 'Saving...' : 'Save Preferences'}
+                </Button>
               </CardContent>
             </Card>
-
-            {/* Save Button */}
-            <div className="flex justify-end">
-              <Button onClick={handleSave} size="lg">
-                Save Changes
-              </Button>
-            </div>
           </div>
 
           {/* Sidebar */}
@@ -270,56 +205,89 @@ export default function ProfileSettings() {
             {/* Account Status */}
             <Card>
               <CardHeader>
-                <div className="flex items-center gap-2">
-                  <Shield className="h-5 w-5 text-teal-600" />
-                  <CardTitle>Account Status</CardTitle>
-                </div>
+                <CardTitle className="flex items-center gap-2">
+                  <Shield className="w-5 h-5 text-green-500" />
+                  Account Status
+                </CardTitle>
               </CardHeader>
-              <CardContent className="space-y-4">
-                <div className="flex items-center justify-between">
-                  <span className="text-sm">Membership</span>
-                  <Badge className="bg-teal-100 text-teal-800">Elite</Badge>
+              <CardContent>
+                <div className="space-y-3">
+                  <div className="flex items-center justify-between">
+                    <span className="text-sm">Verification</span>
+                    <span className="text-sm font-medium text-green-600">Verified</span>
+                  </div>
+                  <div className="flex items-center justify-between">
+                    <span className="text-sm">Member Since</span>
+                    <span className="text-sm text-gray-600">Jan 2025</span>
+                  </div>
+                  <div className="flex items-center justify-between">
+                    <span className="text-sm">Plan</span>
+                    <span className="text-sm font-medium">Professional</span>
+                  </div>
                 </div>
-                <div className="flex items-center justify-between">
-                  <span className="text-sm">Credits Remaining</span>
-                  <span className="font-medium">8</span>
+              </CardContent>
+            </Card>
+
+            {/* Billing Information */}
+            <Card>
+              <CardHeader>
+                <CardTitle className="flex items-center gap-2">
+                  <CreditCard className="w-5 h-5" />
+                  Billing
+                </CardTitle>
+              </CardHeader>
+              <CardContent>
+                <div className="space-y-3">
+                  <div className="text-sm text-gray-600">
+                    Payment method ending in ****4242
+                  </div>
+                  <div className="text-sm text-gray-600">
+                    Next billing: Feb 26, 2025
+                  </div>
+                  <Button variant="outline" size="sm" className="w-full">
+                    Manage Billing
+                  </Button>
                 </div>
-                <div className="flex items-center justify-between">
-                  <span className="text-sm">Member Since</span>
-                  <span className="text-sm">Jan 2025</span>
-                </div>
-                <Button variant="outline" className="w-full">
-                  Upgrade Plan
+              </CardContent>
+            </Card>
+
+            {/* Security */}
+            <Card>
+              <CardHeader>
+                <CardTitle>Security</CardTitle>
+              </CardHeader>
+              <CardContent className="space-y-3">
+                <Button variant="outline" size="sm" className="w-full">
+                  Change Password
+                </Button>
+                <Button variant="outline" size="sm" className="w-full">
+                  Download Data
+                </Button>
+                <Separator />
+                <Button variant="destructive" size="sm" className="w-full">
+                  <LogOut className="w-4 h-4 mr-2" />
+                  Sign Out
                 </Button>
               </CardContent>
             </Card>
 
-            {/* Quick Actions */}
+            {/* Help & Support */}
             <Card>
               <CardHeader>
-                <div className="flex items-center gap-2">
-                  <Settings className="h-5 w-5 text-teal-600" />
-                  <CardTitle>Quick Actions</CardTitle>
-                </div>
+                <CardTitle>Help & Support</CardTitle>
               </CardHeader>
-              <CardContent className="space-y-3">
-                <Button variant="outline" className="w-full justify-start">
-                  <CreditCard className="h-4 w-4 mr-2" />
-                  Purchase History
-                </Button>
-                <Button variant="outline" className="w-full justify-start">
-                  <Mail className="h-4 w-4 mr-2" />
-                  Contact Support
-                </Button>
-                <Separator />
-                <Button 
-                  variant="destructive" 
-                  className="w-full justify-start"
-                  onClick={handleLogout}
-                >
-                  <LogOut className="h-4 w-4 mr-2" />
-                  Sign Out
-                </Button>
+              <CardContent>
+                <div className="space-y-3">
+                  <p className="text-sm text-gray-600">
+                    Need help with your account or have questions about the platform?
+                  </p>
+                  <Button variant="outline" size="sm" className="w-full">
+                    Contact Support
+                  </Button>
+                  <Button variant="outline" size="sm" className="w-full">
+                    View Help Center
+                  </Button>
+                </div>
               </CardContent>
             </Card>
           </div>
