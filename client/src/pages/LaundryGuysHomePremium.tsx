@@ -43,6 +43,13 @@ export default function LaundryGuysHomePremium() {
       features: ["Population density analysis", "Rental market assessment", "Competition mapping", "ROI projections"]
     },
     {
+      icon: <LayoutDashboard className="h-8 w-8" />,
+      title: "Premium 3D Design Consultant",
+      description: "Immersive 3D visualization with optimal spacing, traffic flow, and perfect washer-dryer ratios for maximum profitability",
+      price: "$2,999 - $12,999",
+      features: ["3D space visualization", "Traffic flow optimization", "Equipment ratio analysis", "Revenue maximization"]
+    },
+    {
       icon: <Brain className="h-8 w-8" />,
       title: "Executive AI Partnership",
       description: "White-glove consulting with dedicated AI business manager, weekly strategy sessions, and success guarantees",

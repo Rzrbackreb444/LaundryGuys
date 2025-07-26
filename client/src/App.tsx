@@ -23,6 +23,8 @@ import ServiceTechAI from "@/pages/ServiceTechAI";
 import ExpertLocationAnalysis from "@/pages/ExpertLocationAnalysis";
 import CompleteBusinessJourney from "@/pages/CompleteBusinessJourney";
 import InnovationLab from "@/pages/InnovationLab";
+import Premium3DDesign from "@/pages/Premium3DDesign";
+import AIConsultingPro from "@/pages/AIConsultingPro";
 import LaundryGuysNavigation from "@/components/LaundryGuysNavigation";
 
 function Router() {
@@ -44,6 +46,8 @@ function Router() {
       <Route path="/servicetech-ai" component={ServiceTechAI} />
       <Route path="/complete-journey" component={CompleteBusinessJourney} />
       <Route path="/innovation-lab" component={InnovationLab} />
+      <Route path="/premium-3d-design" component={Premium3DDesign} />
+      <Route path="/ai-consulting-pro" component={AIConsultingPro} />
       <Route path="/contact" component={Contact} />
       <Route component={NotFound} />
     </Switch>
