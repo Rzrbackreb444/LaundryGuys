@@ -8,32 +8,32 @@ import { useAuth } from '@/hooks/useAuth';
 import { Link } from 'wouter';
 import { TOKEN_PACKAGES, getEffectiveTokenPrice, calculateSavings } from '@shared/tokenPricing';
 
-// Unified token pricing structure: 0.05% of listing value
+// FREE LISTINGS STRATEGY: Build marketplace dominance, monetize backend services
 const TOKEN_PRICING = [
   {
     action: 'equipment_listing',
-    cost: '0.05%',
+    cost: 'FREE',
     title: 'Equipment Listing',
-    description: 'Unified pricing: 0.05% of equipment value (5 cents per $100)',
-    details: 'Examples: $1K equipment = 5 tokens ($0.50) | $10K = 50 tokens ($5.00) | $100K = 200 tokens ($20.00 max)',
+    description: 'Completely FREE to list all equipment - no hidden fees!',
+    details: 'List washers, dryers, complete setups, any equipment - always free. We make money when you succeed.',
     icon: '🏭',
     category: 'Marketplace'
   },
   {
     action: 'real_estate_listing',
-    cost: '0.05%',
+    cost: 'FREE',
     title: 'Real Estate Listing',
-    description: 'Unified pricing: 0.05% of property value (5 cents per $100)',
-    details: 'Examples: $100K property = 50 tokens ($5.00) | $500K = 200 tokens ($20.00 max) | $2M = 200 tokens ($20.00 max)',
+    description: 'Completely FREE to list all properties - no hidden fees!',
+    details: 'List laundromats, commercial properties, investment opportunities - always free. We make money when you succeed.',
     icon: '🏢',
     category: 'Real Estate'
   },
   {
     action: 'parts_listing',
-    cost: 10,
+    cost: 'FREE',
     title: 'Parts Listing',
-    description: 'List individual parts or supplies (flat rate)',
-    details: 'All parts and supplies: 10 tokens',
+    description: 'Completely FREE to list all parts and supplies!',
+    details: 'List individual parts, supplies, accessories - always free. Build your business without listing fees.',
     icon: '🔧',
     category: 'Marketplace'
   },
@@ -206,8 +206,8 @@ export default function TokenPricing() {
                   <CardHeader>
                     <div className="flex items-center justify-between">
                       <div className="text-2xl">{item.icon}</div>
-                      <Badge variant={item.cost === 0 ? "secondary" : "default"}>
-                        {item.cost === 0 ? 'FREE' : 
+                      <Badge variant={item.cost === 'FREE' ? "secondary" : "default"} className={item.cost === 'FREE' ? "bg-green-100 text-green-800 text-lg px-3 py-1" : ""}>
+                        {item.cost === 'FREE' ? '🎉 FREE' : 
                          typeof item.cost === 'string' && item.cost.includes('-') ? `${item.cost} tokens` :
                          typeof item.cost === 'string' && item.cost.includes('%') ? item.cost :
                          `${item.cost} tokens`}
@@ -231,77 +231,75 @@ export default function TokenPricing() {
           </div>
         ))}
 
-        {/* Unified Pricing Explanation */}
+        {/* FREE LISTINGS Explanation */}
         <div className="mt-16">
-          <Card className="max-w-6xl mx-auto">
-            <CardHeader className="text-center">
-              <CardTitle className="text-2xl">Unified Fair Pricing</CardTitle>
-              <p className="text-gray-600">Simple percentage-based pricing that scales with your listing value</p>
+          <Card className="max-w-6xl mx-auto border-2 border-green-500">
+            <CardHeader className="text-center bg-gradient-to-r from-green-600 to-teal-600 text-white rounded-t-lg">
+              <CardTitle className="text-3xl">🎉 ALL LISTINGS ARE FREE!</CardTitle>
+              <p className="text-lg">We're confident you'll love our platform and services</p>
             </CardHeader>
-            <CardContent>
+            <CardContent className="p-8">
               <div className="text-center mb-8">
-                <div className="text-4xl font-bold text-teal-600 mb-2">0.05%</div>
-                <p className="text-lg text-gray-700">of your listing value</p>
-                <p className="text-sm text-gray-500">Just 5 cents per $100 of value</p>
+                <div className="text-6xl font-bold text-green-600 mb-2">$0</div>
+                <p className="text-xl text-gray-700">for any listing, any value</p>
+                <p className="text-lg text-gray-500">Equipment • Real Estate • Parts • Everything</p>
               </div>
               
-              <div className="grid grid-cols-1 md:grid-cols-2 gap-8">
-                <div>
-                  <h4 className="font-semibold mb-3 text-lg">Equipment Examples</h4>
+              <div className="grid grid-cols-1 md:grid-cols-3 gap-8">
+                <div className="text-center">
+                  <div className="text-4xl mb-3">🏭</div>
+                  <h4 className="font-semibold mb-3 text-lg">Equipment</h4>
                   <div className="space-y-2 text-sm">
-                    <div className="flex justify-between">
-                      <span>$1,000 Used Washer</span>
-                      <Badge variant="outline">5 tokens ($0.50)</Badge>
-                    </div>
-                    <div className="flex justify-between">
-                      <span>$5,000 Commercial Dryer</span>
-                      <Badge variant="outline">25 tokens ($2.50)</Badge>
-                    </div>
-                    <div className="flex justify-between">
-                      <span>$15,000 Equipment Package</span>
-                      <Badge variant="outline">75 tokens ($7.50)</Badge>
-                    </div>
-                    <div className="flex justify-between">
-                      <span>$50,000 Store Setup</span>
-                      <Badge variant="outline">200 tokens ($20.00)</Badge>
-                    </div>
-                    <div className="flex justify-between">
-                      <span>$200,000+ Installation</span>
-                      <Badge variant="outline">200 tokens ($20.00 max)</Badge>
-                    </div>
+                    <div>$1,000 Used Washer = <strong className="text-green-600">FREE</strong></div>
+                    <div>$15,000 Equipment Package = <strong className="text-green-600">FREE</strong></div>
+                    <div>$200,000+ Installation = <strong className="text-green-600">FREE</strong></div>
                   </div>
                 </div>
-                <div>
-                  <h4 className="font-semibold mb-3 text-lg">Real Estate Examples</h4>
+                <div className="text-center">
+                  <div className="text-4xl mb-3">🏢</div>
+                  <h4 className="font-semibold mb-3 text-lg">Real Estate</h4>
                   <div className="space-y-2 text-sm">
-                    <div className="flex justify-between">
-                      <span>$75,000 Rural Location</span>
-                      <Badge variant="outline">38 tokens ($3.80)</Badge>
-                    </div>
-                    <div className="flex justify-between">
-                      <span>$200,000 Urban Property</span>
-                      <Badge variant="outline">100 tokens ($10.00)</Badge>
-                    </div>
-                    <div className="flex justify-between">
-                      <span>$500,000 Premium Location</span>
-                      <Badge variant="outline">200 tokens ($20.00)</Badge>
-                    </div>
-                    <div className="flex justify-between">
-                      <span>$1,000,000 Commercial</span>
-                      <Badge variant="outline">200 tokens ($20.00 max)</Badge>
-                    </div>
-                    <div className="flex justify-between">
-                      <span>$3,000,000+ Investment</span>
-                      <Badge variant="outline">200 tokens ($20.00 max)</Badge>
-                    </div>
+                    <div>$200,000 Urban Property = <strong className="text-green-600">FREE</strong></div>
+                    <div>$1,000,000 Commercial = <strong className="text-green-600">FREE</strong></div>
+                    <div>$3,000,000+ Investment = <strong className="text-green-600">FREE</strong></div>
+                  </div>
+                </div>
+                <div className="text-center">
+                  <div className="text-4xl mb-3">🔧</div>
+                  <h4 className="font-semibold mb-3 text-lg">Parts & Supplies</h4>
+                  <div className="space-y-2 text-sm">
+                    <div>Individual Parts = <strong className="text-green-600">FREE</strong></div>
+                    <div>Supply Packages = <strong className="text-green-600">FREE</strong></div>
+                    <div>Bulk Accessories = <strong className="text-green-600">FREE</strong></div>
                   </div>
                 </div>
               </div>
               
-              <div className="mt-8 p-4 bg-gray-50 dark:bg-gray-800 rounded-lg">
-                <p className="text-center text-sm text-gray-600 dark:text-gray-300">
-                  <strong>Minimum:</strong> 10 tokens ($1.00) | <strong>Maximum:</strong> 200 tokens ($20.00) | <strong>Parts:</strong> Always 10 tokens ($1.00)
-                </p>
+              <div className="mt-8 p-6 bg-blue-50 dark:bg-blue-900/20 rounded-lg border border-blue-200">
+                <h4 className="font-semibold text-center mb-4 text-lg">How Do We Make Money?</h4>
+                <div className="grid grid-cols-1 md:grid-cols-3 gap-4 text-sm">
+                  <div className="text-center">
+                    <div className="font-semibold text-blue-600">When You Sell</div>
+                    <div>1-2% commission only when equipment sells successfully</div>
+                    <div>0.5-1% commission only when property sells successfully</div>
+                  </div>
+                  <div className="text-center">
+                    <div className="font-semibold text-blue-600">Premium Services</div>
+                    <div>AI location analysis, expert consultations, business intelligence</div>
+                  </div>
+                  <div className="text-center">
+                    <div className="font-semibold text-blue-600">Advanced Tools</div>
+                    <div>Premium vendor accounts, enhanced analytics, lead generation</div>
+                  </div>
+                </div>
+                <div className="mt-4 p-4 bg-green-50 dark:bg-green-900/20 rounded-lg">
+                  <p className="text-center font-semibold text-green-700">
+                    Free listings bring more users → More users drive services → We win when you sell
+                  </p>
+                  <p className="text-center text-sm text-green-600 mt-2">
+                    No sale = $0 commission | Successful sale = small percentage | Everyone wins together
+                  </p>
+                </div>
               </div>
             </CardContent>
           </Card>

@@ -1,16 +1,9 @@
-// Unified token pricing: percentage of listing value
-// 1 token = $0.10, so pricing is based on percentage of listing value
+// FREE LISTINGS STRATEGY: Build marketplace dominance, monetize backend services
+// All listings are free to demonstrate confidence in platform value
 
 export function calculateListingTokens(value: number, type: 'equipment' | 'real_estate' | 'parts'): number {
-  if (type === 'parts') {
-    return 10; // Flat $1.00 for parts regardless of value
-  }
-  
-  // Unified pricing: 0.05% of listing value (5 cents per $100)
-  // Minimum 10 tokens ($1.00), Maximum 200 tokens ($20.00)
-  const percentageTokens = Math.round(value * 0.0005); // 0.05% as tokens
-  
-  return Math.max(10, Math.min(200, percentageTokens));
+  // ALL LISTINGS ARE FREE - we win on backend services
+  return 0;
 }
 
 export function calculateEquipmentTokens(value: number): number {
@@ -30,19 +23,11 @@ export function calculateFeaturedUpgrade(baseTokens: number): number {
 }
 
 export function getTokenValueDescription(type: 'equipment' | 'real_estate' | 'parts', value: number): string {
-  const tokens = calculateListingTokens(value, type);
-  const cost = (tokens * 0.1).toFixed(2);
-  
-  if (type === 'parts') {
-    return `10 tokens ($1.00) for any parts listing`;
-  }
-  
-  const percentage = ((tokens * 0.1) / value * 100).toFixed(3);
-  return `${tokens} tokens ($${cost}) for $${value.toLocaleString()} ${type.replace('_', ' ')} (${percentage}% of value)`;
+  return `FREE to list - we're confident you'll love our platform and services!`;
 }
 
-export function getUnifiedPricingExplanation(): string {
-  return "Unified pricing: 0.05% of listing value (5 cents per $100). Minimum $1.00, Maximum $20.00 per listing.";
+export function getFreePricingExplanation(): string {
+  return "All listings are completely FREE. We make money when you succeed through our premium services, consultations, and successful transactions.";
 }
 
 // Token package pricing with bonuses
