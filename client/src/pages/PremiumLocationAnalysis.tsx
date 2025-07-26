@@ -245,7 +245,7 @@ export default function PremiumLocationAnalysis() {
                   ) : (
                     <>
                       <Target className="h-4 w-4 mr-2" />
-                      Start Professional Analysis ($299 value)
+                      Start Elite Intelligence Analysis ($1,299 value)
                     </>
                   )}
                 </Button>

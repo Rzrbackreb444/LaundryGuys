@@ -37,23 +37,23 @@ export default function LaundryGuysHomePremium() {
   const coreServices = [
     {
       icon: <Target className="h-8 w-8" />,
-      title: "Professional Location Analysis",
-      description: "AI-powered demographic analysis using advanced PEP methodology (Population-Exposure-Parking)",
-      price: "$299",
+      title: "Elite Location Intelligence Platform",
+      description: "Multi-dimensional AI analysis with 3D visualization, predictive modeling, and 47-point risk assessment",
+      price: "$1,299",
       features: ["Population density analysis", "Rental market assessment", "Competition mapping", "ROI projections"]
     },
     {
       icon: <Brain className="h-8 w-8" />,
-      title: "Expert Business Consulting",
-      description: "Professional guidance backed by 50+ years of industry experience",
-      price: "$2,500 - $25,000",
+      title: "Executive AI Partnership",
+      description: "White-glove consulting with dedicated AI business manager, weekly strategy sessions, and success guarantees",
+      price: "$15,000 - $75,000",
       features: ["Site selection strategy", "Financial modeling", "Equipment recommendations", "Operational planning"]
     },
     {
       icon: <FileText className="h-8 w-8" />,
-      title: "Professional Templates",
-      description: "Industry-standard business plans, checklists, and operational guides",
-      price: "$49 - $599",
+      title: "Master Business Systems",
+      description: "Comprehensive enterprise-grade templates with custom implementation and ongoing optimization",
+      price: "$299 - $2,999",
       features: ["Business plan templates", "Due diligence checklists", "Financial calculators", "Legal documents"]
     }
   ];

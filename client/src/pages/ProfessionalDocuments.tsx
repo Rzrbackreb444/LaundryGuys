@@ -56,7 +56,7 @@ export default function ProfessionalDocuments() {
       title: "Professional Site Selection Guide",
       description: "Comprehensive guide using AI-powered PEP methodology for optimal location selection",
       category: "Site Selection",
-      price: 299,
+      price: 1299,
       difficulty: "Expert",
       pages: 45,
       includes: ["PEP framework analysis", "Demographic study templates", "Competition assessment forms", "ROI calculation worksheets"],
@@ -70,7 +70,7 @@ export default function ProfessionalDocuments() {
       title: "Complete Business Plan Template",
       description: "Professional-grade business plan specifically designed for laundromat ventures",
       category: "Business Planning",
-      price: 199,
+      price: 899,
       difficulty: "Intermediate",
       pages: 35,
       includes: ["Financial projections", "Market analysis framework", "Operational plans", "Risk assessment matrices"],
@@ -84,7 +84,7 @@ export default function ProfessionalDocuments() {
       title: "Due Diligence Master Checklist",
       description: "Essential checklist covering all critical aspects of laundromat acquisition",
       category: "Due Diligence",
-      price: 149,
+      price: 699,
       difficulty: "Intermediate",
       pages: 25,
       includes: ["Equipment inspection forms", "Financial verification templates", "Legal compliance checks", "Utility analysis sheets"],
@@ -126,7 +126,7 @@ export default function ProfessionalDocuments() {
       title: "Legal Compliance Documentation Package",
       description: "Essential legal documents and compliance frameworks for laundromat operations",
       category: "Legal",
-      price: 199,
+      price: 899,
       difficulty: "Intermediate",
       pages: 40,
       includes: ["Operating agreements", "Liability documentation", "Insurance requirements", "Regulatory compliance"],
@@ -161,7 +161,7 @@ export default function ProfessionalDocuments() {
       preview: "Understand your market and competition with professional research methodologies...",
       icon: <TrendingUp className="h-6 w-6" />,
       featured: false,
-      larryApproved: false
+      aiVerified: false
     }
   ];
 
@@ -307,7 +307,7 @@ export default function ProfessionalDocuments() {
                 <div className="grid md:grid-cols-2 lg:grid-cols-3 gap-6">
                   {featuredDocuments.map((doc) => (
                     <Card key={doc.id} className="bg-slate-800/50 border-slate-700/50 hover:border-slate-600/50 transition-all duration-300 group relative">
-                      {doc.larryApproved && (
+                      {doc.aiVerified && (
                         <div className="absolute top-4 right-4">
                           <Badge className="bg-purple-500/10 text-purple-400 border-purple-500/20 text-xs">
                             <Award className="h-3 w-3 mr-1" />
@@ -394,7 +394,7 @@ export default function ProfessionalDocuments() {
             <div className="grid md:grid-cols-2 lg:grid-cols-3 gap-6">
               {filteredDocuments.map((doc) => (
                 <Card key={doc.id} className="bg-slate-800/50 border-slate-700/50 hover:border-slate-600/50 transition-all duration-300 group relative">
-                  {doc.larryApproved && (
+                  {doc.aiVerified && (
                     <div className="absolute top-4 right-4">
                       <Badge className="bg-purple-500/10 text-purple-400 border-purple-500/20 text-xs">
                         <Award className="h-3 w-3 mr-1" />
@@ -471,24 +471,24 @@ export default function ProfessionalDocuments() {
                 <div className="text-center">
                   <div className="text-sm text-slate-400">Individual Price</div>
                   <div className="text-2xl font-bold text-slate-500 line-through">
-                    {formatPrice(documentTemplates.filter(d => d.larryApproved).reduce((sum, doc) => sum + doc.price, 0))}
+                    {formatPrice(documentTemplates.filter(d => d.aiVerified).reduce((sum, doc) => sum + doc.price, 0))}
                   </div>
                 </div>
                 <div className="text-center">
                   <div className="text-sm text-purple-400">Bundle Price</div>
-                  <div className="text-4xl font-bold text-purple-400">$999</div>
+                  <div className="text-4xl font-bold text-purple-400">$2,999</div>
                 </div>
                 <div className="text-center">
                   <div className="text-sm text-green-400">You Save</div>
                   <div className="text-2xl font-bold text-green-400">
-                    {formatPrice(documentTemplates.filter(d => d.larryApproved).reduce((sum, doc) => sum + doc.price, 0) - 999)}
+                    {formatPrice(documentTemplates.filter(d => d.aiVerified).reduce((sum, doc) => sum + doc.price, 0) - 999)}
                   </div>
                 </div>
               </div>
               
               <Button className="bg-purple-600 hover:bg-purple-700 text-white font-semibold text-lg px-8 py-4">
                 <Download className="h-5 w-5 mr-2" />
-                Get Complete Package - $999
+                Get Complete Package - $2,999
               </Button>
               
               <div className="flex items-center justify-center space-x-6 mt-6 text-sm text-slate-400">

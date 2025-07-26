@@ -30,12 +30,18 @@ import {
 
 export default function AIConsultingPro() {
   const [selectedTier, setSelectedTier] = useState("enterprise");
+  
+  const seoData = {
+    title: "Executive AI Partnership Platform",
+    description: "Elite white-glove consulting with dedicated AI business managers and guaranteed success outcomes",
+    canonical: "/ai-consulting-pro"
+  };
 
   const consultingTiers = [
     {
       id: "basic",
-      name: "Basic AI Analysis",
-      price: 2500,
+      name: "Elite AI Intelligence",
+      price: 15000,
       credits: 250,
       duration: "1-2 weeks",
       deliverables: 3,
@@ -51,12 +57,12 @@ export default function AIConsultingPro() {
     },
     {
       id: "professional", 
-      name: "Professional Consulting",
-      price: 7500,
+      name: "Executive Partnership",
+      price: 35000,
       credits: 750,
       duration: "2-3 weeks",
       deliverables: 8,
-      description: "Comprehensive business analysis with Larry Larsen expertise",
+      description: "Comprehensive business analysis with AI industry expertise",
       features: [
         "Everything in Basic Analysis",
         "Due Diligence Checklist & Guidance",

@@ -38,7 +38,7 @@ export default function ConsultingMarketplace() {
       reviews: 287,
       experience: "50+ years",
       specialties: ["Business Valuation", "Site Selection", "Equipment Consulting", "Expert Witness"],
-      hourlyRate: "$250",
+      hourlyRate: "$599",
       responseTime: "< 1 hour",
       completedProjects: 500,
       credentials: [
@@ -83,7 +83,7 @@ export default function ConsultingMarketplace() {
       reviews: 143,
       experience: "15 years",
       specialties: ["Financial Modeling", "SBA Loans", "Cash Flow Analysis", "ROI Optimization"],
-      hourlyRate: "$175",
+      hourlyRate: "$399",
       responseTime: "< 2 hours",
       completedProjects: 200,
       credentials: [
@@ -123,7 +123,7 @@ export default function ConsultingMarketplace() {
       reviews: 98,
       experience: "12 years",
       specialties: ["POS Systems", "Payment Solutions", "Equipment Automation", "Digital Marketing"],
-      hourlyRate: "$150",
+      hourlyRate: "$299",
       responseTime: "< 3 hours",
       completedProjects: 150,
       credentials: [
@@ -163,7 +163,7 @@ export default function ConsultingMarketplace() {
       reviews: 165,
       experience: "18 years",
       specialties: ["Operations Optimization", "Staff Training", "Customer Service", "Multi-Location Management"],
-      hourlyRate: "$125",
+      hourlyRate: "$249",
       responseTime: "< 4 hours",
       completedProjects: 220,
       credentials: [
