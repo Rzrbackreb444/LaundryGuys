@@ -4,7 +4,7 @@ import { Button } from "@/components/ui/button";
 import { Badge } from "@/components/ui/badge";
 import { NavigationMenu, NavigationMenuItem, NavigationMenuList } from "@/components/ui/navigation-menu";
 import { Sheet, SheetContent, SheetTrigger } from "@/components/ui/sheet";
-import { Menu, Target, LayoutDashboard, Building2, Phone } from "lucide-react";
+import { Menu, Target, LayoutDashboard, Building2, Phone, ChevronDown } from "lucide-react";
 import { TokenStatus } from "@/components/TokenStatus";
 import transparentLogoPath from "@assets/transparent logo tlfg_1753417899708.png";
 
@@ -14,13 +14,51 @@ export default function LaundryGuysNavigation() {
 
   const navigation = [
     { name: "Dashboard", href: "/", icon: <Building2 className="h-4 w-4" /> },
-    { name: "Success Journey", href: "/optimal-flow", icon: <Target className="h-4 w-4" />, featured: true },
-    { name: "Tools Marketplace", href: "/tools-marketplace", icon: <LayoutDashboard className="h-4 w-4" /> },
-    { name: "Equipment", href: "/equipment", icon: "🏭" },
-    { name: "Parts", href: "/parts-marketplace", icon: "🛠️" },
-    { name: "Real Estate", href: "/laundry-locator", icon: "🏢" },
-    { name: "Funding", href: "/consulting", icon: "💰" },
-    { name: "Analytics", href: "/location-analysis", icon: "📊" }
+    { 
+      name: "Marketplace", 
+      href: "/equipment", 
+      icon: "🏭",
+      description: "Equipment, Parts & Real Estate",
+      subitems: [
+        { name: "Equipment", href: "/equipment" },
+        { name: "Parts", href: "/parts-marketplace" },
+        { name: "Real Estate", href: "/laundry-locator" }
+      ]
+    },
+    { 
+      name: "Intelligence", 
+      href: "/location-analysis", 
+      icon: "📊",
+      description: "Analytics & Market Research",
+      subitems: [
+        { name: "Location Analysis", href: "/location-analysis" },
+        { name: "Market Research", href: "/ai-location" },
+        { name: "Success Tracking", href: "/optimal-flow" }
+      ]
+    },
+    { 
+      name: "Services", 
+      href: "/consulting", 
+      icon: "💼",
+      description: "Consulting & Expert Support",
+      featured: true,
+      subitems: [
+        { name: "Expert Consulting", href: "/consulting" },
+        { name: "Digital Service Tech", href: "/servicetech-ai" },
+        { name: "AI Consulting Pro", href: "/ai-consulting-pro" }
+      ]
+    },
+    { 
+      name: "Financing", 
+      href: "/dual-choice-config", 
+      icon: "💰",
+      description: "Capital & Funding Options",
+      subitems: [
+        { name: "Equipment Financing", href: "/equipment-calculator" },
+        { name: "Capital Options", href: "/dual-choice-config" },
+        { name: "White Label Setup", href: "/token-pricing" }
+      ]
+    }
   ];
 
   const externalNavigation = [
@@ -52,18 +90,54 @@ export default function LaundryGuysNavigation() {
           <NavigationMenu className="hidden lg:flex">
             <NavigationMenuList className="flex space-x-1">
               {navigation.map((item) => (
-                <NavigationMenuItem key={item.name}>
-                  <Link href={item.href}>
-                    <Button
-                      variant={location === item.href ? "default" : "ghost"}
-                      size="sm"
-                      className={`flex items-center gap-2 ${item.featured ? 'bg-teal-600 text-white hover:bg-teal-700' : ''}`}
-                    >
-                      {item.icon}
-                      {item.name}
-                      {item.featured && <Badge variant="secondary" className="ml-1 bg-yellow-500 text-white text-xs">NEW</Badge>}
-                    </Button>
-                  </Link>
+                <NavigationMenuItem key={item.name} className="relative group">
+                  {item.subitems ? (
+                    <div className="relative">
+                      <Button
+                        variant="ghost"
+                        size="sm"
+                        className={`flex items-center gap-2 ${item.featured ? 'bg-teal-600 text-white hover:bg-teal-700' : ''}`}
+                      >
+                        <span className="text-lg">{item.icon}</span>
+                        {item.name}
+                        <ChevronDown className="h-3 w-3" />
+                      </Button>
+                      
+                      {/* Dropdown Menu */}
+                      <div className="absolute left-0 top-full mt-1 w-56 bg-white dark:bg-slate-800 rounded-lg shadow-lg border border-gray-200 dark:border-gray-700 opacity-0 invisible group-hover:opacity-100 group-hover:visible transition-all duration-200 z-50">
+                        <div className="p-3 border-b border-gray-200 dark:border-gray-700">
+                          <p className="font-semibold text-sm">{item.name}</p>
+                          <p className="text-xs text-gray-600 dark:text-gray-400">{item.description}</p>
+                        </div>
+                        <div className="p-1">
+                          {item.subitems.map((subitem) => (
+                            <Link key={subitem.name} href={subitem.href}>
+                              <Button
+                                variant="ghost"
+                                size="sm"
+                                className={`w-full justify-start text-left ${location === subitem.href ? 'bg-teal-50 text-teal-700 dark:bg-teal-900/20 dark:text-teal-300' : ''}`}
+                              >
+                                {subitem.name}
+                              </Button>
+                            </Link>
+                          ))}
+                        </div>
+                      </div>
+                    </div>
+                  ) : (
+                    <Link href={item.href}>
+                      <Button
+                        variant={location === item.href ? "default" : "ghost"}
+                        size="sm"
+                        className={`flex items-center gap-2 ${item.featured ? 'bg-teal-600 text-white hover:bg-teal-700' : ''}`}
+                      >
+                        {item.icon}
+                        {item.name}
+                        {item.featured && <Badge variant="secondary" className="ml-1 bg-yellow-500 text-white text-xs">NEW</Badge>}
+                      </Button>
+                    </Link>
+                  )}
+                </NavigationMenuItem>
                 </NavigationMenuItem>
               ))}
             </NavigationMenuList>
