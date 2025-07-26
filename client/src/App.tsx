@@ -26,6 +26,7 @@ import InnovationLab from "@/pages/InnovationLab";
 import Premium3DDesign from "@/pages/Premium3DDesign";
 import AIConsultingPro from "@/pages/AIConsultingPro";
 import PartsMarketplace from "@/pages/PartsMarketplace";
+import LaundryLocator from "@/pages/LaundryLocator";
 import LaundryGuysNavigation from "@/components/LaundryGuysNavigation";
 
 function Router() {
@@ -50,6 +51,7 @@ function Router() {
       <Route path="/premium-3d-design" component={Premium3DDesign} />
       <Route path="/ai-consulting-pro" component={AIConsultingPro} />
       <Route path="/parts-marketplace" component={PartsMarketplace} />
+      <Route path="/laundry-locator" component={LaundryLocator} />
       <Route path="/contact" component={Contact} />
       <Route component={NotFound} />
     </Switch>

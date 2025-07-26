@@ -20,6 +20,7 @@ export default function LaundryGuysNavigation() {
     { name: "Expert Location", href: "/expert-location", icon: "📍" },
     { name: "ServiceTech AI", href: "/servicetech-ai", icon: "🔧" },
     { name: "Parts Store", href: "/parts-marketplace", icon: "🛠️" },
+    { name: "Find Laundromat", href: "/laundry-locator", icon: "📍" },
     { name: "Innovation Lab", href: "/innovation-lab", icon: "⚡" },
     { name: "Contact", href: "/contact", icon: <Phone className="h-4 w-4" /> }
   ];
