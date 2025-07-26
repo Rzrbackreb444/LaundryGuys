@@ -40,7 +40,11 @@ export function SEOEditor({
     if (autoOptimize) {
       if (field === 'title') {
         updated.ogTitle = updated.ogTitle || value;
-        updated.keywords = extractSEOKeywords(value, contentDescription, category);
+        const optimized = optimizeWithFocusKeyword(
+          { title: value, description: contentDescription },
+          category || 'business opportunity'
+        );
+        updated.keywords = optimized.keywords;
       }
       if (field === 'description') {
         updated.ogDescription = updated.ogDescription || value;

@@ -216,6 +216,80 @@ export const tokenPricing = pgTable("token_pricing", {
   updatedAt: timestamp("updated_at").defaultNow(),
 });
 
+// Escrow transactions for trust-based payments
+export const escrowTransactions = pgTable("escrow_transactions", {
+  id: uuid("id").primaryKey().default(sql`gen_random_uuid()`),
+  listingId: uuid("listing_id").notNull(),
+  sellerId: varchar("seller_id").references(() => users.id).notNull(),
+  buyerId: varchar("buyer_id").references(() => users.id).notNull(),
+  
+  // Financial details
+  amount: decimal("amount", { precision: 12, scale: 2 }).notNull(),
+  platformCommission: decimal("platform_commission", { precision: 12, scale: 2 }).notNull(),
+  sellerPayout: decimal("seller_payout", { precision: 12, scale: 2 }).notNull(),
+  
+  // Stripe integration
+  stripePaymentIntentId: varchar("stripe_payment_intent_id", { length: 100 }),
+  stripeTransferId: varchar("stripe_transfer_id", { length: 100 }),
+  
+  // Status tracking
+  status: varchar("status", { length: 20 }).notNull().default('pending'),
+  
+  // Timeline
+  fundedAt: timestamp("funded_at"),
+  releasedAt: timestamp("released_at"),
+  completedAt: timestamp("completed_at"),
+  
+  // Dispute handling
+  disputeReason: text("dispute_reason"),
+  disputeNotes: text("dispute_notes"),
+  
+  // Verification settings
+  requiresInspection: boolean("requires_inspection").notNull().default(false),
+  inspectionPeriodDays: integer("inspection_period_days").notNull().default(7),
+  
+  createdAt: timestamp("created_at").defaultNow(),
+  updatedAt: timestamp("updated_at").defaultNow(),
+});
+
+// Trust verification for users
+export const trustVerifications = pgTable("trust_verifications", {
+  id: uuid("id").primaryKey().default(sql`gen_random_uuid()`),
+  userId: varchar("user_id").references(() => users.id).notNull().unique(),
+  verificationLevel: varchar("verification_level", { length: 20 }).notNull().default('basic'),
+  
+  // Identity verification flags
+  identityVerified: boolean("identity_verified").notNull().default(false),
+  businessVerified: boolean("business_verified").notNull().default(false),
+  addressVerified: boolean("address_verified").notNull().default(false),
+  phoneVerified: boolean("phone_verified").notNull().default(false),
+  bankAccountVerified: boolean("bank_account_verified").notNull().default(false),
+  creditCheckCompleted: boolean("credit_check_completed").notNull().default(false),
+  
+  // Platform history
+  transactionCount: integer("transaction_count").notNull().default(0),
+  successfulTransactions: integer("successful_transactions").notNull().default(0),
+  disputeCount: integer("dispute_count").notNull().default(0),
+  averageRating: decimal("average_rating", { precision: 3, scale: 2 }).default('0'),
+  trustScore: integer("trust_score").notNull().default(50),
+  
+  createdAt: timestamp("created_at").defaultNow(),
+  updatedAt: timestamp("updated_at").defaultNow(),
+});
+
+// Escrow milestones for complex transactions
+export const escrowMilestones = pgTable("escrow_milestones", {
+  id: uuid("id").primaryKey().default(sql`gen_random_uuid()`),
+  escrowTransactionId: uuid("escrow_transaction_id").references(() => escrowTransactions.id).notNull(),
+  description: text("description").notNull(),
+  amount: decimal("amount", { precision: 12, scale: 2 }).notNull(),
+  status: varchar("status", { length: 20 }).notNull().default('pending'),
+  dueDate: timestamp("due_date"),
+  completedAt: timestamp("completed_at"),
+  notes: text("notes"),
+  createdAt: timestamp("created_at").defaultNow(),
+});
+
 // Insert schemas
 export const insertUser = createInsertSchema(users);
 export const insertBusinessProject = createInsertSchema(businessProjects);
