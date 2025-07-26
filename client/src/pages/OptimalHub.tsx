@@ -37,43 +37,65 @@ export default function OptimalHub() {
         <div className="absolute inset-0 bg-gradient-to-r from-teal-600/20 to-blue-600/20"></div>
         <div className="container mx-auto px-4 py-24 relative z-10">
           <div className="max-w-6xl mx-auto text-center">
-            <h1 className="text-7xl md:text-9xl font-black mb-8 tracking-tight leading-none">
-              THE ULTIMATE<br />
+            <h1 className="text-6xl md:text-8xl font-bold mb-8 tracking-tight leading-tight">
+              Everything Laundry Business<br />
               <span className="text-transparent bg-clip-text bg-gradient-to-r from-teal-400 via-blue-400 to-purple-400">
-                LAUNDROMAT
+                Complete Business
               </span><br />
-              <span className="text-6xl md:text-7xl text-slate-200">DOMINATION</span><br />
-              <span className="text-5xl md:text-6xl text-teal-400">PLATFORM</span>
+              <span className="text-5xl md:text-6xl text-slate-200">Intelligence Hub</span>
             </h1>
             <p className="text-2xl text-slate-300 mb-12 leading-relaxed max-w-4xl mx-auto">
-              Dominate the $19.77B commercial laundry industry with comprehensive AI-powered intelligence.<br />
-              <span className="text-teal-400 font-semibold">Advanced diagnostics • Market domination • Equipment empire • AI business mastery • Elite community</span>
+              The complete business intelligence platform for the $19.77B commercial laundry industry.<br />
+              <span className="text-teal-400 font-semibold">Market Research • Location Intelligence • Equipment Marketplace • Financing Hub • Expert Network • Community</span>
             </p>
             
-            {/* Power Features Grid */}
-            <div className="grid md:grid-cols-4 gap-6 max-w-6xl mx-auto mb-12">
-              <Link href="/digital-assistant">
-                <Button className="w-full h-20 bg-gradient-to-r from-teal-600 to-teal-500 hover:from-teal-700 hover:to-teal-600 text-xl font-bold border-2 border-teal-400 shadow-xl shadow-teal-500/30 transform hover:scale-110 transition-all">
-                  <MessageSquare className="h-6 w-6 mr-3" />
-                  AI DOMINATION
+            {/* Complete Business Intelligence Hub */}
+            <div className="grid md:grid-cols-3 lg:grid-cols-6 gap-4 max-w-7xl mx-auto mb-12">
+              <Link href="/industry-research">
+                <Button className="w-full h-20 bg-gradient-to-r from-blue-600 to-blue-500 hover:from-blue-700 hover:to-blue-600 text-lg font-semibold border-2 border-blue-400/50 shadow-lg shadow-blue-500/25 transform hover:scale-105 transition-all">
+                  <BarChart3 className="h-6 w-6 mr-2" />
+                  Market Intelligence
                 </Button>
               </Link>
-              <Link href="/industry-research">
-                <Button className="w-full h-20 bg-gradient-to-r from-blue-600 to-blue-500 hover:from-blue-700 hover:to-blue-600 text-xl font-bold border-2 border-blue-400 shadow-xl shadow-blue-500/30 transform hover:scale-110 transition-all">
-                  <BarChart3 className="h-6 w-6 mr-3" />
-                  MARKET MASTERY
+              <Link href="/digital-assistant">
+                <Button className="w-full h-20 bg-gradient-to-r from-teal-600 to-teal-500 hover:from-teal-700 hover:to-teal-600 text-lg font-semibold border-2 border-teal-400/50 shadow-lg shadow-teal-500/25 transform hover:scale-105 transition-all">
+                  <MessageSquare className="h-6 w-6 mr-2" />
+                  AI Diagnostics
                 </Button>
               </Link>
               <Link href="/equipment-marketplace">
-                <Button className="w-full h-20 bg-gradient-to-r from-purple-600 to-purple-500 hover:from-purple-700 hover:to-purple-600 text-xl font-bold border-2 border-purple-400 shadow-xl shadow-purple-500/30 transform hover:scale-110 transition-all">
-                  <ShoppingCart className="h-6 w-6 mr-3" />
-                  EQUIPMENT EMPIRE
+                <Button className="w-full h-20 bg-gradient-to-r from-purple-600 to-purple-500 hover:from-purple-700 hover:to-purple-600 text-lg font-semibold border-2 border-purple-400/50 shadow-lg shadow-purple-500/25 transform hover:scale-105 transition-all">
+                  <ShoppingCart className="h-6 w-6 mr-2" />
+                  Equipment Hub
                 </Button>
               </Link>
-              <Link href="/ai-advisor">
-                <Button className="w-full h-20 bg-gradient-to-r from-green-600 to-green-500 hover:from-green-700 hover:to-green-600 text-xl font-bold border-2 border-green-400 shadow-xl shadow-green-500/30 transform hover:scale-110 transition-all">
-                  <Zap className="h-6 w-6 mr-3" />
-                  BUSINESS SUPREMACY
+              <Link href="/financing-hub">
+                <Button className="w-full h-20 bg-gradient-to-r from-green-600 to-green-500 hover:from-green-700 hover:to-green-600 text-lg font-semibold border-2 border-green-400/50 shadow-lg shadow-green-500/25 transform hover:scale-105 transition-all">
+                  <DollarSign className="h-6 w-6 mr-2" />
+                  Financing Hub
+                </Button>
+              </Link>
+              <Link href="/real-estate-hub">
+                <Button className="w-full h-20 bg-gradient-to-r from-orange-600 to-orange-500 hover:from-orange-700 hover:to-orange-600 text-lg font-semibold border-2 border-orange-400/50 shadow-lg shadow-orange-500/25 transform hover:scale-105 transition-all">
+                  <Building2 className="h-6 w-6 mr-2" />
+                  Real Estate
+                </Button>
+              </Link>
+              <Link href="/consulting-marketplace">
+                <Button className="w-full h-20 bg-gradient-to-r from-pink-600 to-pink-500 hover:from-pink-700 hover:to-pink-600 text-lg font-semibold border-2 border-pink-400/50 shadow-lg shadow-pink-500/25 transform hover:scale-105 transition-all">
+                  <Users className="h-6 w-6 mr-2" />
+                  Expert Network
+                </Button>
+              </Link>
+            </div>
+            
+            {/* Featured Success Journey */}
+            <div className="max-w-4xl mx-auto">
+              <Link href="/success-journey">
+                <Button className="w-full h-16 bg-gradient-to-r from-yellow-500 via-orange-500 to-red-500 hover:from-yellow-600 hover:via-orange-600 hover:to-red-600 text-xl font-bold text-white shadow-2xl transform hover:scale-105 transition-all">
+                  <Star className="h-6 w-6 mr-3" />
+                  Complete 8-Step Success Journey
+                  <ArrowRight className="h-6 w-6 ml-3" />
                 </Button>
               </Link>
             </div>
@@ -97,9 +119,49 @@ export default function OptimalHub() {
         
         {/* Immersive User Journey Paths */}
         <div className="max-w-7xl mx-auto mb-20">
-          <h2 className="text-5xl font-black text-center mb-16 text-slate-900">
-            DOMINATE YOUR MARKET
+          <h2 className="text-4xl font-bold text-center mb-16 text-slate-900">
+            Complete Business Intelligence Platform
           </h2>
+          
+          {/* Platform Overview */}
+          <div className="bg-gradient-to-r from-slate-800 via-slate-700 to-slate-800 rounded-2xl p-8 mb-16 text-white text-center">
+            <h3 className="text-3xl font-bold mb-4">Everything You Need in One Platform</h3>
+            <p className="text-xl text-slate-300 mb-6">
+              Comprehensive business intelligence covering every aspect of commercial laundry success
+            </p>
+            <div className="grid md:grid-cols-6 gap-3 text-center">
+              <div className="bg-blue-600/20 rounded-lg p-3 border border-blue-400/30">
+                <BarChart3 className="h-6 w-6 mx-auto mb-2 text-blue-400" />
+                <div className="text-sm font-semibold">Market Research</div>
+                <div className="text-xs text-slate-400">Demographics & Analysis</div>
+              </div>
+              <div className="bg-teal-600/20 rounded-lg p-3 border border-teal-400/30">
+                <MessageSquare className="h-6 w-6 mx-auto mb-2 text-teal-400" />
+                <div className="text-sm font-semibold">AI Diagnostics</div>
+                <div className="text-xs text-slate-400">24/7 Expert System</div>
+              </div>
+              <div className="bg-purple-600/20 rounded-lg p-3 border border-purple-400/30">
+                <ShoppingCart className="h-6 w-6 mx-auto mb-2 text-purple-400" />
+                <div className="text-sm font-semibold">Equipment Hub</div>
+                <div className="text-xs text-slate-400">Buy/Sell Marketplace</div>
+              </div>
+              <div className="bg-green-600/20 rounded-lg p-3 border border-green-400/30">
+                <DollarSign className="h-6 w-6 mx-auto mb-2 text-green-400" />
+                <div className="text-sm font-semibold">Financing Hub</div>
+                <div className="text-xs text-slate-400">Capital & Loans</div>
+              </div>
+              <div className="bg-orange-600/20 rounded-lg p-3 border border-orange-400/30">
+                <Building2 className="h-6 w-6 mx-auto mb-2 text-orange-400" />
+                <div className="text-sm font-semibold">Real Estate</div>
+                <div className="text-xs text-slate-400">Location Intelligence</div>
+              </div>
+              <div className="bg-pink-600/20 rounded-lg p-3 border border-pink-400/30">
+                <Users className="h-6 w-6 mx-auto mb-2 text-pink-400" />
+                <div className="text-sm font-semibold">Expert Network</div>
+                <div className="text-xs text-slate-400">Professional Guidance</div>
+              </div>
+            </div>
+          </div>
           
           <div className="grid lg:grid-cols-2 gap-12">
             {/* Prospective Owners - Getting Into Business */}
@@ -325,33 +387,90 @@ export default function OptimalHub() {
           </div>
         </div>
 
-        {/* AI-Powered Business Intelligence */}
-        <div className="bg-gradient-to-r from-green-600 via-teal-600 to-blue-600 rounded-2xl p-12 text-white text-center">
-          <div className="max-w-4xl mx-auto">
-            <h3 className="text-5xl font-black mb-6">ULTIMATE AI SUPREMACY</h3>
-            <p className="text-2xl text-green-100 mb-8 leading-relaxed">
-              Advanced AI weaponized with 25+ years of industry domination data, $50M+ in crushing transactions.<br />
-              <span className="text-white font-bold">24/7 Market Domination • Instant Intelligence • Zero Human Weakness</span>
+        {/* Complete Platform Integration */}
+        <div className="bg-gradient-to-r from-slate-900 via-slate-800 to-slate-900 rounded-2xl p-12 text-white">
+          <div className="max-w-6xl mx-auto">
+            <h3 className="text-4xl font-bold mb-6 text-center">Complete Business Intelligence Ecosystem</h3>
+            <p className="text-xl text-slate-300 mb-8 leading-relaxed text-center">
+              Everything integrated into one powerful platform - from initial research to profitable operations.<br />
+              <span className="text-white font-semibold">AI-Powered • Real-Time Data • Expert Network • Community Support</span>
             </p>
-            <div className="grid md:grid-cols-3 gap-6 max-w-4xl mx-auto">
-              <Link href="/digital-assistant">
-                <Button className="w-full bg-white text-green-600 hover:bg-green-50 h-16 px-6 text-lg font-semibold shadow-lg transform hover:scale-105 transition-all">
-                  <MessageSquare className="h-6 w-6 mr-3" />
-                  AI Diagnostics
-                </Button>
-              </Link>
-              <Link href="/ai-advisor">
-                <Button className="w-full bg-white text-teal-600 hover:bg-teal-50 h-16 px-6 text-lg font-semibold shadow-lg transform hover:scale-105 transition-all">
-                  <Zap className="h-6 w-6 mr-3" />
-                  AI Business Advisor
-                </Button>
-              </Link>
+            
+            {/* Integrated Platform Features */}
+            <div className="grid md:grid-cols-2 lg:grid-cols-3 gap-6">
               <Link href="/industry-research">
-                <Button className="w-full bg-white text-blue-600 hover:bg-blue-50 h-16 px-6 text-lg font-semibold shadow-lg transform hover:scale-105 transition-all">
-                  <BarChart3 className="h-6 w-6 mr-3" />
-                  AI Market Intelligence
-                </Button>
+                <div className="bg-blue-600/20 border border-blue-400/30 rounded-xl p-6 hover:bg-blue-600/30 transition-all transform hover:scale-105">
+                  <BarChart3 className="h-8 w-8 text-blue-400 mb-4" />
+                  <h4 className="text-xl font-bold mb-2">Market Intelligence</h4>
+                  <p className="text-blue-100 text-sm mb-4">Demographics, competition analysis, location scoring</p>
+                  <div className="text-blue-300 font-semibold">$299 - $1,299</div>
+                </div>
               </Link>
+              
+              <Link href="/digital-assistant">
+                <div className="bg-teal-600/20 border border-teal-400/30 rounded-xl p-6 hover:bg-teal-600/30 transition-all transform hover:scale-105">
+                  <MessageSquare className="h-8 w-8 text-teal-400 mb-4" />
+                  <h4 className="text-xl font-bold mb-2">AI Diagnostics</h4>
+                  <p className="text-teal-100 text-sm mb-4">24/7 equipment troubleshooting and optimization</p>
+                  <div className="text-teal-300 font-semibold">$29 - $399</div>
+                </div>
+              </Link>
+              
+              <Link href="/equipment-marketplace">
+                <div className="bg-purple-600/20 border border-purple-400/30 rounded-xl p-6 hover:bg-purple-600/30 transition-all transform hover:scale-105">
+                  <ShoppingCart className="h-8 w-8 text-purple-400 mb-4" />
+                  <h4 className="text-xl font-bold mb-2">Equipment Marketplace</h4>
+                  <p className="text-purple-100 text-sm mb-4">Buy, sell, and source commercial laundry equipment</p>
+                  <div className="text-purple-300 font-semibold">FREE Listings</div>
+                </div>
+              </Link>
+              
+              <Link href="/financing-hub">
+                <div className="bg-green-600/20 border border-green-400/30 rounded-xl p-6 hover:bg-green-600/30 transition-all transform hover:scale-105">
+                  <DollarSign className="h-8 w-8 text-green-400 mb-4" />
+                  <h4 className="text-xl font-bold mb-2">Financing Hub</h4>
+                  <p className="text-green-100 text-sm mb-4">SBA loans, equipment financing, working capital</p>
+                  <div className="text-green-300 font-semibold">3% Commission</div>
+                </div>
+              </Link>
+              
+              <Link href="/real-estate-hub">
+                <div className="bg-orange-600/20 border border-orange-400/30 rounded-xl p-6 hover:bg-orange-600/30 transition-all transform hover:scale-105">
+                  <Building2 className="h-8 w-8 text-orange-400 mb-4" />
+                  <h4 className="text-xl font-bold mb-2">Real Estate Intelligence</h4>
+                  <p className="text-orange-100 text-sm mb-4">Location analysis, lease negotiations, site development</p>
+                  <div className="text-orange-300 font-semibold">$399 - $799</div>
+                </div>
+              </Link>
+              
+              <Link href="/consulting-marketplace">
+                <div className="bg-pink-600/20 border border-pink-400/30 rounded-xl p-6 hover:bg-pink-600/30 transition-all transform hover:scale-105">
+                  <Users className="h-8 w-8 text-pink-400 mb-4" />
+                  <h4 className="text-xl font-bold mb-2">Expert Network</h4>
+                  <p className="text-pink-100 text-sm mb-4">Professional consultants and industry specialists</p>
+                  <div className="text-pink-300 font-semibold">$249 - $599/hr</div>
+                </div>
+              </Link>
+            </div>
+            
+            {/* Platform Stats */}
+            <div className="grid md:grid-cols-4 gap-6 mt-12 pt-8 border-t border-slate-600">
+              <div className="text-center">
+                <div className="text-3xl font-bold text-white">$19.77B</div>
+                <div className="text-slate-400">Market Size</div>
+              </div>
+              <div className="text-center">
+                <div className="text-3xl font-bold text-white">95%</div>
+                <div className="text-slate-400">Success Rate</div>
+              </div>
+              <div className="text-center">
+                <div className="text-3xl font-bold text-white">24/7</div>
+                <div className="text-slate-400">AI Support</div>
+              </div>
+              <div className="text-center">
+                <div className="text-3xl font-bold text-white">65K+</div>
+                <div className="text-slate-400">Community</div>
+              </div>
             </div>
           </div>
         </div>
