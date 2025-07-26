@@ -44,12 +44,18 @@ export const getQueryFn: <T>(options: {
 export const queryClient = new QueryClient({
   defaultOptions: {
     queries: {
-      queryFn: getQueryFn({ on401: "throw" }),
+      queryFn: getQueryFn({ on401: "returnNull" }), // Handle 401s gracefully
       refetchInterval: false,
       refetchOnWindowFocus: false,
       staleTime: 5 * 60 * 1000, // 5 minutes for optimal performance
       gcTime: 10 * 60 * 1000, // 10 minutes garbage collection
-      retry: 1,
+      retry: (failureCount, error: any) => {
+        // Don't retry auth errors or 404s
+        if (error?.message?.includes('401') || error?.message?.includes('404')) {
+          return false;
+        }
+        return failureCount < 2;
+      },
     },
     mutations: {
       retry: 1,
