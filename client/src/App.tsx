@@ -49,6 +49,7 @@ import ATMSolutions from "@/pages/ATMSolutions";
 import ProfessionalServices from "@/pages/ProfessionalServices";
 import ComprehensiveAssessment from "@/pages/ComprehensiveAssessment";
 import BrutalAssessment from "@/pages/BrutalAssessment";
+import TrueBrutalAssessment from "@/pages/TrueBrutalAssessment";
 
 import Landing from "@/pages/Landing";
 import { useAuth } from "@/hooks/useAuth";
@@ -81,6 +82,7 @@ function Router() {
       <Route path="/professional-services" component={ProfessionalServices} />
       <Route path="/assessment" component={ComprehensiveAssessment} />
       <Route path="/brutal-assessment" component={BrutalAssessment} />
+      <Route path="/true-brutal-assessment" component={TrueBrutalAssessment} />
       
       <Route path="/" component={OptimalHub} />
       <Route path="/dashboard" component={Dashboard} />
