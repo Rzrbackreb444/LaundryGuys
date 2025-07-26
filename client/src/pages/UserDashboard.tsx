@@ -13,7 +13,13 @@ import {
   Clock,
   CheckCircle,
   Star,
-  CreditCard
+  CreditCard,
+  ArrowRight,
+  Target,
+  Settings,
+  Wrench,
+  Zap,
+  Building2
 } from "lucide-react";
 import { Link } from "wouter";
 

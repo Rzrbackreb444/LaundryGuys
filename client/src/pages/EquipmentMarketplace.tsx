@@ -23,8 +23,13 @@ import {
   CheckCircle,
   Zap,
   Shield,
-  Award
+  Award,
+  Plus,
+  Grid,
+  List
 } from "lucide-react";
+import { CreateAccessControl } from "@/components/AccessControlWrapper";
+import { Link } from "wouter";
 
 export default function EquipmentMarketplace() {
   const [searchTerm, setSearchTerm] = useState("");

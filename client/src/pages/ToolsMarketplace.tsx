@@ -277,12 +277,8 @@ export default function ToolsMarketplace() {
             {individualTools.map((tool) => {
               const Icon = tool.icon;
               return (
-                <Card 
-                  key={tool.id}
-                  className="hover:shadow-lg transition-all duration-300 hover:-translate-y-1 cursor-pointer"
-                  asChild
-                >
-                  <Link href={tool.route}>
+                <Link key={tool.id} href={tool.route}>
+                  <Card className="hover:shadow-lg transition-all duration-300 hover:-translate-y-1 cursor-pointer">
                     <CardHeader>
                       <div className="flex items-center justify-between">
                         <Badge variant="outline" className="text-xs">
@@ -334,8 +330,8 @@ export default function ToolsMarketplace() {
                         <ArrowRight className="w-4 h-4 text-gray-400" />
                       </div>
                     </CardContent>
-                  </Link>
-                </Card>
+                  </Card>
+                </Link>
               );
             })}
           </div>
