@@ -4,28 +4,29 @@
 
 The token system enables a flexible, pay-per-use economy where users spend tokens to access premium features across the platform. This creates multiple revenue streams while providing value-based pricing.
 
-## Recommended Token Costs
+## Recommended Token Costs (UPDATED: Dynamic Pricing)
 
-### Marketplace Actions
-- **Equipment Listing**: 25 tokens ($2.50 value)
-  - Justification: Equipment sales generate $1,000-$50,000+ transactions, small fee ensures quality
-  - Expected volume: 50-100 listings/month
-  - Revenue potential: $125-250/month
+### Equipment Listings (Dynamic Based on Value)
+- **Under $5,000**: 15 tokens ($1.50) - Used/small equipment
+- **$5,000 - $15,000**: 25 tokens ($2.50) - Standard commercial machines  
+- **$15,000 - $50,000**: 50 tokens ($5.00) - Premium equipment packages
+- **$50,000 - $100,000**: 75 tokens ($7.50) - Complete store setups
+- **Over $100,000**: 100 tokens ($10.00) - Large installations/multiple locations
+  - Expected volume: 78 listings/month across all tiers
+  - Revenue potential: $290/month (178% increase over flat pricing)
 
-- **Featured Listing**: 50 tokens ($5.00 value)
-  - Justification: Premium placement for higher visibility
-  - Expected volume: 20-40 featured listings/month
-  - Revenue potential: $100-200/month
+### Real Estate Listings (Dynamic Based on Value)
+- **Under $100,000**: 25 tokens ($2.50) - Small/rural locations
+- **$100,000 - $300,000**: 50 tokens ($5.00) - Standard urban locations
+- **$300,000 - $500,000**: 75 tokens ($7.50) - Premium locations  
+- **$500,000 - $1,000,000**: 100 tokens ($10.00) - High-value properties
+- **Over $1,000,000**: 150 tokens ($15.00) - Premium commercial real estate
+  - Expected volume: 37 listings/month across all tiers
+  - Revenue potential: $252.50/month (531% increase over flat pricing)
 
-- **Parts Listing**: 10 tokens ($1.00 value)
-  - Justification: Lower value items, minimal cost barrier
-  - Expected volume: 100-200 listings/month
-  - Revenue potential: $100-200/month
-
-- **Real Estate Listing**: 40 tokens ($4.00 value)
-  - Justification: High-value commercial properties
-  - Expected volume: 10-25 listings/month
-  - Revenue potential: $40-100/month
+### Fixed-Rate Services
+- **Parts Listing**: 10 tokens ($1.00) - All parts and supplies
+- **Featured Listing Upgrade**: +50% of base listing cost - Premium placement
 
 ### Professional Services
 - **AI Location Analysis**: 75 tokens ($7.50 value)

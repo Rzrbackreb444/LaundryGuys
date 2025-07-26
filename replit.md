@@ -252,6 +252,9 @@ The application follows a full-stack TypeScript architecture with the following 
 - ✅ **Revenue Projections**: $30K-300K annual potential based on user adoption and token spend patterns
 - ✅ **Navigation Integration**: Token status and pricing accessible throughout platform
 - ✅ **Quality Control**: Token requirements for listings prevent spam while encouraging vendor storefronts
+- ✅ **Dynamic Pricing**: Equipment (15-100 tokens) and Real Estate (25-150 tokens) based on listing value
+- ✅ **Bulk Incentives**: Token packages maintain 10-25% bonus structure encouraging large purchases
+- ✅ **Fair Value Proposition**: $1.50 for used equipment vs $15.00 for million-dollar properties
 
 ### Recent Updates (January 26, 2025)
 
