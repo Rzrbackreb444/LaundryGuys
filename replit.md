@@ -12,6 +12,8 @@ Preferred communication style: Simple, everyday language.
 
 **Strategic Focus**: Create immersive, depth-driven experiences that actually help people succeed in the laundromat business, not basic tools like everyone else. Position as the authoritative industry platform with "Laundry Guys" brand recognition.
 
+**FACEBOOK GROUP ADVANTAGE**: 65.1K member Facebook group provides massive distribution channel for AI-powered platform services, creating instant credibility and user base for rapid scaling.
+
 **DEPLOYMENT STRATEGY**:
 
 **Current Development**: This comprehensive platform is being built on Replit for rapid development and testing. The application runs on Replit's infrastructure with a `.replit.app` domain during development.

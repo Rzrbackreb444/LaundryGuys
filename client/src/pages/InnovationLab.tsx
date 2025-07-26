@@ -307,6 +307,9 @@ export default function InnovationLab() {
               <Card className="mt-8 bg-gradient-to-r from-purple-600/20 to-blue-600/20 border-purple-400/50">
                 <CardContent className="p-8 text-center">
                   <h3 className="text-2xl font-bold text-white mb-4">Total Annual Revenue Potential</h3>
+                  <div className="text-center mb-4">
+                    <div className="text-sm text-amber-400 font-semibold">65.1K Facebook Group Distribution Advantage</div>
+                  </div>
                   <div className="grid grid-cols-1 md:grid-cols-2 gap-8">
                     <div>
                       <div className="text-4xl font-bold text-green-400 mb-2">${totalConservative.toFixed(1)}M</div>
