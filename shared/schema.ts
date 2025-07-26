@@ -34,6 +34,7 @@ export const users = pgTable("users", {
   profileImageUrl: text("profile_image_url"),
   businessName: varchar("business_name", { length: 200 }),
   phone: varchar("phone", { length: 20 }),
+  seoMetadata: jsonb("seo_metadata"),
   createdAt: timestamp("created_at").defaultNow(),
   updatedAt: timestamp("updated_at").defaultNow(),
 });
