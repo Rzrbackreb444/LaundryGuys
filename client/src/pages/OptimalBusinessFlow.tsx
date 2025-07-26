@@ -392,15 +392,64 @@ export default function OptimalBusinessFlow() {
           </CardContent>
         </Card>
 
+        {/* Direct Access Tools */}
+        <Card>
+          <CardHeader>
+            <CardTitle className="text-2xl text-center">Direct Tool Access</CardTitle>
+            <p className="text-center text-gray-600 dark:text-gray-400">
+              Need something specific? Access individual tools directly while maintaining your progress in the success journey.
+            </p>
+          </CardHeader>
+          <CardContent>
+            <div className="grid md:grid-cols-3 gap-4">
+              <Button asChild variant="outline" className="h-20 flex flex-col">
+                <Link href="/equipment">
+                  <Wrench className="w-6 h-6 mb-2" />
+                  Browse Equipment
+                </Link>
+              </Button>
+              <Button asChild variant="outline" className="h-20 flex flex-col">
+                <Link href="/parts-marketplace">
+                  <Settings className="w-6 h-6 mb-2" />
+                  Parts Department
+                </Link>
+              </Button>
+              <Button asChild variant="outline" className="h-20 flex flex-col">
+                <Link href="/laundry-locator">
+                  <Building2 className="w-6 h-6 mb-2" />
+                  Real Estate Finder
+                </Link>
+              </Button>
+              <Button asChild variant="outline" className="h-20 flex flex-col">
+                <Link href="/location-analysis">
+                  <MapPin className="w-6 h-6 mb-2" />
+                  Market Analysis
+                </Link>
+              </Button>
+              <Button asChild variant="outline" className="h-20 flex flex-col">
+                <Link href="/consulting">
+                  <MessageSquare className="w-6 h-6 mb-2" />
+                  Expert Consulting
+                </Link>
+              </Button>
+              <Button asChild variant="outline" className="h-20 flex flex-col">
+                <Link href="/professional-documents">
+                  <FileText className="w-6 h-6 mb-2" />
+                  Business Documents
+                </Link>
+              </Button>
+            </div>
+          </CardContent>
+        </Card>
+
         {/* Value Proposition */}
         <div className="text-center space-y-4">
           <h2 className="text-3xl font-bold text-gray-900 dark:text-white">
             Beyond SaaS - Your Complete Business Partner
           </h2>
           <p className="text-lg text-gray-600 dark:text-gray-300 max-w-4xl mx-auto">
-            This isn't just software - it's a comprehensive business ecosystem that guides you from 
-            first market analysis to profitable exit. Each step builds on the previous, creating 
-            compounding value through real business relationships, authentic data, and proven methodologies.
+            Follow the guided success journey above for optimal results, or access individual tools directly. 
+            Everything integrates seamlessly - your progress and data flows between all services for maximum value.
           </p>
           
           <div className="flex justify-center space-x-4 pt-6">

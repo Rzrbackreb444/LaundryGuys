@@ -14,13 +14,12 @@ export default function LaundryGuysNavigation() {
   const navigation = [
     { name: "Dashboard", href: "/", icon: <Building2 className="h-4 w-4" /> },
     { name: "Success Journey", href: "/optimal-flow", icon: <Target className="h-4 w-4" />, featured: true },
-    { name: "Market Analysis", href: "/location-analysis", icon: "📊" },
-    { name: "Funding Network", href: "/consulting", icon: "💰" },
+    { name: "Tools Marketplace", href: "/tools-marketplace", icon: <LayoutDashboard className="h-4 w-4" /> },
     { name: "Equipment", href: "/equipment", icon: "🏭" },
-    { name: "ServiceTech AI", href: "/servicetech-ai", icon: "🔧" },
-    { name: "Business Systems", href: "/professional-documents", icon: "📋" },
-    { name: "Innovation Lab", href: "/innovation-lab", icon: "⚡" },
-    { name: "Contact", href: "/contact", icon: <Phone className="h-4 w-4" /> }
+    { name: "Parts", href: "/parts-marketplace", icon: "🛠️" },
+    { name: "Real Estate", href: "/laundry-locator", icon: "🏢" },
+    { name: "Funding", href: "/consulting", icon: "💰" },
+    { name: "Analytics", href: "/location-analysis", icon: "📊" }
   ];
 
   const externalNavigation = [

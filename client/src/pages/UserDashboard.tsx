@@ -61,29 +61,36 @@ export default function UserDashboard() {
                 <h2 className="text-2xl font-bold mb-2">Your Business Success Journey</h2>
                 <p className="text-teal-100 mb-4">
                   Follow our proven 8-step ecosystem from market analysis to profitable exit. 
-                  Real business value, not just tools.
+                  Or access individual tools directly - everything integrates seamlessly.
                 </p>
                 <div className="flex items-center space-x-4 text-sm">
                   <div className="flex items-center">
                     <MapPin className="w-4 h-4 mr-1" />
-                    Market Analysis
+                    Guided Journey
                   </div>
                   <div className="flex items-center">
                     <DollarSign className="w-4 h-4 mr-1" />
-                    Funding Network
+                    Direct Tools
                   </div>
                   <div className="flex items-center">
                     <TrendingUp className="w-4 h-4 mr-1" />
-                    Growth & Exit
+                    White Label Ready
                   </div>
                 </div>
               </div>
-              <Button asChild variant="secondary" size="lg" className="bg-white text-teal-600 hover:bg-gray-100">
-                <Link href="/optimal-flow">
-                  View Your Journey
-                  <ArrowRight className="w-5 h-5 ml-2" />
-                </Link>
-              </Button>
+              <div className="flex flex-col space-y-2">
+                <Button asChild variant="secondary" size="lg" className="bg-white text-teal-600 hover:bg-gray-100">
+                  <Link href="/optimal-flow">
+                    Success Journey
+                    <ArrowRight className="w-5 h-5 ml-2" />
+                  </Link>
+                </Button>
+                <Button asChild variant="outline" size="sm" className="border-white text-white hover:bg-white hover:text-teal-600">
+                  <Link href="/tools-marketplace">
+                    Browse All Tools
+                  </Link>
+                </Button>
+              </div>
             </div>
           </CardContent>
         </Card>
@@ -133,6 +140,113 @@ export default function UserDashboard() {
               <p className="text-xs text-muted-foreground">In progress</p>
             </CardContent>
           </Card>
+        </div>
+
+        {/* Access Paths */}
+        <div className="grid md:grid-cols-2 gap-6 mb-8">
+          <Card className="bg-gradient-to-r from-teal-500 to-blue-600 text-white">
+            <CardHeader>
+              <CardTitle className="flex items-center">
+                <Target className="w-6 h-6 mr-2" />
+                Complete Success Journey
+              </CardTitle>
+            </CardHeader>
+            <CardContent>
+              <p className="mb-4">
+                Follow our proven 8-step ecosystem with progressive unlocking and integrated value chain.
+              </p>
+              <Button asChild variant="secondary" className="bg-white text-teal-600">
+                <Link href="/optimal-flow">
+                  Start Journey
+                  <ArrowRight className="w-4 h-4 ml-2" />
+                </Link>
+              </Button>
+            </CardContent>
+          </Card>
+
+          <Card className="border-2 border-orange-200 dark:border-orange-800">
+            <CardHeader>
+              <CardTitle className="flex items-center text-orange-600">
+                <Settings className="w-6 h-6 mr-2" />
+                Individual Tools Access
+              </CardTitle>
+            </CardHeader>
+            <CardContent>
+              <p className="mb-4">
+                Access specific tools directly. Perfect for focused solutions or white labeling.
+              </p>
+              <Button asChild variant="outline" className="border-orange-600 text-orange-600 hover:bg-orange-50">
+                <Link href="/tools-marketplace">
+                  Browse Tools
+                  <ArrowRight className="w-4 h-4 ml-2" />
+                </Link>
+              </Button>
+            </CardContent>
+          </Card>
+        </div>
+
+        {/* Quick Tool Access */}
+        <div>
+          <h2 className="text-2xl font-bold text-gray-900 dark:text-white mb-4">
+            Quick Tool Access
+          </h2>
+          <div className="grid grid-cols-2 md:grid-cols-4 lg:grid-cols-8 gap-3 mb-8">
+            <Button asChild variant="outline" className="h-20 flex flex-col hover:shadow-lg transition-shadow">
+              <Link href="/equipment">
+                <div className="text-2xl mb-1">🏭</div>
+                <span className="text-xs font-medium">Equipment</span>
+              </Link>
+            </Button>
+            
+            <Button asChild variant="outline" className="h-20 flex flex-col hover:shadow-lg transition-shadow">
+              <Link href="/parts-marketplace">
+                <div className="text-2xl mb-1">🛠️</div>
+                <span className="text-xs font-medium">Parts</span>
+              </Link>
+            </Button>
+            
+            <Button asChild variant="outline" className="h-20 flex flex-col hover:shadow-lg transition-shadow">
+              <Link href="/laundry-locator">
+                <div className="text-2xl mb-1">🏢</div>
+                <span className="text-xs font-medium">Real Estate</span>
+              </Link>
+            </Button>
+            
+            <Button asChild variant="outline" className="h-20 flex flex-col hover:shadow-lg transition-shadow">
+              <Link href="/location-analysis">
+                <div className="text-2xl mb-1">📊</div>
+                <span className="text-xs font-medium">Analysis</span>
+              </Link>
+            </Button>
+            
+            <Button asChild variant="outline" className="h-20 flex flex-col hover:shadow-lg transition-shadow">
+              <Link href="/consulting">
+                <div className="text-2xl mb-1">💰</div>
+                <span className="text-xs font-medium">Funding</span>
+              </Link>
+            </Button>
+            
+            <Button asChild variant="outline" className="h-20 flex flex-col hover:shadow-lg transition-shadow">
+              <Link href="/servicetech-ai">
+                <div className="text-2xl mb-1">🔧</div>
+                <span className="text-xs font-medium">ServiceTech</span>
+              </Link>
+            </Button>
+
+            <Button asChild variant="outline" className="h-20 flex flex-col hover:shadow-lg transition-shadow">
+              <Link href="/professional-documents">
+                <div className="text-2xl mb-1">📋</div>
+                <span className="text-xs font-medium">Documents</span>
+              </Link>
+            </Button>
+
+            <Button asChild variant="outline" className="h-20 flex flex-col hover:shadow-lg transition-shadow">
+              <Link href="/innovation-lab">
+                <div className="text-2xl mb-1">⚡</div>
+                <span className="text-xs font-medium">Analytics</span>
+              </Link>
+            </Button>
+          </div>
         </div>
 
         {/* Main Service Cards */}
