@@ -38,18 +38,18 @@ export default function OptimalHub() {
         <div className="container mx-auto px-4 py-24 relative z-10">
           <div className="max-w-6xl mx-auto text-center">
             <h1 className="text-6xl md:text-8xl font-bold mb-8 tracking-tight leading-tight">
-              ENTERPRISE<br />
+              THE COMPLETE<br />
               <span className="text-transparent bg-clip-text bg-gradient-to-r from-teal-400 via-blue-400 to-purple-400">
-                COMMERCIAL LAUNDRY
+                LAUNDROMAT
               </span><br />
-              <span className="text-5xl md:text-6xl text-slate-200">ECOSYSTEM</span>
+              <span className="text-5xl md:text-6xl text-slate-200">PLATFORM</span>
             </h1>
             <p className="text-2xl text-slate-300 mb-12 leading-relaxed max-w-4xl mx-auto">
-              Professional-grade platform serving the $19.77B global commercial laundry market.<br />
+              Everything you need to succeed in the $19.77B commercial laundry industry.<br />
               <span className="text-teal-400 font-semibold">AI diagnostics • Market intelligence • Equipment marketplace • AI business advisor • Industry community</span>
             </p>
             
-            {/* Enterprise Action Grid */}
+            {/* Core Platform Features */}
             <div className="grid md:grid-cols-4 gap-6 max-w-6xl mx-auto mb-12">
               <Link href="/digital-assistant">
                 <Button className="w-full h-20 bg-gradient-to-r from-teal-600 to-teal-500 hover:from-teal-700 hover:to-teal-600 text-lg font-semibold border-2 border-teal-400/50 shadow-lg shadow-teal-500/25 transform hover:scale-105 transition-all">
@@ -327,10 +327,10 @@ export default function OptimalHub() {
         {/* AI-Powered Business Intelligence */}
         <div className="bg-gradient-to-r from-green-600 via-teal-600 to-blue-600 rounded-2xl p-12 text-white text-center">
           <div className="max-w-4xl mx-auto">
-            <h3 className="text-4xl font-bold mb-6">Complete AI Business Intelligence</h3>
+            <h3 className="text-4xl font-bold mb-6">AI-Powered Business Intelligence</h3>
             <p className="text-xl text-green-100 mb-8 leading-relaxed">
-              Advanced AI system trained on 25+ years of industry data, $50M+ in transactions, and 96.7% success patterns.<br />
-              <span className="text-white font-semibold">Available 24/7 • Instant responses • No human interaction required</span>
+              Smart AI system trained on 25+ years of industry data, $50M+ in transactions, and proven success patterns.<br />
+              <span className="text-white font-semibold">Available 24/7 • Instant responses • No waiting, no appointments</span>
             </p>
             <div className="grid md:grid-cols-3 gap-6 max-w-4xl mx-auto">
               <Link href="/digital-assistant">

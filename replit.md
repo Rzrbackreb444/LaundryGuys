@@ -10,7 +10,7 @@ Preferred communication style: Simple, everyday language.
 
 **Platform Vision**: Everything Laundry Business evolving into the "Amazon of B2B Equipment Marketplaces" - the complete white-label ecosystem for industry-specific marketplaces with FREE listings, trust-based escrow, and success-based revenue across unlimited industries.
 
-**Strategic Focus**: Create enterprise-grade commercial laundry platform with comprehensive industry intelligence and professional presentation. Focus on authentic market data, AI-powered consultation, and proven solutions while maintaining professional tone and visual excellence.
+**Strategic Focus**: Create comprehensive commercial laundry platform with industry intelligence and professional presentation. Focus on authentic market data, AI-powered consultation, and proven solutions while maintaining accessible tone and visual excellence.
 
 **FACEBOOK GROUP ADVANTAGE**: 65.1K member Facebook group provides massive distribution channel for AI-powered platform services, creating instant credibility and user base for rapid scaling.
 
