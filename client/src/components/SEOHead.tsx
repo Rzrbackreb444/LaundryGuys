@@ -8,16 +8,38 @@ interface SEOHeadProps {
 }
 
 export function SEOHead({ seo, structuredData, alternateUrls }: SEOHeadProps) {
+  // Detect if we're on Replit development or production domain
+  const isReplit = typeof window !== 'undefined' && window.location.hostname.includes('replit.app');
+  const isDevelopment = typeof window !== 'undefined' && (window.location.hostname.includes('localhost') || window.location.hostname.includes('replit.app'));
+  
+  // High-ranking production metadata for laundryguys.net
+  const productionDefaults = {
+    title: 'Laundry Guys - #1 Laundromat Business Platform | FREE Equipment Listings',
+    description: 'The world\'s largest laundromat business platform. FREE equipment & real estate listings. Expert consulting by Nicholas Kremers. AI location analysis. 65K+ community members.',
+    keywords: 'laundromat business, commercial laundry equipment, laundromat for sale, Nicholas Kremers, coin laundry, commercial washing machines, laundry business opportunity, laundromat consulting, commercial real estate, business financing',
+    ogImage: '/og-laundry-guys-premium.jpg'
+  };
+  
+  // Development metadata for Replit
+  const developmentDefaults = {
+    title: 'Laundry Guys Platform - Development Build | Comprehensive Business Ecosystem',
+    description: 'Development version of the complete laundromat business platform featuring FREE listings, escrow payments, expert consulting, and white-label marketplace technology.',
+    keywords: 'laundromat platform development, marketplace technology, business ecosystem, white label platform, escrow payments, trust verification',
+    ogImage: '/og-development-platform.jpg'
+  };
+  
+  const defaults = isDevelopment ? developmentDefaults : productionDefaults;
+  
   const {
-    title = 'Laundry Guys - Premium Laundromat Business Platform',
-    description = 'The complete laundromat business platform. FREE listings, expert consulting, location analysis, and equipment marketplace. Build your laundry business success.',
-    keywords = 'laundromat, commercial laundry, laundry business, equipment, consulting, location analysis',
+    title = defaults.title,
+    description = defaults.description,
+    keywords = defaults.keywords,
     ogTitle,
     ogDescription,
-    ogImage = '/default-og-image.jpg',
+    ogImage = defaults.ogImage,
     twitterCard = 'summary_large_image',
     canonicalUrl,
-    robotsDirective = 'index,follow'
+    robotsDirective = isDevelopment ? 'noindex,nofollow' : 'index,follow'
   } = seo;
 
   return (
@@ -36,8 +58,12 @@ export function SEOHead({ seo, structuredData, alternateUrls }: SEOHeadProps) {
       <meta property="og:title" content={ogTitle || title} />
       <meta property="og:description" content={ogDescription || description} />
       <meta property="og:image" content={ogImage} />
-      <meta property="og:url" content={canonicalUrl || window.location.href} />
-      <meta property="og:site_name" content="Laundry Guys" />
+      <meta property="og:image:width" content="1200" />
+      <meta property="og:image:height" content="630" />
+      <meta property="og:url" content={canonicalUrl || (typeof window !== 'undefined' ? window.location.href : '')} />
+      <meta property="og:site_name" content={isDevelopment ? "Laundry Guys Platform (Dev)" : "Laundry Guys"} />
+      <meta property="og:locale" content="en_US" />
+      <meta property="fb:app_id" content="YOUR_FACEBOOK_APP_ID" />
       
       {/* Twitter */}
       <meta name="twitter:card" content={twitterCard} />
@@ -45,16 +71,126 @@ export function SEOHead({ seo, structuredData, alternateUrls }: SEOHeadProps) {
       <meta name="twitter:description" content={ogDescription || description} />
       <meta name="twitter:image" content={ogImage} />
       <meta name="twitter:site" content="@LaundryGuys" />
+      <meta name="twitter:creator" content="@NicholasKremers" />
+      <meta name="twitter:domain" content={isDevelopment ? "replit.app" : "laundryguys.net"} />
       
       {/* Additional Meta Tags */}
-      <meta name="author" content="Laundry Guys" />
+      <meta name="author" content="Nicholas Kremers, The Laundromat Financial Group" />
       <meta name="theme-color" content="#14b8a6" />
       <meta name="msapplication-TileColor" content="#14b8a6" />
+      <meta name="application-name" content="Laundry Guys" />
+      <meta name="apple-mobile-web-app-title" content="Laundry Guys" />
+      <meta name="apple-mobile-web-app-capable" content="yes" />
+      <meta name="apple-mobile-web-app-status-bar-style" content="default" />
+      <meta name="format-detection" content="telephone=no" />
+      <meta name="mobile-web-app-capable" content="yes" />
+      
+      {/* Business/Organization Schema */}
+      <meta name="business:contact_data:street_address" content="Dexter, Michigan" />
+      <meta name="business:contact_data:locality" content="Dexter" />
+      <meta name="business:contact_data:region" content="Michigan" />
+      <meta name="business:contact_data:country_name" content="United States" />
+      <meta name="geo.region" content="US-MI" />
+      <meta name="geo.placename" content="Dexter, Michigan" />
+      
+      {/* High-ranking keywords for production */}
+      {!isDevelopment && (
+        <>
+          <meta name="news_keywords" content="laundromat business, commercial laundry, equipment marketplace, business opportunity" />
+          <meta name="rating" content="safe for kids" />
+          <meta name="distribution" content="global" />
+          <meta name="revisit-after" content="1 day" />
+          <meta name="language" content="en" />
+          <meta name="geography" content="United States" />
+          <meta name="target" content="all" />
+          <meta name="audience" content="business owners, entrepreneurs, investors" />
+          <meta name="subject" content="Laundromat Business Platform and Equipment Marketplace" />
+          <meta name="copyright" content="2025 The Laundromat Financial Group" />
+          <meta name="reply-to" content="info@laundryguys.net" />
+          <meta name="owner" content="Nicholas Kremers" />
+          <meta name="url" content="https://laundryguys.net" />
+          <meta name="identifier-URL" content="https://laundryguys.net" />
+          <meta name="category" content="Business, Equipment, Marketplace, Consulting" />
+          <meta name="coverage" content="Worldwide" />
+        </>
+      )}
       
       {/* Structured Data */}
       {structuredData && (
         <script type="application/ld+json">
           {JSON.stringify(structuredData)}
+        </script>
+      )}
+      
+      {/* Default Organization Schema for high rankings */}
+      {!isDevelopment && (
+        <script type="application/ld+json">
+          {JSON.stringify({
+            "@context": "https://schema.org",
+            "@type": "Organization",
+            "name": "Laundry Guys",
+            "legalName": "The Laundromat Financial Group",
+            "url": "https://laundryguys.net",
+            "logo": "https://laundryguys.net/logo-transparent.png",
+            "image": "https://laundryguys.net/og-laundry-guys-premium.jpg",
+            "description": "The world's largest laundromat business platform with FREE equipment listings, expert consulting, and comprehensive business services.",
+            "founder": {
+              "@type": "Person",
+              "name": "Nicholas Kremers",
+              "jobTitle": "Commercial Financing Consultant",
+              "worksFor": "The Laundromat Financial Group"
+            },
+            "address": {
+              "@type": "PostalAddress",
+              "addressLocality": "Dexter",
+              "addressRegion": "MI",
+              "addressCountry": "US"
+            },
+            "contactPoint": {
+              "@type": "ContactPoint",
+              "contactType": "customer service",
+              "availableLanguage": "English"
+            },
+            "sameAs": [
+              "https://www.facebook.com/groups/laundryguys",
+              "https://www.linkedin.com/company/laundry-guys",
+              "https://twitter.com/LaundryGuys"
+            ],
+            "serviceArea": {
+              "@type": "Country",
+              "name": "United States"
+            },
+            "hasOfferCatalog": {
+              "@type": "OfferCatalog",
+              "name": "Laundromat Equipment & Services",
+              "itemListElement": [
+                {
+                  "@type": "Offer",
+                  "itemOffered": {
+                    "@type": "Service",
+                    "name": "Laundromat Equipment Marketplace",
+                    "description": "FREE listings for commercial laundry equipment"
+                  }
+                },
+                {
+                  "@type": "Offer",
+                  "itemOffered": {
+                    "@type": "Service", 
+                    "name": "Business Consulting",
+                    "description": "Expert laundromat business consulting and guidance"
+                  }
+                },
+                {
+                  "@type": "Offer",
+                  "itemOffered": {
+                    "@type": "Service",
+                    "name": "Location Analysis",
+                    "description": "AI-powered demographic and market analysis"
+                  }
+                }
+              ]
+            }
+          })}
         </script>
       )}
       
@@ -76,16 +212,16 @@ export function SEOHead({ seo, structuredData, alternateUrls }: SEOHeadProps) {
 
 // Default SEO configuration for the platform
 export const defaultSEO: Partial<SEOMetadata> = {
-  title: 'Laundry Guys - Premium Laundromat Business Platform',
-  description: 'The complete laundromat business platform. FREE listings, expert consulting, location analysis, and equipment marketplace. Build your laundry business success.',
-  keywords: 'laundromat, commercial laundry, laundry business, equipment, consulting, location analysis, business opportunity, Nicholas Kremers',
-  ogTitle: 'Laundry Guys - Your Complete Laundromat Business Partner',
-  ogDescription: 'FREE equipment & real estate listings. Expert consulting. AI-powered location analysis. Build your laundromat business with confidence.',
-  ogImage: '/og-image-laundry-guys.jpg',
+  title: 'Laundry Guys - #1 Laundromat Business Platform | FREE Equipment Listings',
+  description: 'The world\'s largest laundromat business platform. FREE equipment & real estate listings. Expert consulting by Nicholas Kremers. AI location analysis. 65K+ community members. Escrow protection.',
+  keywords: 'laundromat business, commercial laundry equipment, laundromat for sale, Nicholas Kremers, coin laundry, commercial washing machines, laundry business opportunity, laundromat consulting, commercial real estate, business financing, equipment marketplace, escrow protection',
+  ogTitle: 'Laundry Guys - World\'s #1 Laundromat Business Platform',
+  ogDescription: 'FREE equipment & real estate listings. Expert consulting by Nicholas Kremers. AI location analysis. Escrow protection. Join 65K+ laundromat owners building successful businesses.',
+  ogImage: '/og-laundry-guys-premium.jpg',
   twitterCard: 'summary_large_image',
   robotsDirective: 'index,follow',
   priority: 1.0,
-  changeFreq: 'weekly'
+  changeFreq: 'daily'
 };
 
 // Page-specific SEO templates
