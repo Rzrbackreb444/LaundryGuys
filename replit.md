@@ -279,7 +279,7 @@ The application follows a full-stack TypeScript architecture with the following 
 **OUR REVOLUTIONARY SOLUTIONS:**
 - ✅ **Trust-Based Escrow**: 4-tier verification vs competitor scam epidemics (95% prevention rate)
 - ✅ **FREE Listings Model**: Zero upfront fees vs 3-12% competitor charges
-- ✅ **Industry Expertise**: 50+ years experience vs generic algorithmic platforms
+- ✅ **Industry Expertise**: 25+ years experience vs generic algorithmic platforms (Nicholas Kremers, 43 years old)
 - ✅ **Success-Based Revenue**: 1-2% only when sold vs upfront fee extraction models
 
 **SEARCH TREND INTELLIGENCE:**
