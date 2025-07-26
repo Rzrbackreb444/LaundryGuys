@@ -37,43 +37,42 @@ export default function OptimalHub() {
         <div className="absolute inset-0 bg-gradient-to-r from-teal-600/20 to-blue-600/20"></div>
         <div className="container mx-auto px-4 py-24 relative z-10">
           <div className="max-w-6xl mx-auto text-center">
-            <h1 className="text-7xl md:text-9xl font-black mb-8 tracking-tight leading-none">
-              THE MOST<br />
-              <span className="text-transparent bg-clip-text bg-gradient-to-r from-teal-400 via-blue-400 to-purple-400 animate-pulse">
-                BADASS
+            <h1 className="text-6xl md:text-8xl font-bold mb-8 tracking-tight leading-tight">
+              ENTERPRISE<br />
+              <span className="text-transparent bg-clip-text bg-gradient-to-r from-teal-400 via-blue-400 to-purple-400">
+                COMMERCIAL LAUNDRY
               </span><br />
-              <span className="text-6xl md:text-7xl text-slate-200">LAUNDROMAT PLATFORM</span><br />
-              <span className="text-5xl md:text-6xl text-teal-400 font-bold">EVER BUILT</span>
+              <span className="text-5xl md:text-6xl text-slate-200">ECOSYSTEM</span>
             </h1>
             <p className="text-2xl text-slate-300 mb-12 leading-relaxed max-w-4xl mx-auto">
-              Enterprise-grade commercial laundry ecosystem dominating the $19.77B global market.<br />
-              <span className="text-teal-400 font-semibold">AI diagnostics • Location intelligence • Equipment marketplace • Financing • The Laundromat community</span>
+              Professional-grade platform serving the $19.77B global commercial laundry market.<br />
+              <span className="text-teal-400 font-semibold">AI diagnostics • Market intelligence • Equipment marketplace • Expert consultation • Industry community</span>
             </p>
             
-            {/* BADASS ACTION GRID */}
+            {/* Enterprise Action Grid */}
             <div className="grid md:grid-cols-4 gap-6 max-w-6xl mx-auto mb-12">
               <Link href="/digital-assistant">
-                <Button className="w-full h-20 bg-gradient-to-r from-teal-600 to-teal-500 hover:from-teal-700 hover:to-teal-600 text-xl font-bold border-2 border-teal-400 shadow-lg shadow-teal-500/25 transform hover:scale-105 transition-all">
+                <Button className="w-full h-20 bg-gradient-to-r from-teal-600 to-teal-500 hover:from-teal-700 hover:to-teal-600 text-lg font-semibold border-2 border-teal-400/50 shadow-lg shadow-teal-500/25 transform hover:scale-105 transition-all">
                   <MessageSquare className="h-6 w-6 mr-3" />
-                  AI DIAGNOSTICS
+                  AI Diagnostics
                 </Button>
               </Link>
               <Link href="/industry-research">
-                <Button className="w-full h-20 bg-gradient-to-r from-blue-600 to-blue-500 hover:from-blue-700 hover:to-blue-600 text-xl font-bold border-2 border-blue-400 shadow-lg shadow-blue-500/25 transform hover:scale-105 transition-all">
+                <Button className="w-full h-20 bg-gradient-to-r from-blue-600 to-blue-500 hover:from-blue-700 hover:to-blue-600 text-lg font-semibold border-2 border-blue-400/50 shadow-lg shadow-blue-500/25 transform hover:scale-105 transition-all">
                   <BarChart3 className="h-6 w-6 mr-3" />
-                  MARKET INTEL
+                  Market Intelligence
                 </Button>
               </Link>
               <Link href="/equipment-marketplace">
-                <Button className="w-full h-20 bg-gradient-to-r from-purple-600 to-purple-500 hover:from-purple-700 hover:to-purple-600 text-xl font-bold border-2 border-purple-400 shadow-lg shadow-purple-500/25 transform hover:scale-105 transition-all">
+                <Button className="w-full h-20 bg-gradient-to-r from-purple-600 to-purple-500 hover:from-purple-700 hover:to-purple-600 text-lg font-semibold border-2 border-purple-400/50 shadow-lg shadow-purple-500/25 transform hover:scale-105 transition-all">
                   <ShoppingCart className="h-6 w-6 mr-3" />
-                  MARKETPLACE
+                  Equipment Marketplace
                 </Button>
               </Link>
               <Link href="/consulting">
-                <Button className="w-full h-20 bg-gradient-to-r from-green-600 to-green-500 hover:from-green-700 hover:to-green-600 text-xl font-bold border-2 border-green-400 shadow-lg shadow-green-500/25 transform hover:scale-105 transition-all">
+                <Button className="w-full h-20 bg-gradient-to-r from-green-600 to-green-500 hover:from-green-700 hover:to-green-600 text-lg font-semibold border-2 border-green-400/50 shadow-lg shadow-green-500/25 transform hover:scale-105 transition-all">
                   <Phone className="h-6 w-6 mr-3" />
-                  EXPERT CALL
+                  Expert Consultation
                 </Button>
               </Link>
             </div>
@@ -273,8 +272,8 @@ export default function OptimalHub() {
           <div className="max-w-6xl mx-auto">
             <div className="grid lg:grid-cols-2 gap-12 items-center">
               <div>
-                <h3 className="text-5xl font-black mb-6 text-transparent bg-clip-text bg-gradient-to-r from-blue-400 to-teal-400">
-                  THE LAUNDROMAT<br />COMMUNITY
+                <h3 className="text-4xl font-bold mb-6 text-transparent bg-clip-text bg-gradient-to-r from-blue-400 to-teal-400">
+                  The Laundromat<br />Community
                 </h3>
                 <p className="text-2xl text-slate-300 mb-8 leading-relaxed">
                   Connect with successful laundromat owners, share strategies, get real-time help, and access exclusive industry insights from the premier laundry business community.
@@ -296,29 +295,29 @@ export default function OptimalHub() {
                 </div>
                 
                 <a href="https://facebook.com/groups/thelaundromat" target="_blank" rel="noopener noreferrer">
-                  <Button className="bg-gradient-to-r from-blue-600 to-teal-600 hover:from-blue-700 hover:to-teal-700 h-16 px-10 text-xl font-bold border-2 border-blue-400 shadow-lg shadow-blue-500/25 transform hover:scale-105 transition-all">
+                  <Button className="bg-gradient-to-r from-blue-600 to-teal-600 hover:from-blue-700 hover:to-teal-700 h-16 px-10 text-lg font-semibold border-2 border-blue-400/50 shadow-lg shadow-blue-500/25 transform hover:scale-105 transition-all">
                     <Users className="h-6 w-6 mr-3" />
-                    JOIN THE LAUNDROMAT
+                    Join The Laundromat
                   </Button>
                 </a>
               </div>
               
               <div className="grid grid-cols-2 gap-6">
-                <div className="bg-gradient-to-br from-blue-600/30 to-teal-600/30 rounded-xl p-8 text-center border-2 border-blue-400/30 shadow-lg">
-                  <div className="text-4xl font-black mb-3 text-blue-300">MASSIVE</div>
-                  <div className="text-lg text-blue-200 font-semibold">Community Scale</div>
+                <div className="bg-gradient-to-br from-blue-600/30 to-teal-600/30 rounded-xl p-8 text-center border border-blue-400/30 shadow-lg">
+                  <div className="text-3xl font-bold mb-3 text-blue-300">Extensive</div>
+                  <div className="text-lg text-blue-200 font-medium">Community Scale</div>
                 </div>
-                <div className="bg-gradient-to-br from-teal-600/30 to-green-600/30 rounded-xl p-8 text-center border-2 border-teal-400/30 shadow-lg">
-                  <div className="text-4xl font-black mb-3 text-teal-300">ACTIVE</div>
-                  <div className="text-lg text-teal-200 font-semibold">Daily Engagement</div>
+                <div className="bg-gradient-to-br from-teal-600/30 to-green-600/30 rounded-xl p-8 text-center border border-teal-400/30 shadow-lg">
+                  <div className="text-3xl font-bold mb-3 text-teal-300">Active</div>
+                  <div className="text-lg text-teal-200 font-medium">Daily Engagement</div>
                 </div>
-                <div className="bg-gradient-to-br from-green-600/30 to-blue-600/30 rounded-xl p-8 text-center border-2 border-green-400/30 shadow-lg">
-                  <div className="text-4xl font-black mb-3 text-green-300">ELITE</div>
-                  <div className="text-lg text-green-200 font-semibold">Success Network</div>
+                <div className="bg-gradient-to-br from-green-600/30 to-blue-600/30 rounded-xl p-8 text-center border border-green-400/30 shadow-lg">
+                  <div className="text-3xl font-bold mb-3 text-green-300">Professional</div>
+                  <div className="text-lg text-green-200 font-medium">Expert Network</div>
                 </div>
-                <div className="bg-gradient-to-br from-purple-600/30 to-blue-600/30 rounded-xl p-8 text-center border-2 border-purple-400/30 shadow-lg">
-                  <div className="text-4xl font-black mb-3 text-purple-300">PROVEN</div>
-                  <div className="text-lg text-purple-200 font-semibold">Business Results</div>
+                <div className="bg-gradient-to-br from-purple-600/30 to-blue-600/30 rounded-xl p-8 text-center border border-purple-400/30 shadow-lg">
+                  <div className="text-3xl font-bold mb-3 text-purple-300">Proven</div>
+                  <div className="text-lg text-purple-200 font-medium">Success Results</div>
                 </div>
               </div>
             </div>
