@@ -97,6 +97,7 @@ function Router() {
       <Route path="/immersive-hub" component={lazy(() => import("./pages/ImmersiveHub"))} />
       <Route path="/structured-solutions" component={lazy(() => import("./pages/StructuredSolutions"))} />
       <Route path="/community-forum" component={lazy(() => import("./pages/CommunityForum"))} />
+      <Route path="/industry-research" component={lazy(() => import("./pages/IndustryResearchIntelligence"))} />
       <Route path="/all-in-one-hub" component={OptimalHub} />
       <Route component={NotFound} />
     </Switch>

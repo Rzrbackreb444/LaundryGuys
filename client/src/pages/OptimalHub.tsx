@@ -45,11 +45,17 @@ export default function OptimalHub() {
             </p>
             
             {/* Primary Actions */}
-            <div className="grid md:grid-cols-2 gap-6 max-w-2xl mx-auto mb-12">
+            <div className="grid md:grid-cols-3 gap-6 max-w-4xl mx-auto mb-12">
               <Link href="/digital-assistant">
                 <Button className="w-full h-16 bg-teal-600 hover:bg-teal-700 text-lg font-medium">
                   <MessageSquare className="h-5 w-5 mr-3" />
                   Get AI Help Now
+                </Button>
+              </Link>
+              <Link href="/industry-research">
+                <Button className="w-full h-16 bg-blue-600 hover:bg-blue-700 text-lg font-medium">
+                  <BarChart3 className="h-5 w-5 mr-3" />
+                  Industry Research
                 </Button>
               </Link>
               <Link href="/consulting">
