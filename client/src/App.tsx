@@ -83,7 +83,7 @@ function Router() {
       <Route path="/equipment-solutions" component={EquipmentSolutions} />
       <Route path="/atm-solutions" component={ATMSolutions} />
       <Route path="/professional-services" component={ProfessionalServices} />
-      <Route path="/assessment" component={PlatformAssessment100} />
+      <Route path="/assessment" component={TrueBrutalAssessment} />
       <Route path="/brutal-assessment" component={TrueBrutalAssessment} />
       <Route path="/true-brutal-assessment" component={TrueBrutalAssessment} />
       <Route path="/revenue-dashboard" component={RevenueDashboard} />
