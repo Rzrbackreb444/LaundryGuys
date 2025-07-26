@@ -37,42 +37,43 @@ export default function OptimalHub() {
         <div className="absolute inset-0 bg-gradient-to-r from-teal-600/20 to-blue-600/20"></div>
         <div className="container mx-auto px-4 py-24 relative z-10">
           <div className="max-w-6xl mx-auto text-center">
-            <h1 className="text-6xl md:text-8xl font-bold mb-8 tracking-tight leading-tight">
-              THE COMPLETE<br />
+            <h1 className="text-7xl md:text-9xl font-black mb-8 tracking-tight leading-none">
+              THE ULTIMATE<br />
               <span className="text-transparent bg-clip-text bg-gradient-to-r from-teal-400 via-blue-400 to-purple-400">
                 LAUNDROMAT
               </span><br />
-              <span className="text-5xl md:text-6xl text-slate-200">PLATFORM</span>
+              <span className="text-6xl md:text-7xl text-slate-200">DOMINATION</span><br />
+              <span className="text-5xl md:text-6xl text-teal-400">PLATFORM</span>
             </h1>
             <p className="text-2xl text-slate-300 mb-12 leading-relaxed max-w-4xl mx-auto">
-              Everything you need to succeed in the $19.77B commercial laundry industry.<br />
-              <span className="text-teal-400 font-semibold">AI diagnostics • Market intelligence • Equipment marketplace • AI business advisor • Industry community</span>
+              Dominate the $19.77B commercial laundry industry with comprehensive AI-powered intelligence.<br />
+              <span className="text-teal-400 font-semibold">Advanced diagnostics • Market domination • Equipment empire • AI business mastery • Elite community</span>
             </p>
             
-            {/* Core Platform Features */}
+            {/* Power Features Grid */}
             <div className="grid md:grid-cols-4 gap-6 max-w-6xl mx-auto mb-12">
               <Link href="/digital-assistant">
-                <Button className="w-full h-20 bg-gradient-to-r from-teal-600 to-teal-500 hover:from-teal-700 hover:to-teal-600 text-lg font-semibold border-2 border-teal-400/50 shadow-lg shadow-teal-500/25 transform hover:scale-105 transition-all">
+                <Button className="w-full h-20 bg-gradient-to-r from-teal-600 to-teal-500 hover:from-teal-700 hover:to-teal-600 text-xl font-bold border-2 border-teal-400 shadow-xl shadow-teal-500/30 transform hover:scale-110 transition-all">
                   <MessageSquare className="h-6 w-6 mr-3" />
-                  AI Diagnostics
+                  AI DOMINATION
                 </Button>
               </Link>
               <Link href="/industry-research">
-                <Button className="w-full h-20 bg-gradient-to-r from-blue-600 to-blue-500 hover:from-blue-700 hover:to-blue-600 text-lg font-semibold border-2 border-blue-400/50 shadow-lg shadow-blue-500/25 transform hover:scale-105 transition-all">
+                <Button className="w-full h-20 bg-gradient-to-r from-blue-600 to-blue-500 hover:from-blue-700 hover:to-blue-600 text-xl font-bold border-2 border-blue-400 shadow-xl shadow-blue-500/30 transform hover:scale-110 transition-all">
                   <BarChart3 className="h-6 w-6 mr-3" />
-                  Market Intelligence
+                  MARKET MASTERY
                 </Button>
               </Link>
               <Link href="/equipment-marketplace">
-                <Button className="w-full h-20 bg-gradient-to-r from-purple-600 to-purple-500 hover:from-purple-700 hover:to-purple-600 text-lg font-semibold border-2 border-purple-400/50 shadow-lg shadow-purple-500/25 transform hover:scale-105 transition-all">
+                <Button className="w-full h-20 bg-gradient-to-r from-purple-600 to-purple-500 hover:from-purple-700 hover:to-purple-600 text-xl font-bold border-2 border-purple-400 shadow-xl shadow-purple-500/30 transform hover:scale-110 transition-all">
                   <ShoppingCart className="h-6 w-6 mr-3" />
-                  Equipment Marketplace
+                  EQUIPMENT EMPIRE
                 </Button>
               </Link>
               <Link href="/ai-advisor">
-                <Button className="w-full h-20 bg-gradient-to-r from-green-600 to-green-500 hover:from-green-700 hover:to-green-600 text-lg font-semibold border-2 border-green-400/50 shadow-lg shadow-green-500/25 transform hover:scale-105 transition-all">
+                <Button className="w-full h-20 bg-gradient-to-r from-green-600 to-green-500 hover:from-green-700 hover:to-green-600 text-xl font-bold border-2 border-green-400 shadow-xl shadow-green-500/30 transform hover:scale-110 transition-all">
                   <Zap className="h-6 w-6 mr-3" />
-                  AI Business Advisor
+                  BUSINESS SUPREMACY
                 </Button>
               </Link>
             </div>
@@ -96,8 +97,8 @@ export default function OptimalHub() {
         
         {/* Immersive User Journey Paths */}
         <div className="max-w-7xl mx-auto mb-20">
-          <h2 className="text-4xl font-bold text-center mb-16 text-slate-900">
-            Your Complete Business Journey
+          <h2 className="text-5xl font-black text-center mb-16 text-slate-900">
+            DOMINATE YOUR MARKET
           </h2>
           
           <div className="grid lg:grid-cols-2 gap-12">
@@ -327,10 +328,10 @@ export default function OptimalHub() {
         {/* AI-Powered Business Intelligence */}
         <div className="bg-gradient-to-r from-green-600 via-teal-600 to-blue-600 rounded-2xl p-12 text-white text-center">
           <div className="max-w-4xl mx-auto">
-            <h3 className="text-4xl font-bold mb-6">AI-Powered Business Intelligence</h3>
-            <p className="text-xl text-green-100 mb-8 leading-relaxed">
-              Smart AI system trained on 25+ years of industry data, $50M+ in transactions, and proven success patterns.<br />
-              <span className="text-white font-semibold">Available 24/7 • Instant responses • No waiting, no appointments</span>
+            <h3 className="text-5xl font-black mb-6">ULTIMATE AI SUPREMACY</h3>
+            <p className="text-2xl text-green-100 mb-8 leading-relaxed">
+              Advanced AI weaponized with 25+ years of industry domination data, $50M+ in crushing transactions.<br />
+              <span className="text-white font-bold">24/7 Market Domination • Instant Intelligence • Zero Human Weakness</span>
             </p>
             <div className="grid md:grid-cols-3 gap-6 max-w-4xl mx-auto">
               <Link href="/digital-assistant">
