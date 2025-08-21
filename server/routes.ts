@@ -25,11 +25,11 @@ export async function registerRoutes(app: Express): Promise<Server> {
     }
   });
 
-  // Auth middleware - setup after auth route
-  await setupAuth(app);
-
-  // **MARKETPLACE ROUTES**
+  // **MARKETPLACE ROUTES** (BEFORE AUTH MIDDLEWARE)
   app.use('/', marketplaceRoutes);
+
+  // Auth middleware - setup after marketplace routes
+  await setupAuth(app);
 
   // **CONTACT FORM ENDPOINT**
   app.post('/api/contact', async (req, res) => {
