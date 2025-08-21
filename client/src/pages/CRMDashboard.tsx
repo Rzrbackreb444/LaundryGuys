@@ -87,8 +87,10 @@ export default function CRMDashboard() {
   return (
     <>
       <SEOHead 
-        title="CRM Dashboard | Laundry Guys"
-        description="Comprehensive customer relationship management for laundromat business development and client tracking."
+        seo={{
+          title: "CRM Dashboard | Laundry Guys",
+          description: "Comprehensive customer relationship management for laundromat business development and client tracking."
+        }}
       />
       
       <div className="min-h-screen bg-gradient-to-br from-slate-900 via-slate-800 to-slate-900 pt-20 pb-12">
@@ -450,19 +452,19 @@ export default function CRMDashboard() {
                       <div className="flex justify-between items-center p-3 bg-slate-700/30 rounded">
                         <span className="text-slate-300">Hot Leads</span>
                         <Badge className="bg-red-500/20 text-red-400">
-                          {leadPipeline.filter(l => l.status === 'hot').length}
+                          {filteredLeads.filter((l: CrmLead) => l.status === 'hot').length}
                         </Badge>
                       </div>
                       <div className="flex justify-between items-center p-3 bg-slate-700/30 rounded">
                         <span className="text-slate-300">Warm Leads</span>
                         <Badge className="bg-yellow-500/20 text-yellow-400">
-                          {leadPipeline.filter(l => l.status === 'warm').length}
+                          {filteredLeads.filter((l: CrmLead) => l.status === 'warm').length}
                         </Badge>
                       </div>
                       <div className="flex justify-between items-center p-3 bg-slate-700/30 rounded">
                         <span className="text-slate-300">Cold Leads</span>
                         <Badge className="bg-blue-500/20 text-blue-400">
-                          {leadPipeline.filter(l => l.status === 'cold').length}
+                          {filteredLeads.filter((l: CrmLead) => l.status === 'cold').length}
                         </Badge>
                       </div>
                     </div>
