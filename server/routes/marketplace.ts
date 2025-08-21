@@ -3,7 +3,7 @@ import Stripe from "stripe";
 import { storage } from "../storage";
 import { analysisEngine } from "../analysis-engine";
 import { isAuthenticated } from "../replitAuth";
-import { insertLaundromatListing, insertListingInquiry, insertBuyerProfile } from "@shared/schema";
+import { insertLaundromatListing, insertListingInquiry } from "@shared/schema";
 
 if (!process.env.STRIPE_SECRET_KEY) {
   throw new Error('Missing required Stripe secret: STRIPE_SECRET_KEY');
@@ -59,6 +59,12 @@ router.get("/api/marketplace/listings", async (req, res) => {
 router.get("/api/marketplace/listings/:id", async (req, res) => {
   try {
     const { id } = req.params;
+    
+    // Validate ID format
+    if (!id || id === '[object Object]' || id === 'undefined') {
+      return res.status(400).json({ message: "Invalid listing ID" });
+    }
+    
     const listing = await storage.getLaundromatListing(id);
     
     if (!listing) {
