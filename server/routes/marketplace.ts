@@ -24,7 +24,7 @@ router.post("/api/marketplace/listings", async (req: any, res) => {
   try {
     console.log('Starting premium location analysis...');
     
-    // Run enterprise-grade location analysis
+    // Run enterprise-grade location analysis with equipment forecasting
     const analysisResult = await enterpriseAnalyzer.analyzeLocation({
       address: req.body.address,
       city: req.body.city,
@@ -32,7 +32,17 @@ router.post("/api/marketplace/listings", async (req: any, res) => {
       zipCode: req.body.zipCode,
       askingPrice: req.body.askingPrice,
       grossRevenue: req.body.grossRevenue,
-      netIncome: req.body.netIncome
+      netIncome: req.body.netIncome,
+      // Equipment data for revenue forecasting
+      washers: req.body.washers,
+      dryers: req.body.dryers,
+      equipmentAge: req.body.equipmentAge || 'unknown',
+      equipmentBrand: req.body.equipmentBrand || 'unknown', 
+      equipmentCondition: req.body.equipmentCondition || 'good',
+      hasCardSystem: req.body.hasCardSystem || false,
+      hasMobilePayment: req.body.hasMobilePayment || false,
+      hasHighEfficiency: req.body.hasHighEfficiency || false,
+      hasLargeCapacity: req.body.hasLargeCapacity || false
     });
     
     console.log(`Analysis complete - Grade: ${analysisResult.grade}, Risk: ${analysisResult.riskLevel}`);

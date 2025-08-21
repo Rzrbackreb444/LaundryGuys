@@ -1,4 +1,5 @@
 import fetch from 'node-fetch';
+import { revenueForecaster } from './revenue-forecasting-engine';
 
 // Enterprise-Grade Location Analysis Engine
 // Uses real data sources for professional investment analysis
@@ -11,6 +12,16 @@ interface LocationAnalysisInput {
   askingPrice: number;
   grossRevenue: number;
   netIncome: number;
+  // Equipment details for revenue forecasting
+  washers?: number;
+  dryers?: number;
+  equipmentAge?: string;
+  equipmentBrand?: string;
+  equipmentCondition?: string;
+  hasCardSystem?: boolean;
+  hasMobilePayment?: boolean;
+  hasHighEfficiency?: boolean;
+  hasLargeCapacity?: boolean;
 }
 
 interface DemographicData {
@@ -50,6 +61,22 @@ interface AnalysisResult {
   competition: CompetitionData;
   moneyPitFactors: string[];
   investmentOutlook: 'excellent' | 'good' | 'fair' | 'poor' | 'avoid';
+  revenueProjection?: {
+    conservative: { monthly: number; annual: number; reasoning: string[] };
+    realistic: { monthly: number; annual: number; reasoning: string[] };
+    optimistic: { monthly: number; annual: number; reasoning: string[] };
+    equipmentROI: {
+      currentValue: number;
+      replacementCost: number;
+      maintenanceAnnual: number;
+      lifeRemaining: number;
+    };
+    recommendations: {
+      immediate: string[];
+      sixMonth: string[];
+      longTerm: string[];
+    };
+  };
 }
 
 export class EnterpriseLocationAnalyzer {
@@ -69,6 +96,29 @@ export class EnterpriseLocationAnalyzer {
       // Generate professional analysis
       const analysis = this.generateAnalysis(demographics, competition, scores, input);
       
+      // Generate revenue projections if equipment data available
+      let revenueProjection;
+      if (input.washers && input.dryers) {
+        revenueProjection = await revenueForecaster.generateRevenueProjection({
+          washers: input.washers,
+          dryers: input.dryers,
+          equipmentAge: input.equipmentAge,
+          equipmentBrand: input.equipmentBrand,
+          equipmentCondition: input.equipmentCondition,
+          hasCardSystem: input.hasCardSystem,
+          hasMobilePayment: input.hasMobilePayment,
+          hasHighEfficiency: input.hasHighEfficiency,
+          hasLargeCapacity: input.hasLargeCapacity,
+        }, {
+          populationDensity: demographics.populationDensity,
+          medianIncome: demographics.medianIncome,
+          rentalPercentage: demographics.rentalPercentage,
+          nearbyLaundromats: competition.nearbyLaundromats,
+          city: input.city,
+          state: input.state
+        }, input.grossRevenue);
+      }
+      
       return {
         score: scores,
         grade: this.convertScoreToGrade(scores.overall),
@@ -77,7 +127,8 @@ export class EnterpriseLocationAnalyzer {
         demographics,
         competition,
         moneyPitFactors: this.identifyMoneyPitFactors(demographics, competition, scores, input),
-        investmentOutlook: this.determineInvestmentOutlook(scores.overall)
+        investmentOutlook: this.determineInvestmentOutlook(scores.overall),
+        revenueProjection
       };
       
     } catch (error) {
