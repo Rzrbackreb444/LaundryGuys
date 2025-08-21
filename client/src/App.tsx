@@ -131,6 +131,8 @@ function Router() {
       
       {/* Revenue System */}
       <Route path="/advertising" component={Advertising} />
+      <Route path="/create-listing" component={lazy(() => import("./pages/CreateListing"))} />
+      <Route path="/mutation-pricing" component={lazy(() => import("./pages/MutationPricing"))} />
       
       {/* Legacy routes */}
       <Route path="/platform-hub" component={PlatformHub} />

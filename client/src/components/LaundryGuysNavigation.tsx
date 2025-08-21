@@ -51,6 +51,20 @@ export default function LaundryGuysNavigation() {
       revenue: true 
     },
     { 
+      name: "Create Listing", 
+      href: "/create-listing", 
+      icon: TrendingUp,
+      description: "Mutation-Grade Intelligence", 
+      hot: true 
+    },
+    { 
+      name: "Pricing", 
+      href: "/mutation-pricing", 
+      icon: DollarSign,
+      description: "Sliding Scale Pricing", 
+      revenue: true 
+    },
+    { 
       name: "Equipment", 
       href: "/equipment-marketplace", 
       icon: Store,

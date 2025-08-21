@@ -9,6 +9,7 @@ import { registerFundingRoutes } from "./routes/funding";
 import marketplaceRoutes from "./routes/marketplace";
 import advertisingRoutes from "./routes/advertising";
 import sampleDataRoutes from "./routes/sample-data";
+import mutationPricingRoutes from "./routes/mutation-pricing";
 
 // Initialize Stripe
 if (!process.env.STRIPE_SECRET_KEY) {
@@ -428,6 +429,9 @@ export async function registerRoutes(app: Express): Promise<Server> {
   
   // SAMPLE DATA FOR FACEBOOK GROUP LAUNCH
   app.use(sampleDataRoutes);
+  
+  // MUTATION-GRADE PRICING SYSTEM
+  app.use(mutationPricingRoutes);
 
   const httpServer = createServer(app);
   return httpServer;

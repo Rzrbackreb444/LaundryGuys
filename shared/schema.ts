@@ -584,6 +584,36 @@ export const laundromatListings = pgTable("laundromat_listings", {
   ownerVoiceover: text("owner_voiceover"),
   listingFeaturedInFbGroup: boolean("listing_featured_in_fb_group"),
   
+  // 🎯 CUSTOMER INTELLIGENCE - Advanced market understanding
+  peakHoursAnalysis: text("peak_hours_analysis"),
+  customerDemographics: text("customer_demographics"),
+  averageCustomerSpend: decimal("average_customer_spend", { precision: 8, scale: 2 }),
+  customerRetentionPatterns: text("customer_retention_patterns"),
+  
+  // 📈 GROWTH & COMPETITION INTEL - Strategic market positioning
+  untappedRevenueStreams: text("untapped_revenue_streams"),
+  expansionPotential: text("expansion_potential"),
+  competitiveAdvantages: text("competitive_advantages"),
+  marketShareEstimate: decimal("market_share_estimate", { precision: 5, scale: 2 }),
+  
+  // 🔧 TECHNOLOGY & MODERNIZATION - Future-proofing insights
+  currentTechStack: text("current_tech_stack"),
+  upgradePotential: text("upgrade_potential"),
+  energyEfficiencyRating: varchar("energy_efficiency_rating", { length: 10 }),
+  smartFeatures: text("smart_features"),
+  
+  // ⚖️ RISK & REGULATORY - Compliance and risk assessment
+  adaComplianceStatus: varchar("ada_compliance_status", { length: 20 }),
+  environmentalPermits: text("environmental_permits"),
+  insuranceCoverageDetails: text("insurance_coverage_details"),
+  marketRiskAssessment: text("market_risk_assessment"),
+  
+  // 🎯 EXIT STRATEGY INTELLIGENCE - Seamless transition planning
+  ownerTrainingPeriod: varchar("owner_training_period", { length: 50 }),
+  transitionTimeline: text("transition_timeline"),
+  keyRelationshipTransfers: text("key_relationship_transfers"),
+  successProbability: integer("success_probability"), // 0-100
+  
   // MUTATION SCORING SYSTEM - AI-powered intelligence metrics
   mutationGrade: varchar("mutation_grade", { length: 5 }), // A+, A, B+, B, C+, C, D
   survivabilityScore: integer("survivability_score"), // 0-100
@@ -635,7 +665,7 @@ export const buyerProfiles = pgTable("buyer_profiles", {
 // Listing inquiries and lead tracking
 export const listingInquiries = pgTable("listing_inquiries", {
   id: uuid("id").primaryKey().default(sql`gen_random_uuid()`),
-  listingId: varchar("listing_id").references(() => laundromatListings.id).notNull(),
+  listingId: uuid("listing_id").references(() => laundromatListings.id).notNull(),
   buyerId: varchar("buyer_id").references(() => users.id).notNull(),
   sellerId: varchar("seller_id").references(() => users.id).notNull(),
   
@@ -661,7 +691,7 @@ export const listingInquiries = pgTable("listing_inquiries", {
 // Virtual tours and communication
 export const chatSessions = pgTable("chat_sessions", {
   id: uuid("id").primaryKey().default(sql`gen_random_uuid()`),
-  listingId: varchar("listing_id").references(() => laundromatListings.id).notNull(),
+  listingId: uuid("listing_id").references(() => laundromatListings.id).notNull(),
   buyerId: varchar("buyer_id").references(() => users.id).notNull(),
   sellerId: varchar("seller_id").references(() => users.id).notNull(),
   
@@ -695,7 +725,7 @@ export const chatMessages = pgTable("chat_messages", {
 // Marketplace analytics and performance tracking
 export const listingAnalytics = pgTable("listing_analytics", {
   id: uuid("id").primaryKey().default(sql`gen_random_uuid()`),
-  listingId: varchar("listing_id").references(() => laundromatListings.id).notNull(),
+  listingId: uuid("listing_id").references(() => laundromatListings.id).notNull(),
   
   // Daily metrics
   date: timestamp("date").notNull(),
@@ -760,7 +790,7 @@ export const advertisingPurchases = pgTable("advertising_purchases", {
   // Customer and package
   userId: varchar("user_id").references(() => users.id).notNull(),
   packageId: varchar("package_id").references(() => advertisingPackages.id).notNull(),
-  listingId: varchar("listing_id").references(() => laundromatListings.id), // Can promote multiple listings
+  listingId: uuid("listing_id").references(() => laundromatListings.id), // Can promote multiple listings
   
   // Payment details
   stripePaymentIntentId: varchar("stripe_payment_intent_id", { length: 255 }),
@@ -790,7 +820,7 @@ export const advertisingPurchases = pgTable("advertising_purchases", {
 export const featuredListings = pgTable("featured_listings", {
   id: varchar("id", { length: 255 }).primaryKey().default(sql`gen_random_uuid()::text`),
   
-  listingId: varchar("listing_id").references(() => laundromatListings.id).notNull(),
+  listingId: uuid("listing_id").references(() => laundromatListings.id).notNull(),
   purchaseId: varchar("purchase_id").references(() => advertisingPurchases.id).notNull(),
   
   // Placement details
