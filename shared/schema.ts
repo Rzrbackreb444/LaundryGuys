@@ -462,7 +462,7 @@ export type InsertFundingApplication = z.infer<typeof insertFundingApplication>;
 
 // Laundromat listings - the core of the marketplace
 export const laundromatListings = pgTable("laundromat_listings", {
-  id: varchar("id", { length: 255 }).primaryKey().default(sql`gen_random_uuid()::text`),
+  id: uuid("id").primaryKey().default(sql`gen_random_uuid()`),
   userId: varchar("user_id").references(() => users.id).notNull(),
   
   // Basic listing info
@@ -537,6 +537,63 @@ export const laundromatListings = pgTable("laundromat_listings", {
   listingFeePaid: boolean("listing_fee_paid").default(false),
   stripePaymentIntentId: varchar("stripe_payment_intent_id", { length: 255 }),
   
+  // 🔮 MUTATION-GRADE INTELLIGENCE FIELDS - Premium tier features
+  businessName: varchar("business_name", { length: 200 }),
+  businessOnlyOrRealEstate: varchar("business_only_or_real_estate", { length: 30 }),
+  yearsInOperation: integer("years_in_operation"),
+  openHours: varchar("open_hours", { length: 100 }),
+  paymentSystem: varchar("payment_system", { length: 50 }), // coin, card, app, mixed
+  selfServiceOnly: boolean("self_service_only"),
+  washDryFold: boolean("wash_dry_fold"),
+  attendantOnSite: boolean("attendant_on_site"),
+  monthlyRevenue: decimal("monthly_revenue", { precision: 12, scale: 2 }),
+  monthlyExpenses: decimal("monthly_expenses", { precision: 12, scale: 2 }),
+  netProfit: decimal("net_profit", { precision: 12, scale: 2 }),
+  rentAmount: decimal("rent_amount", { precision: 10, scale: 2 }),
+  parkingAvailability: varchar("parking_availability", { length: 20 }),
+  zoningPermits: text("zoning_permits"),
+  brokerContactInfo: text("broker_contact_info"),
+  
+  // ⚙️ STRATEGIC FIELDS - Enhanced listing intelligence
+  ownershipType: varchar("ownership_type", { length: 30 }),
+  equipmentBrands: text("equipment_brands"),
+  waterHeaterHvacDetails: text("water_heater_hvac_details"),
+  utilityCosts: decimal("utility_costs", { precision: 10, scale: 2 }),
+  pickupDelivery: boolean("pickup_delivery"),
+  commercialAccounts: boolean("commercial_accounts"),
+  realEstateOwnershipDetails: text("real_estate_ownership_details"),
+  camChargesPropertyTaxes: decimal("cam_charges_property_taxes", { precision: 10, scale: 2 }),
+  streetVisibilitySignage: varchar("street_visibility_signage", { length: 20 }),
+  footTrafficEstimate: varchar("foot_traffic_estimate", { length: 20 }),
+  nearbyHousingDensity: varchar("nearby_housing_density", { length: 20 }),
+  competitorProximity: text("competitor_proximity"),
+  escrowOptionAvailable: boolean("escrow_option_available"),
+  fundingOptionsAvailable: text("funding_options_available"),
+  floorPlanLayoutSketch: text("floor_plan_layout_sketch"),
+  
+  // 🧬 MUTATION FUEL - Premium intelligence & insights
+  maintenanceHistoryServiceContracts: text("maintenance_history_service_contracts"),
+  dropOffLockersSmartTech: text("drop_off_lockers_smart_tech"),
+  demographicSnapshot: jsonb("demographic_snapshot"),
+  uniqueLocationTraits: text("unique_location_traits"),
+  survivalHistorySetbacks: text("survival_history_setbacks"),
+  contradictionsFaced: text("contradictions_faced"),
+  idealBuyerProfile: text("ideal_buyer_profile"),
+  ritualsSystemsInPlace: text("rituals_systems_in_place"),
+  doctrineEmbedPotential: text("doctrine_embed_potential"),
+  ownerVoiceover: text("owner_voiceover"),
+  listingFeaturedInFbGroup: boolean("listing_featured_in_fb_group"),
+  
+  // MUTATION SCORING SYSTEM - AI-powered intelligence metrics
+  mutationGrade: varchar("mutation_grade", { length: 5 }), // A+, A, B+, B, C+, C, D
+  survivabilityScore: integer("survivability_score"), // 0-100
+  doctrineEmbedScore: integer("doctrine_embed_score"), // 0-100
+  contradictionSaturation: integer("contradiction_saturation"), // 0-100
+  mutationRoiForecast: decimal("mutation_roi_forecast", { precision: 5, scale: 2 }),
+  
+  // TIERED PRICING SYSTEM
+  listingTier: varchar("listing_tier", { length: 20 }).default("basic"), // basic, strategic, mutation_grade
+
   // Timestamps
   listedAt: timestamp("listed_at").defaultNow(),
   updatedAt: timestamp("updated_at").defaultNow(),

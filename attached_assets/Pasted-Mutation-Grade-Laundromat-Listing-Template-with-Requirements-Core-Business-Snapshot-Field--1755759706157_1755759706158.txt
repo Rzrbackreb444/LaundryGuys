@@ -1,0 +1,92 @@
+Mutation-Grade Laundromat Listing Template (with Requirements)
+🔍 Core Business Snapshot
+| Field | Status | 
+| Business Name | ✅ Required | 
+| Asking Price | ✅ Required | 
+| Business Only or Includes Real Estate | ✅ Required | 
+| Years in Operation | ✅ Required | 
+| Reason for Selling | ⚙️ Strategic | 
+| Ownership Type | ⚙️ Strategic | 
+| Open Hours / Days of Operation | ✅ Required | 
+
+
+
+🧱 Equipment & Infrastructure
+| Field | Status | 
+| Total Number of Machines | ✅ Required | 
+| Washer/Dryer Breakdown | ✅ Required | 
+| Brands of Equipment | ⚙️ Strategic | 
+| Age of Equipment | ✅ Required | 
+| Payment System | ✅ Required | 
+| Water Heaters / HVAC / Boiler Details | ⚙️ Strategic | 
+| Utility Costs (Monthly Avg) | ⚙️ Strategic | 
+| Maintenance History / Service Contracts | 🔮 Mutation Fuel | 
+
+
+
+🧺 Service Model
+| Field | Status | 
+| Self-Service Only | ✅ Required | 
+| Wash-Dry-Fold (WDF) | ✅ Required | 
+| Pickup & Delivery (PUD) | ⚙️ Strategic | 
+| Commercial Accounts | ⚙️ Strategic | 
+| Attendant On-Site | ✅ Required | 
+| Drop-Off Lockers / Smart Tech | 🔮 Mutation Fuel | 
+
+
+
+📊 Financials & Lease
+| Field | Status | 
+| Monthly Revenue (Avg) | ✅ Required | 
+| Monthly Expenses (Avg) | ✅ Required | 
+| Net Profit (Estimated) | ✅ Required | 
+| Lease Terms | ✅ Required | 
+| Rent Amount | ✅ Required | 
+| Real Estate Ownership Details | ✅ Required if RE included | 
+| CAM Charges / Property Taxes | ⚙️ Strategic | 
+
+
+
+📍 Location Intelligence
+| Field | Status | 
+| Street Visibility / Signage | ⚙️ Strategic | 
+| Parking Availability | ✅ Required | 
+| Foot Traffic Estimate | ⚙️ Strategic | 
+| Nearby Housing Density | ⚙️ Strategic | 
+| Competitor Proximity | ⚙️ Strategic | 
+| Demographic Snapshot | 🔮 Mutation Fuel | 
+| Zoning / Permits / Compliance | ✅ Required | 
+
+
+
+🧬 Strategic Signals
+| Field | Status | 
+| Unique Location Traits | 🔮 Mutation Fuel | 
+| Survival History / Setbacks | 🔮 Mutation Fuel | 
+| Contradictions Faced | 🔮 Mutation Fuel | 
+| Ideal Buyer Profile | 🔮 Mutation Fuel | 
+| Rituals / Systems in Place | 🔮 Mutation Fuel | 
+| Doctrine Embed Potential | 🔮 Mutation Fuel | 
+| Mutation Grade | 🔮 Mutation Fuel | 
+
+
+
+🎥 Media Uploads
+| Field | Status | 
+| Minimum 3 Photos | ✅ Required | 
+| Optional Video Walkthrough | ⚙️ Strategic | 
+| Optional Owner Voiceover | 🔮 Mutation Fuel | 
+| Floor Plan or Layout Sketch | ⚙️ Strategic | 
+
+
+
+🔐 Trust & Transaction Layer
+| Field | Status | 
+| Escrow Option Available | ⚙️ Strategic | 
+| Funding Options | ⚙️ Strategic | 
+| Broker Contact Info | ✅ Required | 
+| Listing Featured in FB Group | 🔮 Mutation Fuel | 
+
+
+
+
