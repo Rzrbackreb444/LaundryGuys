@@ -55,6 +55,7 @@ import SocialShareStrategy from "@/pages/SocialShareStrategy";
 import FundingHub from "@/pages/FundingHub";
 import { useAuth } from "@/hooks/useAuth";
 import Marketplace from "@/pages/Marketplace";
+import Advertising from "@/pages/Advertising";
 
 function Router() {
   const { isAuthenticated, isLoading } = useAuth();
@@ -127,6 +128,9 @@ function Router() {
       {/* Payment */}
       <Route path="/checkout" component={Checkout} />
       <Route path="/payment-success" component={PaymentSuccess} />
+      
+      {/* Revenue System */}
+      <Route path="/advertising" component={Advertising} />
       
       {/* Legacy routes */}
       <Route path="/platform-hub" component={PlatformHub} />

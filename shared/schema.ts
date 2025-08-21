@@ -305,7 +305,7 @@ export const tokenPricing = pgTable("token_pricing", {
 // Escrow transactions for trust-based payments
 export const escrowTransactions = pgTable("escrow_transactions", {
   id: uuid("id").primaryKey().default(sql`gen_random_uuid()`),
-  listingId: uuid("listing_id").notNull(),
+  listingId: varchar("listing_id").notNull(),
   sellerId: varchar("seller_id").references(() => users.id).notNull(),
   buyerId: varchar("buyer_id").references(() => users.id).notNull(),
   
@@ -462,7 +462,7 @@ export type InsertFundingApplication = z.infer<typeof insertFundingApplication>;
 
 // Laundromat listings - the core of the marketplace
 export const laundromatListings = pgTable("laundromat_listings", {
-  id: uuid("id").primaryKey().default(sql`gen_random_uuid()`),
+  id: varchar("id", { length: 255 }).primaryKey().default(sql`gen_random_uuid()::text`),
   userId: varchar("user_id").references(() => users.id).notNull(),
   
   // Basic listing info
@@ -578,7 +578,7 @@ export const buyerProfiles = pgTable("buyer_profiles", {
 // Listing inquiries and lead tracking
 export const listingInquiries = pgTable("listing_inquiries", {
   id: uuid("id").primaryKey().default(sql`gen_random_uuid()`),
-  listingId: uuid("listing_id").references(() => laundromatListings.id).notNull(),
+  listingId: varchar("listing_id").references(() => laundromatListings.id).notNull(),
   buyerId: varchar("buyer_id").references(() => users.id).notNull(),
   sellerId: varchar("seller_id").references(() => users.id).notNull(),
   
@@ -604,7 +604,7 @@ export const listingInquiries = pgTable("listing_inquiries", {
 // Virtual tours and communication
 export const chatSessions = pgTable("chat_sessions", {
   id: uuid("id").primaryKey().default(sql`gen_random_uuid()`),
-  listingId: uuid("listing_id").references(() => laundromatListings.id).notNull(),
+  listingId: varchar("listing_id").references(() => laundromatListings.id).notNull(),
   buyerId: varchar("buyer_id").references(() => users.id).notNull(),
   sellerId: varchar("seller_id").references(() => users.id).notNull(),
   
@@ -638,7 +638,7 @@ export const chatMessages = pgTable("chat_messages", {
 // Marketplace analytics and performance tracking
 export const listingAnalytics = pgTable("listing_analytics", {
   id: uuid("id").primaryKey().default(sql`gen_random_uuid()`),
-  listingId: uuid("listing_id").references(() => laundromatListings.id).notNull(),
+  listingId: varchar("listing_id").references(() => laundromatListings.id).notNull(),
   
   // Daily metrics
   date: timestamp("date").notNull(),
@@ -658,6 +658,154 @@ export const listingAnalytics = pgTable("listing_analytics", {
   createdAt: timestamp("created_at").defaultNow(),
 });
 
+// =====================================================================
+// ADVERTISING REVENUE SYSTEM - THE MONEY MAKER 
+// =====================================================================
+
+// Customizable advertising packages - YOU control the pricing
+export const advertisingPackages = pgTable("advertising_packages", {
+  id: varchar("id", { length: 255 }).primaryKey().default(sql`gen_random_uuid()::text`),
+  
+  // Package details
+  packageName: varchar("package_name", { length: 100 }).notNull(), // "Featured Weekly", "Premium Monthly", "Hero Placement" 
+  description: text("description").notNull(),
+  
+  // Pricing - YOU set these
+  price: decimal("price", { precision: 10, scale: 2 }).notNull(), // $99.00, $299.00, $999.00
+  billingPeriod: varchar("billing_period", { length: 20 }).notNull(), // 'weekly', 'monthly', 'quarterly'
+  duration: integer("duration").notNull(), // Days the ad runs
+  
+  // Benefits included
+  featuredPlacement: boolean("featured_placement").default(false),
+  topOfSearch: boolean("top_of_search").default(false),
+  facebookGroupPost: boolean("facebook_group_post").default(false), // YOUR 65K GROUP!
+  socialMediaShare: boolean("social_media_share").default(false),
+  emailBlast: boolean("email_blast").default(false),
+  homepageSlider: boolean("homepage_slider").default(false),
+  
+  // Limits and restrictions
+  maxListingsIncluded: integer("max_listings_included").default(1),
+  guaranteedViews: integer("guaranteed_views"), // Optional view guarantee
+  premiumBadge: boolean("premium_badge").default(false),
+  
+  // Admin controls
+  active: boolean("active").default(true),
+  sortOrder: integer("sort_order").default(0),
+  
+  createdAt: timestamp("created_at").defaultNow(),
+  updatedAt: timestamp("updated_at").defaultNow(),
+});
+
+// Advertising purchases - Track all revenue
+export const advertisingPurchases = pgTable("advertising_purchases", {
+  id: varchar("id", { length: 255 }).primaryKey().default(sql`gen_random_uuid()::text`),
+  
+  // Customer and package
+  userId: varchar("user_id").references(() => users.id).notNull(),
+  packageId: varchar("package_id").references(() => advertisingPackages.id).notNull(),
+  listingId: varchar("listing_id").references(() => laundromatListings.id), // Can promote multiple listings
+  
+  // Payment details
+  stripePaymentIntentId: varchar("stripe_payment_intent_id", { length: 255 }),
+  amountPaid: decimal("amount_paid", { precision: 10, scale: 2 }).notNull(),
+  currency: varchar("currency", { length: 10 }).default('USD'),
+  paymentStatus: varchar("payment_status", { length: 30 }).default('pending'), // 'pending', 'paid', 'failed', 'refunded'
+  
+  // Active period
+  startDate: timestamp("start_date").notNull(),
+  endDate: timestamp("end_date").notNull(),
+  status: varchar("status", { length: 20 }).default('active'), // 'active', 'expired', 'cancelled', 'paused'
+  
+  // Performance tracking
+  impressions: integer("impressions").default(0),
+  clicks: integer("clicks").default(0),
+  inquiries: integer("inquiries").default(0),
+  
+  // Admin notes
+  adminNotes: text("admin_notes"),
+  autoRenewal: boolean("auto_renewal").default(false),
+  
+  createdAt: timestamp("created_at").defaultNow(),
+  updatedAt: timestamp("updated_at").defaultNow(),
+});
+
+// Featured listings queue - Manage what shows where
+export const featuredListings = pgTable("featured_listings", {
+  id: varchar("id", { length: 255 }).primaryKey().default(sql`gen_random_uuid()::text`),
+  
+  listingId: varchar("listing_id").references(() => laundromatListings.id).notNull(),
+  purchaseId: varchar("purchase_id").references(() => advertisingPurchases.id).notNull(),
+  
+  // Placement details
+  placementType: varchar("placement_type", { length: 30 }).notNull(), // 'homepage_hero', 'search_top', 'sidebar', 'facebook_post'
+  position: integer("position").default(1), // Order in placement
+  
+  // Active period
+  startDate: timestamp("start_date").notNull(),
+  endDate: timestamp("end_date").notNull(),
+  
+  // Performance
+  impressions: integer("impressions").default(0),
+  clicks: integer("clicks").default(0),
+  
+  createdAt: timestamp("created_at").defaultNow(),
+});
+
+// Admin pricing controls - Change prices anytime
+export const pricingControls = pgTable("pricing_controls", {
+  id: varchar("id", { length: 255 }).primaryKey().default(sql`gen_random_uuid()::text`),
+  
+  // Control type
+  controlType: varchar("control_type", { length: 50 }).notNull(), // 'listing_fee', 'transaction_fee', 'advertising_multiplier'
+  controlName: varchar("control_name", { length: 100 }).notNull(), // "Base Listing Fee", "Transaction Fee %"
+  
+  // Pricing values
+  basePrice: decimal("base_price", { precision: 10, scale: 2 }),
+  percentage: decimal("percentage", { precision: 5, scale: 2 }), // For percentage-based fees
+  multiplier: decimal("multiplier", { precision: 5, scale: 2 }), // Price multipliers
+  
+  // Conditions - when this pricing applies
+  minListingPrice: decimal("min_listing_price", { precision: 12, scale: 2 }),
+  maxListingPrice: decimal("max_listing_price", { precision: 12, scale: 2 }),
+  userType: varchar("user_type", { length: 30 }), // 'regular', 'premium', 'facebook_member'
+  
+  // Admin control
+  active: boolean("active").default(true),
+  effectiveDate: timestamp("effective_date").defaultNow(),
+  
+  createdAt: timestamp("created_at").defaultNow(),
+  updatedAt: timestamp("updated_at").defaultNow(),
+});
+
+// Revenue tracking - See your money flow
+export const revenueTracking = pgTable("revenue_tracking", {
+  id: varchar("id", { length: 255 }).primaryKey().default(sql`gen_random_uuid()::text`),
+  
+  // Revenue source
+  revenueType: varchar("revenue_type", { length: 30 }).notNull(), // 'listing_fee', 'advertising', 'transaction_fee', 'subscription'
+  sourceId: varchar("source_id", { length: 255 }).notNull(), // ID of the purchase/transaction
+  userId: varchar("user_id").references(() => users.id).notNull(),
+  
+  // Revenue details
+  grossAmount: decimal("gross_amount", { precision: 12, scale: 2 }).notNull(),
+  stripeFeesAmount: decimal("stripe_fees_amount", { precision: 12, scale: 2 }),
+  netAmount: decimal("net_amount", { precision: 12, scale: 2 }).notNull(),
+  currency: varchar("currency", { length: 10 }).default('USD'),
+  
+  // Transaction details
+  stripeTransactionId: varchar("stripe_transaction_id", { length: 255 }),
+  status: varchar("status", { length: 20 }).default('pending'), // 'pending', 'completed', 'refunded'
+  
+  // Attribution
+  referralSource: varchar("referral_source", { length: 50 }), // 'facebook_group', 'organic', 'direct'
+  
+  // Dates
+  transactionDate: timestamp("transaction_date").defaultNow(),
+  settledDate: timestamp("settled_date"),
+  
+  createdAt: timestamp("created_at").defaultNow(),
+});
+
 // Schemas and types for marketplace
 export const insertLaundromatListing = createInsertSchema(laundromatListings);
 export const insertBuyerProfile = createInsertSchema(buyerProfiles);
@@ -665,17 +813,40 @@ export const insertListingInquiry = createInsertSchema(listingInquiries);
 export const insertChatSession = createInsertSchema(chatSessions);
 export const insertChatMessage = createInsertSchema(chatMessages);
 
+// Advertising system schemas
+export const insertAdvertisingPackage = createInsertSchema(advertisingPackages);
+export const insertAdvertisingPurchase = createInsertSchema(advertisingPurchases);
+export const insertFeaturedListing = createInsertSchema(featuredListings);
+export const insertPricingControl = createInsertSchema(pricingControls);
+export const insertRevenueTracking = createInsertSchema(revenueTracking);
+
+// Marketplace types
 export type LaundromatListing = typeof laundromatListings.$inferSelect;
 export type BuyerProfile = typeof buyerProfiles.$inferSelect;
 export type ListingInquiry = typeof listingInquiries.$inferSelect;
 export type ChatSession = typeof chatSessions.$inferSelect;
 export type ChatMessage = typeof chatMessages.$inferSelect;
 
+// Advertising types - YOUR MONEY MAKERS
+export type AdvertisingPackage = typeof advertisingPackages.$inferSelect;
+export type AdvertisingPurchase = typeof advertisingPurchases.$inferSelect;
+export type FeaturedListing = typeof featuredListings.$inferSelect;
+export type PricingControl = typeof pricingControls.$inferSelect;
+export type RevenueTracking = typeof revenueTracking.$inferSelect;
+
+// Insert types
 export type InsertLaundromatListing = z.infer<typeof insertLaundromatListing>;
 export type InsertBuyerProfile = z.infer<typeof insertBuyerProfile>;
 export type InsertListingInquiry = z.infer<typeof insertListingInquiry>;
 export type InsertChatSession = z.infer<typeof insertChatSession>;
 export type InsertChatMessage = z.infer<typeof insertChatMessage>;
+
+// Advertising insert types
+export type InsertAdvertisingPackage = z.infer<typeof insertAdvertisingPackage>;
+export type InsertAdvertisingPurchase = z.infer<typeof insertAdvertisingPurchase>;
+export type InsertFeaturedListing = z.infer<typeof insertFeaturedListing>;
+export type InsertPricingControl = z.infer<typeof insertPricingControl>;
+export type InsertRevenueTracking = z.infer<typeof insertRevenueTracking>;
 export type InsertConsultationRequest = z.infer<typeof insertConsultationRequest>;
 export type InsertDocumentAccess = z.infer<typeof insertDocumentAccess>;
 export type InsertUserTokens = z.infer<typeof insertUserTokens>;
