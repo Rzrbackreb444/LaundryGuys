@@ -97,7 +97,7 @@ export default function Marketplace() {
   });
 
   // Filter and sort listings client-side
-  const filteredListings = (listings as LaundromatListing[] | undefined)?.filter((listing: LaundromatListing) => {
+  const filteredListings = Array.isArray(listings) ? listings.filter((listing: LaundromatListing) => {
     const matchesSearch = !searchQuery || 
       listing.title.toLowerCase().includes(searchQuery.toLowerCase()) ||
       listing.city.toLowerCase().includes(searchQuery.toLowerCase()) ||
@@ -118,7 +118,7 @@ export default function Marketplace() {
       default:
         return new Date(b.listedAt).getTime() - new Date(a.listedAt).getTime();
     }
-  }) || [];
+  }) : [];
 
   if (isLoading) {
     return (

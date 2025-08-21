@@ -53,7 +53,7 @@ function Router() {
   return (
     <Switch>
       {/* Home route */}
-      <Route path="/" component={isAuthenticated ? LaundryGuysHomePremium : Landing} />
+      <Route path="/" component={Marketplace} />
       
       {/* Public routes */}
       <Route path="/landing" component={Landing} />
