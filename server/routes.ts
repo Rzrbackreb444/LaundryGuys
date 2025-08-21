@@ -10,14 +10,13 @@ import marketplaceRoutes from "./routes/marketplace";
 import advertisingRoutes from "./routes/advertising";
 import sampleDataRoutes from "./routes/sample-data";
 import mutationPricingRoutes from "./routes/mutation-pricing";
+import { locationAnalysisEngine } from "./location-analysis-engine";
 
 // Initialize Stripe
 if (!process.env.STRIPE_SECRET_KEY) {
   throw new Error('Missing required Stripe secret: STRIPE_SECRET_KEY');
 }
-const stripe = new Stripe(process.env.STRIPE_SECRET_KEY, {
-  apiVersion: "2025-06-30.basil",
-});
+const stripe = new Stripe(process.env.STRIPE_SECRET_KEY);
 
 // Initialize OpenAI if API key is available
 const openai = process.env.OPENAI_API_KEY ? new OpenAI({
@@ -415,6 +414,67 @@ export async function registerRoutes(app: Express): Promise<Server> {
       });
     } catch (error: any) {
       res.status(500).json({ message: "AI analysis failed: " + error.message });
+    }
+  });
+
+  // LOCATION ANALYSIS ROUTES - TELLS BUYERS IF THEY'RE BUYING A MONEY PIT
+  app.post('/api/location-analysis', requireAuth, async (req, res) => {
+    try {
+      const { address, city, state, zipCode, askingPrice, grossRevenue, squareFootage } = req.body;
+      
+      if (!address || !city || !state || !zipCode || !askingPrice) {
+        return res.status(400).json({ message: 'Missing required fields' });
+      }
+      
+      const analysisInput = {
+        address,
+        city, 
+        state,
+        zipCode,
+        askingPrice: Number(askingPrice),
+        grossRevenue: grossRevenue ? Number(grossRevenue) : undefined,
+        squareFootage: squareFootage ? Number(squareFootage) : undefined
+      };
+      
+      const analysisResult = await locationAnalysisEngine.analyzeLocation(analysisInput);
+      
+      // Store analysis result for the user
+      await storage.createLocationAnalysis({
+        userId: req.userId || req.user?.id,
+        address: `${address}, ${city}, ${state} ${zipCode}`,
+        city,
+        state,
+        data: analysisResult as any,
+        score: analysisResult.locationScore.overall,
+        grade: analysisResult.locationScore.overall >= 80 ? 'A' : 
+               analysisResult.locationScore.overall >= 70 ? 'B' :
+               analysisResult.locationScore.overall >= 60 ? 'C' :
+               analysisResult.locationScore.overall >= 50 ? 'D' : 'F'
+      });
+      
+      res.json({
+        success: true,
+        analysis: analysisResult,
+        message: 'Location analysis completed successfully'
+      });
+      
+    } catch (error: any) {
+      console.error('Location analysis error:', error);
+      res.status(500).json({ 
+        success: false,
+        message: `Analysis failed: ${error.message}` 
+      });
+    }
+  });
+
+  // Get user's previous location analyses
+  app.get('/api/location-analyses', requireAuth, async (req, res) => {
+    try {
+      const analyses = await storage.getUserLocationAnalyses(req.userId);
+      res.json(analyses);
+    } catch (error: any) {
+      console.error('Error fetching location analyses:', error);
+      res.status(500).json({ message: 'Failed to fetch analyses' });
     }
   });
 

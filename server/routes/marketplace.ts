@@ -9,9 +9,7 @@ if (!process.env.STRIPE_SECRET_KEY) {
   throw new Error('Missing required Stripe secret: STRIPE_SECRET_KEY');
 }
 
-const stripe = new Stripe(process.env.STRIPE_SECRET_KEY, {
-  apiVersion: "2023-10-16",
-});
+const stripe = new Stripe(process.env.STRIPE_SECRET_KEY);
 
 const router = Router();
 
@@ -51,7 +49,7 @@ router.get("/api/marketplace/listings", async (req, res) => {
     }));
 
     res.json(publicListings);
-  } catch (error) {
+  } catch (error: any) {
     console.error("Error fetching marketplace listings:", error);
     res.status(500).json({ message: "Failed to fetch listings" });
   }
@@ -80,7 +78,7 @@ router.get("/api/marketplace/listings/:id", async (req, res) => {
     };
 
     res.json(publicListing);
-  } catch (error) {
+  } catch (error: any) {
     console.error("Error fetching listing:", error);
     res.status(500).json({ message: "Failed to fetch listing" });
   }
@@ -89,7 +87,7 @@ router.get("/api/marketplace/listings/:id", async (req, res) => {
 // CREATE NEW LISTING - Requires authentication
 router.post("/api/marketplace/listings", isAuthenticated, async (req, res) => {
   try {
-    const userId = req.user?.claims?.sub;
+    const userId = (req.user as any)?.claims?.sub || req.user?.id;
     if (!userId) {
       return res.status(401).json({ message: "User ID required" });
     }
@@ -134,7 +132,7 @@ router.post("/api/marketplace/listings", isAuthenticated, async (req, res) => {
       listingFee,
       message: "Listing created successfully. Analysis in progress..."
     });
-  } catch (error) {
+  } catch (error: any) {
     console.error("Error creating listing:", error);
     res.status(400).json({ message: "Failed to create listing", error: error.message });
   }
@@ -144,7 +142,7 @@ router.post("/api/marketplace/listings", isAuthenticated, async (req, res) => {
 router.post("/api/marketplace/listings/:id/payment", isAuthenticated, async (req, res) => {
   try {
     const { id } = req.params;
-    const userId = req.user?.claims?.sub;
+    const userId = (req.user as any)?.claims?.sub || req.user?.id;
     
     const listing = await storage.getLaundromatListing(id);
     
@@ -178,7 +176,7 @@ router.post("/api/marketplace/listings/:id/payment", isAuthenticated, async (req
       amount: amount / 100,
       listingId: listing.id
     });
-  } catch (error) {
+  } catch (error: any) {
     console.error("Error creating payment intent:", error);
     res.status(500).json({ message: "Failed to create payment intent" });
   }
@@ -189,7 +187,7 @@ router.post("/api/marketplace/listings/:id/confirm-payment", isAuthenticated, as
   try {
     const { id } = req.params;
     const { paymentIntentId } = req.body;
-    const userId = req.user?.claims?.sub;
+    const userId = (req.user as any)?.claims?.sub || req.user?.id;
     
     const listing = await storage.getLaundromatListing(id);
     
@@ -215,7 +213,7 @@ router.post("/api/marketplace/listings/:id/confirm-payment", isAuthenticated, as
     } else {
       res.status(400).json({ message: "Payment not confirmed" });
     }
-  } catch (error) {
+  } catch (error: any) {
     console.error("Error confirming payment:", error);
     res.status(500).json({ message: "Failed to confirm payment" });
   }
@@ -224,14 +222,14 @@ router.post("/api/marketplace/listings/:id/confirm-payment", isAuthenticated, as
 // GET USER'S LISTINGS
 router.get("/api/marketplace/my-listings", isAuthenticated, async (req, res) => {
   try {
-    const userId = req.user?.claims?.sub;
+    const userId = (req.user as any)?.claims?.sub || req.user?.id;
     if (!userId) {
       return res.status(401).json({ message: "Authentication required" });
     }
 
     const listings = await storage.getUserListings(userId);
     res.json(listings);
-  } catch (error) {
+  } catch (error: any) {
     console.error("Error fetching user listings:", error);
     res.status(500).json({ message: "Failed to fetch listings" });
   }
@@ -241,7 +239,7 @@ router.get("/api/marketplace/my-listings", isAuthenticated, async (req, res) => 
 router.post("/api/marketplace/listings/:id/inquire", isAuthenticated, async (req, res) => {
   try {
     const { id } = req.params;
-    const userId = req.user?.claims?.sub;
+    const userId = (req.user as any)?.claims?.sub || req.user?.id;
     const { message, phoneNumber, inquiryType } = req.body;
     
     if (!userId) {
@@ -275,7 +273,7 @@ router.post("/api/marketplace/listings/:id/inquire", isAuthenticated, async (req
       inquiry,
       message: "Inquiry sent successfully! The seller will be notified."
     });
-  } catch (error) {
+  } catch (error: any) {
     console.error("Error creating inquiry:", error);
     res.status(400).json({ message: "Failed to send inquiry", error: error.message });
   }
@@ -285,7 +283,7 @@ router.post("/api/marketplace/listings/:id/inquire", isAuthenticated, async (req
 router.get("/api/marketplace/listings/:id/inquiries", isAuthenticated, async (req, res) => {
   try {
     const { id } = req.params;
-    const userId = req.user?.claims?.sub;
+    const userId = (req.user as any)?.claims?.sub || req.user?.id;
     
     const listing = await storage.getLaundromatListing(id);
     if (!listing) {
@@ -298,7 +296,7 @@ router.get("/api/marketplace/listings/:id/inquiries", isAuthenticated, async (re
 
     const inquiries = await storage.getListingInquiries(id);
     res.json(inquiries);
-  } catch (error) {
+  } catch (error: any) {
     console.error("Error fetching inquiries:", error);
     res.status(500).json({ message: "Failed to fetch inquiries" });
   }
@@ -307,7 +305,7 @@ router.get("/api/marketplace/listings/:id/inquiries", isAuthenticated, async (re
 // CREATE/UPDATE BUYER PROFILE
 router.post("/api/marketplace/buyer-profile", isAuthenticated, async (req, res) => {
   try {
-    const userId = req.user?.claims?.sub;
+    const userId = (req.user as any)?.claims?.sub || req.user?.id;
     if (!userId) {
       return res.status(401).json({ message: "Authentication required" });
     }
@@ -332,7 +330,7 @@ router.post("/api/marketplace/buyer-profile", isAuthenticated, async (req, res) 
       profile,
       message: "Buyer profile saved successfully!"
     });
-  } catch (error) {
+  } catch (error: any) {
     console.error("Error saving buyer profile:", error);
     res.status(400).json({ message: "Failed to save buyer profile", error: error.message });
   }
@@ -341,14 +339,14 @@ router.post("/api/marketplace/buyer-profile", isAuthenticated, async (req, res) 
 // GET BUYER PROFILE
 router.get("/api/marketplace/buyer-profile", isAuthenticated, async (req, res) => {
   try {
-    const userId = req.user?.claims?.sub;
+    const userId = (req.user as any)?.claims?.sub || req.user?.id;
     if (!userId) {
       return res.status(401).json({ message: "Authentication required" });
     }
 
     const profile = await storage.getBuyerProfile(userId);
     res.json(profile);
-  } catch (error) {
+  } catch (error: any) {
     console.error("Error fetching buyer profile:", error);
     res.status(500).json({ message: "Failed to fetch buyer profile" });
   }
@@ -373,7 +371,7 @@ router.get("/api/marketplace/analytics", isAuthenticated, async (req, res) => {
     };
 
     res.json(analytics);
-  } catch (error) {
+  } catch (error: any) {
     console.error("Error fetching analytics:", error);
     res.status(500).json({ message: "Failed to fetch analytics" });
   }
