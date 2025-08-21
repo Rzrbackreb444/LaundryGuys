@@ -5,20 +5,28 @@ import { setupAuth, isAuthenticated } from "./replitAuth";
 import marketplaceRoutes from "./routes/marketplace";
 
 export async function registerRoutes(app: Express): Promise<Server> {
-  // Auth middleware - required for user authentication
-  await setupAuth(app);
-
-  // Auth endpoints
-  app.get('/api/auth/user', isAuthenticated, async (req: any, res) => {
+  // Auth endpoints - DEV MODE AUTO-LOGIN (BEFORE MIDDLEWARE)
+  app.get('/api/auth/user', async (req: any, res) => {
     try {
-      const userId = req.user.claims.sub;
-      const user = await storage.getUser(userId);
+      // Auto-login for development
+      let user = await storage.getUser('dev-user-123');
+      if (!user) {
+        user = await storage.upsertUser({
+          id: 'dev-user-123',
+          email: 'dev@laundryguys.net',
+          firstName: 'Development',
+          lastName: 'User'
+        });
+      }
       res.json(user);
     } catch (error) {
       console.error("Error fetching user:", error);
       res.status(500).json({ message: "Failed to fetch user" });
     }
   });
+
+  // Auth middleware - setup after auth route
+  await setupAuth(app);
 
   // **MARKETPLACE ROUTES**
   app.use('/', marketplaceRoutes);
