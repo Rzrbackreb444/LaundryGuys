@@ -38,9 +38,25 @@ import {
   crmActivities,
   type CrmActivity,
   type InsertCrmActivity,
+  // Marketplace imports
+  laundromatListings,
+  type LaundromatListing,
+  type InsertLaundromatListing,
+  buyerProfiles,
+  type BuyerProfile,
+  type InsertBuyerProfile,
+  listingInquiries,
+  type ListingInquiry,
+  type InsertListingInquiry,
+  chatSessions,
+  type ChatSession,
+  type InsertChatSession,
+  chatMessages,
+  type ChatMessage,
+  type InsertChatMessage,
 } from "@shared/schema";
 import { db } from "./db";
-import { eq, desc, and } from "drizzle-orm";
+import { eq, desc, and, sql } from "drizzle-orm";
 
 // Interface for storage operations
 export interface IStorage {
@@ -365,7 +381,7 @@ export class DatabaseStorage implements IStorage {
       amount: -amount,
       type: 'spend',
       description,
-      category: category || 'general',
+      source: category || 'general',
       balanceBefore: currentTokens.balance,
       balanceAfter: newBalance,
     }).returning();
@@ -468,6 +484,162 @@ export class DatabaseStorage implements IStorage {
       .where(eq(simpleFundingApplications.id, id))
       .returning();
     return updated;
+  }
+
+  // MARKETPLACE CORE METHODS - Laundromat listings and analysis
+
+  // Create new laundromat listing with automatic analysis
+  async createLaundromatListing(listingData: InsertLaundromatListing): Promise<LaundromatListing> {
+    const [listing] = await db.insert(laundromatListings).values({
+      ...listingData,
+      expiresAt: new Date(Date.now() + 90 * 24 * 60 * 60 * 1000), // 90 days
+    }).returning();
+    return listing;
+  }
+
+  // Get listings with filtering and search
+  async getLaundromatListings(filters?: {
+    status?: string;
+    state?: string;
+    priceMin?: number;
+    priceMax?: number;
+    featured?: boolean;
+    limit?: number;
+    offset?: number;
+  }): Promise<LaundromatListing[]> {
+    let query = db.select().from(laundromatListings);
+    
+    if (filters) {
+      // Add filtering logic based on filters
+      if (filters.status) {
+        query = query.where(eq(laundromatListings.status, filters.status));
+      }
+      if (filters.state) {
+        query = query.where(eq(laundromatListings.state, filters.state));
+      }
+      if (filters.featured) {
+        query = query.where(eq(laundromatListings.featured, filters.featured));
+      }
+    }
+    
+    query = query.orderBy(desc(laundromatListings.listedAt));
+    
+    if (filters?.limit) {
+      query = query.limit(filters.limit);
+    }
+    if (filters?.offset) {
+      query = query.offset(filters.offset);
+    }
+    
+    return await query;
+  }
+
+  // Get single listing by ID
+  async getLaundromatListing(id: string): Promise<LaundromatListing | undefined> {
+    const [listing] = await db.select()
+      .from(laundromatListings)
+      .where(eq(laundromatListings.id, id));
+    return listing;
+  }
+
+  // Update listing
+  async updateLaundromatListing(id: string, updates: Partial<InsertLaundromatListing>): Promise<LaundromatListing> {
+    const [listing] = await db.update(laundromatListings)
+      .set({ ...updates, updatedAt: new Date() })
+      .where(eq(laundromatListings.id, id))
+      .returning();
+    return listing;
+  }
+
+  // Create buyer profile
+  async createBuyerProfile(profileData: InsertBuyerProfile): Promise<BuyerProfile> {
+    const [profile] = await db.insert(buyerProfiles).values(profileData).returning();
+    return profile;
+  }
+
+  // Get buyer profile by user ID
+  async getBuyerProfile(userId: string): Promise<BuyerProfile | undefined> {
+    const [profile] = await db.select()
+      .from(buyerProfiles)
+      .where(eq(buyerProfiles.userId, userId));
+    return profile;
+  }
+
+  // Create listing inquiry
+  async createListingInquiry(inquiryData: InsertListingInquiry): Promise<ListingInquiry> {
+    // Increment inquiry count on listing
+    await db.update(laundromatListings)
+      .set({ inquiries: sql`${laundromatListings.inquiries} + 1` })
+      .where(eq(laundromatListings.id, inquiryData.listingId));
+
+    const [inquiry] = await db.insert(listingInquiries).values(inquiryData).returning();
+    return inquiry;
+  }
+
+  // Get inquiries for a listing
+  async getListingInquiries(listingId: string): Promise<ListingInquiry[]> {
+    return await db.select()
+      .from(listingInquiries)
+      .where(eq(listingInquiries.listingId, listingId))
+      .orderBy(desc(listingInquiries.createdAt));
+  }
+
+  // Create chat session
+  async createChatSession(sessionData: InsertChatSession): Promise<ChatSession> {
+    const [session] = await db.insert(chatSessions).values(sessionData).returning();
+    return session;
+  }
+
+  // Get chat session
+  async getChatSession(sessionId: string): Promise<ChatSession | undefined> {
+    const [session] = await db.select()
+      .from(chatSessions)
+      .where(eq(chatSessions.id, sessionId));
+    return session;
+  }
+
+  // Create chat message
+  async createChatMessage(messageData: InsertChatMessage): Promise<ChatMessage> {
+    const [message] = await db.insert(chatMessages).values(messageData).returning();
+    return message;
+  }
+
+  // Get chat messages for a session
+  async getChatMessages(sessionId: string): Promise<ChatMessage[]> {
+    return await db.select()
+      .from(chatMessages)
+      .where(eq(chatMessages.sessionId, sessionId))
+      .orderBy(desc(chatMessages.createdAt));
+  }
+
+  // Track listing view
+  async trackListingView(listingId: string): Promise<void> {
+    await db.update(laundromatListings)
+      .set({ views: sql`${laundromatListings.views} + 1` })
+      .where(eq(laundromatListings.id, listingId));
+  }
+
+  // Get user's listings
+  async getUserListings(userId: string): Promise<LaundromatListing[]> {
+    return await db.select()
+      .from(laundromatListings)
+      .where(eq(laundromatListings.userId, userId))
+      .orderBy(desc(laundromatListings.listedAt));
+  }
+
+  // Update listing payment status
+  async updateListingPayment(listingId: string, paymentIntentId: string, amount: number): Promise<LaundromatListing> {
+    const [listing] = await db.update(laundromatListings)
+      .set({
+        listingFeePaid: true,
+        stripePaymentIntentId: paymentIntentId,
+        listingFeeAmount: amount.toString(),
+        status: 'active',
+        updatedAt: new Date()
+      })
+      .where(eq(laundromatListings.id, listingId))
+      .returning();
+    return listing;
   }
 }
 

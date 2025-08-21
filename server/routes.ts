@@ -6,6 +6,7 @@ import Stripe from "stripe";
 import OpenAI from "openai";
 import session from "express-session";
 import { registerFundingRoutes } from "./routes/funding";
+import marketplaceRoutes from "./routes/marketplace";
 
 // Initialize Stripe
 if (!process.env.STRIPE_SECRET_KEY) {
@@ -416,6 +417,9 @@ export async function registerRoutes(app: Express): Promise<Server> {
 
   // Register funding routes
   registerFundingRoutes(app);
+  
+  // MARKETPLACE ROUTES - Core revenue generation from 65K Facebook group
+  app.use(marketplaceRoutes);
 
   const httpServer = createServer(app);
   return httpServer;

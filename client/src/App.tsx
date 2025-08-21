@@ -54,6 +54,7 @@ import PlatformAssessment100 from "@/pages/PlatformAssessment100";
 import SocialShareStrategy from "@/pages/SocialShareStrategy";
 import FundingHub from "@/pages/FundingHub";
 import { useAuth } from "@/hooks/useAuth";
+import Marketplace from "@/pages/Marketplace";
 
 function Router() {
   const { isAuthenticated, isLoading } = useAuth();
@@ -106,6 +107,7 @@ function Router() {
       <Route path="/expert-location-analysis" component={ExpertLocationAnalysis} />
       
       {/* Marketplace */}
+      <Route path="/marketplace" component={Marketplace} />
       <Route path="/equipment" component={EquipmentMarketplace} />
       <Route path="/parts" component={PartsMarketplace} />
       <Route path="/real-estate" component={RealEstateHub} />

@@ -457,6 +457,225 @@ export type InsertEquipmentConfiguration = z.infer<typeof insertEquipmentConfigu
 export type InsertSimpleFundingApplication = z.infer<typeof insertSimpleFundingApplication>;
 export type SimpleFundingApplication = typeof simpleFundingApplications.$inferSelect;
 export type InsertFundingApplication = z.infer<typeof insertFundingApplication>;
+
+// MARKETPLACE CORE SYSTEM - Laundromat listings with automatic analysis
+
+// Laundromat listings - the core of the marketplace
+export const laundromatListings = pgTable("laundromat_listings", {
+  id: uuid("id").primaryKey().default(sql`gen_random_uuid()`),
+  userId: varchar("user_id").references(() => users.id).notNull(),
+  
+  // Basic listing info
+  title: varchar("title", { length: 200 }).notNull(),
+  description: text("description").notNull(),
+  askingPrice: decimal("asking_price", { precision: 12, scale: 2 }).notNull(),
+  grossRevenue: decimal("gross_revenue", { precision: 12, scale: 2 }),
+  netIncome: decimal("net_income", { precision: 12, scale: 2 }),
+  
+  // Location details
+  address: text("address").notNull(),
+  city: varchar("city", { length: 100 }).notNull(),
+  state: varchar("state", { length: 50 }).notNull(),
+  zipCode: varchar("zip_code", { length: 10 }),
+  
+  // Property details
+  squareFootage: integer("square_footage"),
+  parkingSpaces: integer("parking_spaces"),
+  yearBuilt: integer("year_built"),
+  leaseTerms: text("lease_terms"),
+  monthlyRent: decimal("monthly_rent", { precision: 10, scale: 2 }),
+  
+  // Equipment details
+  washers: integer("washers").notNull(),
+  dryers: integer("dryers").notNull(),
+  totalMachines: integer("total_machines").notNull(),
+  equipmentValue: decimal("equipment_value", { precision: 10, scale: 2 }),
+  equipmentAge: integer("equipment_age"), // Average age in years
+  equipmentCondition: varchar("equipment_condition", { length: 20 }), // 'excellent', 'good', 'fair', 'poor'
+  equipmentList: jsonb("equipment_list"), // Detailed equipment inventory
+  
+  // Financial details
+  operatingExpenses: decimal("operating_expenses", { precision: 10, scale: 2 }),
+  utilities: decimal("utilities", { precision: 10, scale: 2 }),
+  taxesInsurance: decimal("taxes_insurance", { precision: 10, scale: 2 }),
+  maintenanceRepairs: decimal("maintenance_repairs", { precision: 10, scale: 2 }),
+  
+  // Automatic analysis results (AI + Census data)
+  analysisScore: integer("analysis_score"), // 0-100 overall score
+  analysisGrade: varchar("analysis_grade", { length: 2 }), // A+, A, B+, etc.
+  analysisData: jsonb("analysis_data"), // Detailed analysis results
+  competitionAnalysis: jsonb("competition_analysis"),
+  demographicScore: integer("demographic_score"),
+  equipmentScore: integer("equipment_score"),
+  financialScore: integer("financial_score"),
+  locationScore: integer("location_score"),
+  
+  // Revenue forecasting (AI powered)
+  projectedRevenue: decimal("projected_revenue", { precision: 12, scale: 2 }),
+  roiProjection: decimal("roi_projection", { precision: 5, scale: 2 }),
+  paybackPeriod: integer("payback_period"), // Months
+  marketRisk: varchar("market_risk", { length: 20 }), // 'low', 'medium', 'high'
+  
+  // Listing management
+  status: varchar("status", { length: 20 }).default('pending'), // 'pending', 'active', 'sold', 'withdrawn'
+  featured: boolean("featured").default(false),
+  views: integer("views").default(0),
+  inquiries: integer("inquiries").default(0),
+  
+  // Images and media
+  images: text("images").array(),
+  virtualTourUrl: text("virtual_tour_url"),
+  floorPlanUrl: text("floor_plan_url"),
+  
+  // Seller info
+  sellerType: varchar("seller_type", { length: 30 }), // 'owner', 'broker', 'agent'
+  reasonForSale: text("reason_for_sale"),
+  idealBuyer: text("ideal_buyer"),
+  
+  // Marketplace features
+  listingFeeAmount: decimal("listing_fee_amount", { precision: 8, scale: 2 }),
+  listingFeePaid: boolean("listing_fee_paid").default(false),
+  stripePaymentIntentId: varchar("stripe_payment_intent_id", { length: 255 }),
+  
+  // Timestamps
+  listedAt: timestamp("listed_at").defaultNow(),
+  updatedAt: timestamp("updated_at").defaultNow(),
+  expiresAt: timestamp("expires_at"), // 90 days default
+  soldAt: timestamp("sold_at"),
+});
+
+// Buyer profiles and matching system
+export const buyerProfiles = pgTable("buyer_profiles", {
+  id: uuid("id").primaryKey().default(sql`gen_random_uuid()`),
+  userId: varchar("user_id").references(() => users.id).notNull(),
+  
+  // Buyer criteria
+  budgetMin: decimal("budget_min", { precision: 12, scale: 2 }),
+  budgetMax: decimal("budget_max", { precision: 12, scale: 2 }),
+  preferredStates: text("preferred_states").array(),
+  minRevenue: decimal("min_revenue", { precision: 12, scale: 2 }),
+  maxPrice: decimal("max_price", { precision: 12, scale: 2 }),
+  
+  // Experience and qualifications
+  experience: varchar("experience", { length: 30 }), // 'first_time', 'some', 'experienced'
+  netWorth: decimal("net_worth", { precision: 12, scale: 2 }),
+  liquidCapital: decimal("liquid_capital", { precision: 12, scale: 2 }),
+  creditScore: varchar("credit_score", { length: 20 }),
+  
+  // Preferences
+  operatorType: varchar("operator_type", { length: 20 }), // 'hands_on', 'absentee', 'either'
+  growthGoals: text("growth_goals"),
+  timeframe: varchar("timeframe", { length: 20 }), // 'immediate', '3_months', '6_months', '1_year'
+  
+  // Matching settings
+  alertsEnabled: boolean("alerts_enabled").default(true),
+  matchingScore: integer("matching_score"), // Algorithm score for matching quality
+  
+  createdAt: timestamp("created_at").defaultNow(),
+  updatedAt: timestamp("updated_at").defaultNow(),
+});
+
+// Listing inquiries and lead tracking
+export const listingInquiries = pgTable("listing_inquiries", {
+  id: uuid("id").primaryKey().default(sql`gen_random_uuid()`),
+  listingId: uuid("listing_id").references(() => laundromatListings.id).notNull(),
+  buyerId: varchar("buyer_id").references(() => users.id).notNull(),
+  sellerId: varchar("seller_id").references(() => users.id).notNull(),
+  
+  // Inquiry details
+  message: text("message").notNull(),
+  phoneNumber: varchar("phone_number", { length: 20 }),
+  inquiryType: varchar("inquiry_type", { length: 30 }), // 'info_request', 'showing_request', 'offer'
+  
+  // Qualification info
+  qualificationStatus: varchar("qualification_status", { length: 20 }), // 'unqualified', 'qualified', 'pre_approved'
+  fundingPreApproval: boolean("funding_pre_approval"),
+  cashBuyer: boolean("cash_buyer"),
+  
+  // Response tracking
+  sellerResponded: boolean("seller_responded").default(false),
+  responseTime: integer("response_time"), // Hours
+  status: varchar("status", { length: 20 }).default('new'), // 'new', 'responded', 'meeting_scheduled', 'closed'
+  
+  createdAt: timestamp("created_at").defaultNow(),
+  updatedAt: timestamp("updated_at").defaultNow(),
+});
+
+// Virtual tours and communication
+export const chatSessions = pgTable("chat_sessions", {
+  id: uuid("id").primaryKey().default(sql`gen_random_uuid()`),
+  listingId: uuid("listing_id").references(() => laundromatListings.id).notNull(),
+  buyerId: varchar("buyer_id").references(() => users.id).notNull(),
+  sellerId: varchar("seller_id").references(() => users.id).notNull(),
+  
+  sessionType: varchar("session_type", { length: 20 }), // 'chat', 'virtual_tour', 'video_call'
+  status: varchar("status", { length: 20 }).default('active'), // 'active', 'ended', 'scheduled'
+  
+  // Virtual tour specific
+  tourScheduledAt: timestamp("tour_scheduled_at"),
+  tourCompletedAt: timestamp("tour_completed_at"),
+  tourRating: integer("tour_rating"), // 1-5 rating
+  tourNotes: text("tour_notes"),
+  
+  createdAt: timestamp("created_at").defaultNow(),
+  updatedAt: timestamp("updated_at").defaultNow(),
+});
+
+// Messages within chat sessions
+export const chatMessages = pgTable("chat_messages", {
+  id: uuid("id").primaryKey().default(sql`gen_random_uuid()`),
+  sessionId: uuid("session_id").references(() => chatSessions.id).notNull(),
+  senderId: varchar("sender_id").references(() => users.id).notNull(),
+  
+  message: text("message").notNull(),
+  messageType: varchar("message_type", { length: 20 }).default('text'), // 'text', 'image', 'document', 'tour_invite'
+  attachmentUrl: text("attachment_url"),
+  
+  readAt: timestamp("read_at"),
+  createdAt: timestamp("created_at").defaultNow(),
+});
+
+// Marketplace analytics and performance tracking
+export const listingAnalytics = pgTable("listing_analytics", {
+  id: uuid("id").primaryKey().default(sql`gen_random_uuid()`),
+  listingId: uuid("listing_id").references(() => laundromatListings.id).notNull(),
+  
+  // Daily metrics
+  date: timestamp("date").notNull(),
+  views: integer("views").default(0),
+  uniqueViews: integer("unique_views").default(0),
+  inquiries: integer("inquiries").default(0),
+  phoneClicks: integer("phone_clicks").default(0),
+  emailClicks: integer("email_clicks").default(0),
+  virtualTourRequests: integer("virtual_tour_requests").default(0),
+  
+  // Traffic sources
+  organicViews: integer("organic_views").default(0),
+  facebookViews: integer("facebook_views").default(0),
+  directViews: integer("direct_views").default(0),
+  referralViews: integer("referral_views").default(0),
+  
+  createdAt: timestamp("created_at").defaultNow(),
+});
+
+// Schemas and types for marketplace
+export const insertLaundromatListing = createInsertSchema(laundromatListings);
+export const insertBuyerProfile = createInsertSchema(buyerProfiles);
+export const insertListingInquiry = createInsertSchema(listingInquiries);
+export const insertChatSession = createInsertSchema(chatSessions);
+export const insertChatMessage = createInsertSchema(chatMessages);
+
+export type LaundromatListing = typeof laundromatListings.$inferSelect;
+export type BuyerProfile = typeof buyerProfiles.$inferSelect;
+export type ListingInquiry = typeof listingInquiries.$inferSelect;
+export type ChatSession = typeof chatSessions.$inferSelect;
+export type ChatMessage = typeof chatMessages.$inferSelect;
+
+export type InsertLaundromatListing = z.infer<typeof insertLaundromatListing>;
+export type InsertBuyerProfile = z.infer<typeof insertBuyerProfile>;
+export type InsertListingInquiry = z.infer<typeof insertListingInquiry>;
+export type InsertChatSession = z.infer<typeof insertChatSession>;
+export type InsertChatMessage = z.infer<typeof insertChatMessage>;
 export type InsertConsultationRequest = z.infer<typeof insertConsultationRequest>;
 export type InsertDocumentAccess = z.infer<typeof insertDocumentAccess>;
 export type InsertUserTokens = z.infer<typeof insertUserTokens>;
