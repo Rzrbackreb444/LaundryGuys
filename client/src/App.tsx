@@ -16,6 +16,8 @@ import CreateListing from "@/pages/CreateListing";
 import ListingDetail from "@/pages/ListingDetail";
 import Equipment from "@/pages/Equipment";
 import Affiliates from "@/pages/Affiliates";
+import AdminDashboard from "@/pages/AdminDashboard";
+import DatabaseManager from "@/pages/DatabaseManager";
 import { useAuth } from "@/hooks/useAuth";
 import Marketplace from "@/pages/Marketplace";
 
@@ -80,6 +82,10 @@ function Router() {
       
       {/* Affiliate Management */}
       <Route path="/affiliates" component={Affiliates} />
+      
+      {/* Admin Dashboard */}
+      <Route path="/admin" component={AdminDashboard} />
+      <Route path="/admin/*" component={AdminDashboard} />
       
       {/* 404 - catches all other routes */}
       <Route>
