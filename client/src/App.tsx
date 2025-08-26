@@ -14,6 +14,7 @@ import Landing from "@/pages/Landing";
 import FundingHub from "@/pages/FundingHub";
 import CreateListing from "@/pages/CreateListing";
 import ListingDetail from "@/pages/ListingDetail";
+import Equipment from "@/pages/Equipment";
 import { useAuth } from "@/hooks/useAuth";
 import Marketplace from "@/pages/Marketplace";
 
@@ -72,6 +73,9 @@ function Router() {
       <Route path="/marketplace" component={Marketplace} />
       <Route path="/marketplace/create" component={CreateListing} />
       <Route path="/marketplace/listings/:id" component={ListingDetail} />
+      
+      {/* Equipment Intelligence */}
+      <Route path="/equipment" component={Equipment} />
       
       {/* 404 - catches all other routes */}
       <Route>

@@ -3,6 +3,7 @@ import { createServer, type Server } from "http";
 import { storage } from "./storage";
 import { setupAuth, isAuthenticated } from "./replitAuth";
 import marketplaceRoutes from "./routes/marketplace";
+import { registerEquipmentRoutes } from "./routes/equipment";
 
 export async function registerRoutes(app: Express): Promise<Server> {
   // Auth endpoints - DEV MODE AUTO-LOGIN (BEFORE MIDDLEWARE)
@@ -27,6 +28,9 @@ export async function registerRoutes(app: Express): Promise<Server> {
 
   // **MARKETPLACE ROUTES** (BEFORE AUTH MIDDLEWARE)
   app.use('/', marketplaceRoutes);
+
+  // **EQUIPMENT INTELLIGENCE ROUTES**
+  registerEquipmentRoutes(app);
 
   // Auth middleware - setup after marketplace routes
   await setupAuth(app);

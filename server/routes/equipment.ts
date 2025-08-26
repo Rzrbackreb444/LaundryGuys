@@ -2,42 +2,42 @@ import type { Express } from "express";
 import { equipmentDatabase, equipmentReviews } from "@shared/schema";
 import { db } from "../db";
 import { equipmentScraper } from "../equipment-scraper";
+import { seedEquipmentDatabase } from "../seed-equipment";
 import { sql, desc, asc, like, eq } from "drizzle-orm";
 
 export function registerEquipmentRoutes(app: Express) {
   // Get all equipment with filtering and search
   app.get("/api/equipment", async (req, res) => {
     try {
-      const { search, category, brand, sortBy = 'name', sortOrder = 'asc', limit = 50, offset = 0 } = req.query;
+      const { search, category, brand, limit = 50, offset = 0 } = req.query;
       
-      let query = db.select().from(equipmentDatabase);
+      let whereConditions = [];
       
-      // Apply filters
-      const conditions = [];
+      // Build search query
       if (search) {
-        conditions.push(
-          sql`${equipmentDatabase.name} ILIKE ${`%${search}%`} OR ${equipmentDatabase.brand} ILIKE ${`%${search}%`} OR ${equipmentDatabase.model} ILIKE ${`%${search}%`}`
+        whereConditions.push(
+          sql`(${equipmentDatabase.name} ILIKE ${`%${search}%`} OR ${equipmentDatabase.brand} ILIKE ${`%${search}%`} OR ${equipmentDatabase.model} ILIKE ${`%${search}%`})`
         );
       }
       if (category) {
-        conditions.push(eq(equipmentDatabase.category, category as string));
+        whereConditions.push(eq(equipmentDatabase.category, category as string));
       }
       if (brand) {
-        conditions.push(eq(equipmentDatabase.brand, brand as string));
+        whereConditions.push(eq(equipmentDatabase.brand, brand as string));
       }
       
-      if (conditions.length > 0) {
-        query = query.where(sql`${sql.join(conditions, sql` AND `)}`);
-      }
+      // Execute query
+      const equipment = whereConditions.length > 0 
+        ? await db.select().from(equipmentDatabase)
+            .where(sql.join(whereConditions, sql` AND `))
+            .orderBy(asc(equipmentDatabase.name))
+            .limit(Number(limit))
+            .offset(Number(offset))
+        : await db.select().from(equipmentDatabase)
+            .orderBy(asc(equipmentDatabase.name))
+            .limit(Number(limit))
+            .offset(Number(offset));
       
-      // Apply sorting
-      const sortColumn = equipmentDatabase[sortBy as keyof typeof equipmentDatabase] || equipmentDatabase.name;
-      query = query.orderBy(sortOrder === 'desc' ? desc(sortColumn) : asc(sortColumn));
-      
-      // Apply pagination
-      query = query.limit(Number(limit)).offset(Number(offset));
-      
-      const equipment = await query;
       res.json(equipment);
     } catch (error) {
       console.error("Error fetching equipment:", error);
@@ -150,6 +150,20 @@ export function registerEquipmentRoutes(app: Express) {
     } catch (error) {
       console.error("Error scraping brand:", error);
       res.status(500).json({ error: "Failed to scrape brand" });
+    }
+  });
+
+  // Seed database with sample equipment
+  app.post("/api/admin/equipment/seed", async (req, res) => {
+    try {
+      await seedEquipmentDatabase();
+      res.json({ 
+        message: "Equipment database seeded successfully",
+        status: "completed"
+      });
+    } catch (error) {
+      console.error("Error seeding database:", error);
+      res.status(500).json({ error: "Failed to seed database" });
     }
   });
 
