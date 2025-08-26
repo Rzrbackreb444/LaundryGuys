@@ -522,8 +522,8 @@ export const affiliatePartners = pgTable("affiliate_partners", {
   // Performance tracking
   totalReferrals: integer("total_referrals").default(0),
   completedSales: integer("completed_sales").default(0),
-  totalCommissions: decimal("total_commissions", { precision: 12, scale: 2 }).default(0),
-  conversionRate: decimal("conversion_rate", { precision: 5, scale: 2 }).default(0),
+  totalCommissions: decimal("total_commissions", { precision: 12, scale: 2 }).default('0'),
+  conversionRate: decimal("conversion_rate", { precision: 5, scale: 2 }).default('0'),
   
   // Status and terms
   status: varchar("status", { length: 20 }).default('pending'), // pending, active, suspended, terminated
