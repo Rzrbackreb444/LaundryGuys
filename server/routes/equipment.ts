@@ -194,6 +194,38 @@ export function registerEquipmentRoutes(app: Express) {
     }
   });
 
+  // Scrape BizBuySell laundromat listings
+  app.post("/api/admin/scrape/bizbuysell", async (req, res) => {
+    try {
+      const { bizBuySellScraper } = await import("../bizbuysell-scraper");
+      
+      console.log("🚀 Starting BizBuySell scraping operation...");
+      
+      // Scrape BizBuySell laundromat listings
+      const listings = await bizBuySellScraper.scrapeLaundromatListings();
+      
+      if (listings.length > 0) {
+        await bizBuySellScraper.saveEnhancedListings(listings);
+      }
+      
+      res.json({
+        message: "BizBuySell laundromat data scraped and enhanced successfully",
+        status: "completed",
+        stats: {
+          listingsProcessed: listings.length,
+          enhancementsApplied: listings.length,
+          estimatedMarketValue: listings.reduce((sum, l) => {
+            const price = parseInt(l.askingPrice.replace(/[^\d]/g, '') || '0');
+            return sum + price;
+          }, 0)
+        }
+      });
+    } catch (error) {
+      console.error("Error scraping BizBuySell:", error);
+      res.status(500).json({ error: "Failed to scrape BizBuySell data" });
+    }
+  });
+
   // Get scraping status/stats
   app.get("/api/admin/equipment/stats", async (req, res) => {
     try {
