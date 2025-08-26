@@ -167,6 +167,33 @@ export function registerEquipmentRoutes(app: Express) {
     }
   });
 
+  // Scrape LaundryWizard public data
+  app.post("/api/admin/scrape/laundrywizard", async (req, res) => {
+    try {
+      const { laundryWizardScraper } = await import("../laundrywizard-scraper");
+      
+      // Scrape public listings
+      const listings = await laundryWizardScraper.scrapePublicListings();
+      await laundryWizardScraper.saveEnhancedListings(listings);
+      
+      // Scrape public equipment
+      const equipment = await laundryWizardScraper.scrapePublicEquipment();
+      await laundryWizardScraper.saveEnhancedEquipment(equipment);
+      
+      res.json({
+        message: "LaundryWizard data scraped and enhanced successfully",
+        status: "completed",
+        stats: {
+          listingsProcessed: listings.length,
+          equipmentProcessed: equipment.length
+        }
+      });
+    } catch (error) {
+      console.error("Error scraping LaundryWizard:", error);
+      res.status(500).json({ error: "Failed to scrape LaundryWizard data" });
+    }
+  });
+
   // Get scraping status/stats
   app.get("/api/admin/equipment/stats", async (req, res) => {
     try {
