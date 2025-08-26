@@ -15,6 +15,7 @@ import FundingHub from "@/pages/FundingHub";
 import CreateListing from "@/pages/CreateListing";
 import ListingDetail from "@/pages/ListingDetail";
 import Equipment from "@/pages/Equipment";
+import Affiliates from "@/pages/Affiliates";
 import { useAuth } from "@/hooks/useAuth";
 import Marketplace from "@/pages/Marketplace";
 
@@ -76,6 +77,9 @@ function Router() {
       
       {/* Equipment Intelligence */}
       <Route path="/equipment" component={Equipment} />
+      
+      {/* Affiliate Management */}
+      <Route path="/affiliates" component={Affiliates} />
       
       {/* 404 - catches all other routes */}
       <Route>

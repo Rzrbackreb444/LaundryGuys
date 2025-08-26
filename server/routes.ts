@@ -4,6 +4,7 @@ import { storage } from "./storage";
 import { setupAuth, isAuthenticated } from "./replitAuth";
 import marketplaceRoutes from "./routes/marketplace";
 import { registerEquipmentRoutes } from "./routes/equipment";
+import { registerAffiliateRoutes } from "./routes/affiliates";
 
 export async function registerRoutes(app: Express): Promise<Server> {
   // Auth endpoints - DEV MODE AUTO-LOGIN (BEFORE MIDDLEWARE)
@@ -34,6 +35,9 @@ export async function registerRoutes(app: Express): Promise<Server> {
 
   // Auth middleware - setup after marketplace routes
   await setupAuth(app);
+
+  // **AFFILIATE PARTNERSHIP ROUTES** (after auth setup)
+  registerAffiliateRoutes(app);
 
   // **CONTACT FORM ENDPOINT**
   app.post('/api/contact', async (req, res) => {
